@@ -586,7 +586,8 @@ main.app-main { padding: 14px 0 24px; }
   margin-bottom: 14px;
 }
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 11px; margin-bottom: 14px; }
-.stat-card { padding: 15px 18px; border-radius: 24px; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--inset); }
+.stat-card { padding: 16px 18px; border-radius: 24px; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--inset), 0 8px 24px rgba(0, 0, 0, 0.28); transition: transform 0.18s var(--ease), border-color 0.18s ease; }
+.stat-card:hover { transform: translateY(-2px); border-color: var(--border-accent); }
 .stat-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
 .stat-val { font-family: Outfit, sans-serif; font-size: 24px; font-weight: 800; margin-top: 2px; }
 
@@ -936,6 +937,8 @@ footer.app-footer {
         <button type="button" class="btn ghost sm" id="adminRefreshBtn">Refresh</button>
         <button type="button" class="btn ghost sm" id="adminDemoBtn">+ Test Order</button>
         <button type="button" class="btn warn sm" id="adminSetupBtn">DB Setup</button>
+        <button type="button" class="btn ghost sm" id="adminViewStoreBtn">Store</button>
+        <button type="button" class="btn danger sm" id="adminBannerLogoutBtn">Sign Out</button>
       </div>
     </div>
 
@@ -1227,15 +1230,15 @@ footer.app-footer {
         <p style="font-size:13px;color:var(--text-2);">Sign in with your Admin username &amp; password to unlock live orders &amp; instant notifications.</p>
         <label class="f-field">
           Admin Username
-          <input type="text" id="admUserIn" placeholder="paradoverse69" autocomplete="username">
+          <input type="text" id="admUserIn" placeholder="Enter username" autocomplete="off">
         </label>
         <label class="f-field">
           Admin Password
-          <input type="password" id="admPassIn" placeholder="••••••••" autocomplete="current-password">
+          <input type="password" id="admPassIn" placeholder="Enter password" autocomplete="off">
         </label>
         <div class="msg-box" id="admPassMsg"></div>
         <button type="submit" class="btn warn full" id="admPassSubmitBtn">Sign In as Admin</button>
-        <button type="button" class="divider-link" id="switchToAdminOtpBtn">Or sign in via Email OTP (paradoverse69@gmail.com)</button>
+        <button type="button" class="divider-link" id="switchToAdminOtpBtn">Or sign in via Admin Email OTP</button>
       </form>
 
       <!-- Email OTP Step 1 (Customer Default / Admin OTP) -->
@@ -1835,11 +1838,12 @@ footer.app-footer {
       var backPassBtn = document.getElementById("switchToAdminPassBtn");
 
       if (isAdm) {
-        desc.textContent = "Verify with a 6-digit Email OTP sent to paradoverse69@gmail.com to unlock the Admin Panel.";
-        label.textContent = "Admin Email (Locked)";
-        inp.value = ADMIN_EMAIL;
-        inp.readOnly = true;
-        sendBtn.textContent = "Send Admin OTP to paradoverse69@gmail.com";
+        desc.textContent = "Enter your authorized Admin email to receive a 6-digit OTP.";
+        label.textContent = "Admin Email Address";
+        inp.value = "";
+        inp.placeholder = "Enter admin email";
+        inp.readOnly = false;
+        sendBtn.textContent = "Send Admin OTP";
         sendBtn.className = "btn warn full";
         skipBtn.hidden = true;
         backPassBtn.hidden = false;
@@ -2159,6 +2163,8 @@ footer.app-footer {
   document.getElementById("refreshOrdersBtn").addEventListener("click", function () { syncOrdersFromCloud(true, false); });
   document.getElementById("adminRefreshBtn").addEventListener("click", function () { syncOrdersFromCloud(true, true); });
   document.getElementById("adminSetupBtn").addEventListener("click", function () { openOverlay("setupBackdrop"); });
+  document.getElementById("adminViewStoreBtn").addEventListener("click", function () { switchTab("shop"); });
+  document.getElementById("adminBannerLogoutBtn").addEventListener("click", function () { document.getElementById("menuLogoutBtn").click(); });
   document.getElementById("adminDemoBtn").addEventListener("click", function () {
     var demo = {
       orderId: "PV-TEST-" + String(Math.floor(1000 + Math.random() * 9000)),
@@ -2234,10 +2240,13 @@ footer.app-footer {
   });
 
   document.getElementById("sendOtpBtn").addEventListener("click", async function () {
-    var email = state.authRole === "admin" ? ADMIN_EMAIL : document.getElementById("authEmailInput").value.trim().toLowerCase();
+    var email = document.getElementById("authEmailInput").value.trim().toLowerCase();
     var m1 = document.getElementById("authMsg1");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       m1.textContent = "Enter a valid email address."; m1.className = "msg-box show error"; return;
+    }
+    if (state.authRole === "admin" && email !== ADMIN_EMAIL) {
+      m1.textContent = "Unauthorized admin email."; m1.className = "msg-box show error"; return;
     }
     this.disabled = true; this.textContent = "Sending OTP...";
     try {
@@ -2253,7 +2262,7 @@ footer.app-footer {
       m1.textContent = err.message || "Could not send OTP."; m1.className = "msg-box show error";
     } finally {
       this.disabled = false;
-      this.textContent = state.authRole === "admin" ? "Send Admin OTP to " + ADMIN_EMAIL : "Send 6-Digit Email OTP";
+      this.textContent = state.authRole === "admin" ? "Send Admin OTP" : "Send 6-Digit Email OTP";
     }
   });
 
@@ -2295,13 +2304,20 @@ footer.app-footer {
     }
   });
 
-  /* Init */
+  /* Init — if Admin is already logged in, open Admin Interface immediately on refresh */
   renderAll();
+  if (state.isAdmin) {
+    switchTab("admin");
+  }
   awFetch("/account", "GET").then(function (u) {
     if (u && u.email) {
       state.user = u;
       renderAuthUI();
-      syncOrdersFromCloud(false, false);
+      if (state.isAdmin && state.tab !== "admin") {
+        switchTab("admin");
+      } else {
+        syncOrdersFromCloud(false, false);
+      }
     }
   }).catch(function () {});
 })();
