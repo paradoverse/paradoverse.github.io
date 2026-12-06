@@ -1515,8 +1515,15 @@ details.faq-item,
     authTarget: "",
     orders: initialOrders,
     pollTimer: null,
-    notifTimer: null
+    notifTimer: null,
+    postCheckoutTimer: null,
+    pendingPostCheckoutLogin: false,
+    postCheckoutEmail: ""
   };
+
+  function isLoggedInWithEmail() {
+    return Boolean(state.user && state.user.email);
+  }
 
   /* Pleasant Web Audio Notification Chime */
   function playNotifChime() {
@@ -1981,13 +1988,40 @@ details.faq-item,
     }
   }
 
-  function openAuthModal(role) {
-    setAuthRole(role || "customer", "pass");
+  function openAuthModal(role, opts) {
+    opts = opts || {};
+    var targetRole = role || "customer";
+    setAuthRole(targetRole, "pass");
+    if (targetRole === "customer") {
+      if (opts.message) {
+        document.getElementById("authRoleDesc").textContent = opts.message;
+      }
+      if (opts.prefillEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(opts.prefillEmail)) {
+        document.getElementById("authEmailInput").value = opts.prefillEmail;
+      }
+    }
     openOverlay("authBackdrop");
+  }
+
+  function triggerPostCheckoutLoginIfNeeded() {
+    if (!state.pendingPostCheckoutLogin) return false;
+    clearTimeout(state.postCheckoutTimer);
+    state.postCheckoutTimer = null;
+    state.pendingPostCheckoutLogin = false;
+    if (!isLoggedInWithEmail()) {
+      openAuthModal("customer", {
+        prefillEmail: state.postCheckoutEmail,
+        message: "Order placed! Sign in with your 6-digit Email OTP to save & track your order across devices."
+      });
+      return true;
+    }
+    return false;
   }
 
   /* Checkout Modal */
   function openCheckoutModal(isTrial) {
+    clearTimeout(state.postCheckoutTimer);
+    state.pendingPostCheckoutLogin = false;
     state.trialMode = Boolean(isTrial);
     if (!state.trialMode && state.cart.length === 0) { showToast("Add at least one service first"); return; }
     var st = cartStats();
@@ -2082,6 +2116,15 @@ details.faq-item,
 
     if (state.isAdmin) triggerNewOrderNotification(orderRecord);
     else showToast("Order " + orderRecord.orderId + " placed!");
+
+    if (!isLoggedInWithEmail()) {
+      state.pendingPostCheckoutLogin = true;
+      state.postCheckoutEmail = email || "";
+      clearTimeout(state.postCheckoutTimer);
+      state.postCheckoutTimer = setTimeout(function () {
+        triggerPostCheckoutLoginIfNeeded();
+      }, 1500);
+    }
   }
 
   async function syncOrdersFromCloud(showMsg, notifyIfNew) {
@@ -2244,7 +2287,9 @@ details.faq-item,
   document.getElementById("bottomCartBtn").addEventListener("click", function () { openOverlay("cartBackdrop"); });
   document.getElementById("floatViewCartBtn").addEventListener("click", function () { openOverlay("cartBackdrop"); });
   document.getElementById("closeCartBtn").addEventListener("click", closeAllOverlays);
-  document.getElementById("closeCheckoutBtn").addEventListener("click", closeAllOverlays);
+  document.getElementById("closeCheckoutBtn").addEventListener("click", function () {
+    if (!triggerPostCheckoutLoginIfNeeded()) closeAllOverlays();
+  });
   document.getElementById("closeAuthBtn").addEventListener("click", closeAllOverlays);
   document.getElementById("skipAuthBtn").addEventListener("click", closeAllOverlays);
 
@@ -2266,7 +2311,12 @@ details.faq-item,
   });
 
   ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop"].forEach(function (id) {
-    document.getElementById(id).addEventListener("click", function (e) { if (e.target.id === id) closeAllOverlays(); });
+    document.getElementById(id).addEventListener("click", function (e) {
+      if (e.target.id === id) {
+        if (id === "checkoutBackdrop" && triggerPostCheckoutLoginIfNeeded()) return;
+        closeAllOverlays();
+      }
+    });
   });
 
   document.getElementById("proceedCheckoutBtn").addEventListener("click", function () { openCheckoutModal(false); });
@@ -2278,8 +2328,15 @@ details.faq-item,
   document.getElementById("bookTrialBtn").addEventListener("click", function () { openCheckoutModal(true); });
   document.getElementById("clearCartBtn").addEventListener("click", function () { state.cart = []; saveClientState(); renderAll(); showToast("Cart cleared"); });
   document.getElementById("inAppOrderForm").addEventListener("submit", submitInAppOrder);
-  document.getElementById("sucTrackBtn").addEventListener("click", function () { switchTab("orders"); });
-  document.getElementById("sucContinueBtn").addEventListener("click", function () { closeAllOverlays(); switchTab("shop"); });
+  document.getElementById("sucTrackBtn").addEventListener("click", function () {
+    switchTab("orders");
+    triggerPostCheckoutLoginIfNeeded();
+  });
+  document.getElementById("sucContinueBtn").addEventListener("click", function () {
+    closeAllOverlays();
+    switchTab("shop");
+    triggerPostCheckoutLoginIfNeeded();
+  });
   document.getElementById("refreshOrdersBtn").addEventListener("click", function () { syncOrdersFromCloud(true, false); });
   document.getElementById("adminRefreshBtn").addEventListener("click", function () { syncOrdersFromCloud(true, true); });
   document.getElementById("adminViewStoreBtn").addEventListener("click", function () { switchTab("shop"); });
@@ -2433,7 +2490,7 @@ details.faq-item,
     }, 540);
   });
 
-  /* Init — if Admin is already logged in, open Admin Interface immediately on refresh */
+  /* Init — if Admin is already logged in, open Admin Interface immediately on refresh; otherwise pop up login if not signed in */
   renderAll();
   if (state.isAdmin) {
     switchTab("admin");
@@ -2447,8 +2504,14 @@ details.faq-item,
       } else {
         syncOrdersFromCloud(false, false);
       }
+    } else if (!state.isAdmin && !document.querySelector(".backdrop.open")) {
+      openAuthModal("customer");
     }
-  }).catch(function () {});
+  }).catch(function () {
+    if (!state.isAdmin && !isLoggedInWithEmail() && !document.querySelector(".backdrop.open")) {
+      openAuthModal("customer");
+    }
+  });
 })();
 </script>
 </body>
