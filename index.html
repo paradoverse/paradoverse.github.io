@@ -97,7 +97,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .ic { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
 .ic-sm { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
 
-.wrap { width: min(100% - 24px, 1140px); margin-inline: auto; }
+.wrap { width: min(100% - 24px, 1160px); margin-inline: auto; }
 
 /* Live Admin Drop-Down Order Notification Banner */
 .order-notif-drop {
@@ -310,8 +310,8 @@ main.app-main { padding: 14px 0 24px; }
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 20px 24px;
-  border-radius: 30px;
+  padding: 22px 26px;
+  border-radius: 36px;
   border: 1px solid rgba(125, 211, 252, 0.32);
   background:
     radial-gradient(65% 120% at 8% 0%, rgba(14, 165, 233, 0.28), transparent 60%),
@@ -398,8 +398,8 @@ main.app-main { padding: 14px 0 24px; }
 /* Curvy Professional Product Cards */
 .product-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 15px;
 }
 
 .p-card {
@@ -408,8 +408,8 @@ main.app-main { padding: 14px 0 24px; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 18px;
-  border-radius: 26px;
+  padding: 20px 22px;
+  border-radius: 34px;
   border: 1px solid var(--border);
   background: var(--bg-card);
   box-shadow: var(--inset), 0 12px 28px rgba(0, 0, 0, 0.36);
@@ -496,7 +496,7 @@ main.app-main { padding: 14px 0 24px; }
 
 /* Trial Strip */
 .trial-strip {
-  margin-top: 15px; padding: 16px 20px; border-radius: 26px;
+  margin-top: 16px; padding: 18px 22px; border-radius: 34px;
   border: 1px dashed rgba(125, 211, 252, 0.45);
   background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(129, 140, 248, 0.08));
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
@@ -507,10 +507,10 @@ main.app-main { padding: 14px 0 24px; }
 .view-head p { font-size: 13px; color: var(--text-2); }
 
 /* Curvy Team & Network */
-.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 305px), 1fr)); gap: 13px; margin-bottom: 18px; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr)); gap: 14px; margin-bottom: 18px; }
 .t-card {
-  display: flex; align-items: center; gap: 12px; padding: 15px;
-  border-radius: 26px; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--inset);
+  display: flex; align-items: center; gap: 14px; padding: 16px 20px;
+  border-radius: 34px; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--inset);
   transition: border-color 0.18s ease, transform 0.18s ease;
 }
 .t-card:hover { transform: translateY(-2px); border-color: var(--border-accent); }
@@ -527,8 +527,8 @@ main.app-main { padding: 14px 0 24px; }
 .t-role { font-size: 11.5px; color: #7DD3FC; font-weight: 600; }
 .t-bio { font-size: 12px; color: var(--text-2); margin-top: 2px; line-height: 1.38; }
 
-.net-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 13px; }
-.net-box { padding: 18px; border-radius: 26px; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--inset); }
+.net-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.net-box { padding: 20px 22px; border-radius: 34px; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--inset); }
 .net-box h3 { font-family: Outfit, sans-serif; font-size: 16px; margin-bottom: 10px; }
 .chip-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
 .ch-chip {
@@ -542,7 +542,7 @@ main.app-main { padding: 14px 0 24px; }
 /* Curvy Orders & 4-Step Tracker (Ordered -> Accepted -> Proceeding -> Done 👍) */
 .orders-list { display: grid; gap: 13px; }
 .order-card {
-  padding: 18px; border-radius: 26px; border: 1px solid var(--border);
+  padding: 20px 22px; border-radius: 34px; border: 1px solid var(--border);
   background: var(--bg-card); box-shadow: var(--inset); display: grid; gap: 11px;
 }
 .order-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
@@ -558,7 +558,7 @@ main.app-main { padding: 14px 0 24px; }
 
 .tracker {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-  padding: 12px 14px; border-radius: 20px; background: rgba(4, 7, 15, 0.6); border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 14px; border-radius: 26px; background: rgba(4, 7, 15, 0.6); border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .track-step { text-align: center; }
 .track-dot {
@@ -579,20 +579,20 @@ main.app-main { padding: 14px 0 24px; }
 
 /* Integrated Admin Panel */
 .admin-banner {
-  padding: 18px 22px; border-radius: 26px;
+  padding: 20px 24px; border-radius: 34px;
   border: 1px solid rgba(245, 158, 11, 0.42);
   background: linear-gradient(135deg, rgba(245, 158, 11, 0.15), rgba(14, 22, 40, 0.9));
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
   margin-bottom: 14px;
 }
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 11px; margin-bottom: 14px; }
-.stat-card { padding: 16px 18px; border-radius: 24px; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--inset), 0 8px 24px rgba(0, 0, 0, 0.28); transition: transform 0.18s var(--ease), border-color 0.18s ease; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 13px; margin-bottom: 15px; }
+.stat-card { padding: 18px 20px; border-radius: 32px; border: 1px solid var(--border); background: var(--bg-card); box-shadow: var(--inset), 0 8px 24px rgba(0, 0, 0, 0.28); transition: transform 0.18s var(--ease), border-color 0.18s ease; }
 .stat-card:hover { transform: translateY(-2px); border-color: var(--border-accent); }
 .stat-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
 .stat-val { font-family: Outfit, sans-serif; font-size: 24px; font-weight: 800; margin-top: 2px; }
 
-.admin-details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; font-size: 12.5px; }
-.d-box { padding: 12px 14px; border-radius: 18px; background: rgba(4, 7, 15, 0.58); border: 1px solid rgba(255, 255, 255, 0.08); }
+.admin-details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 11px; font-size: 12.5px; }
+.d-box { padding: 13px 16px; border-radius: 26px; background: rgba(4, 7, 15, 0.58); border: 1px solid rgba(255, 255, 255, 0.08); }
 .d-box strong { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 4px; }
 .d-box div { color: var(--text-2); word-break: break-word; }
 
@@ -614,7 +614,7 @@ main.app-main { padding: 14px 0 24px; }
 
 /* FAQ */
 details.faq-item {
-  padding: 15px 18px; border-radius: 22px; border: 1px solid var(--border);
+  padding: 16px 22px; border-radius: 30px; border: 1px solid var(--border);
   background: var(--bg-card); box-shadow: var(--inset); margin-bottom: 10px;
 }
 details.faq-item summary { font-weight: 600; cursor: pointer; font-size: 14px; }
@@ -633,18 +633,18 @@ details.faq-item p { margin-top: 7px; font-size: 13px; color: var(--text-2); }
 .drawer-panel {
   width: min(100vw, 410px); height: 100%;
   background: var(--bg-glass-strong); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
-  border-left: 1px solid var(--border-strong); border-radius: 28px 0 0 28px;
+  border-left: 1px solid var(--border-strong); border-radius: 34px 0 0 34px;
   display: flex; flex-direction: column;
   transform: translate3d(100%, 0, 0); transition: transform 0.26s var(--ease);
 }
 .backdrop.left .drawer-panel {
   width: min(86vw, 320px); border-left: 0; border-right: 1px solid var(--border-strong);
-  border-radius: 0 28px 28px 0; transform: translate3d(-100%, 0, 0);
+  border-radius: 0 34px 34px 0; transform: translate3d(-100%, 0, 0);
 }
 .backdrop.open .drawer-panel { transform: translate3d(0, 0, 0); }
 
 .modal-panel {
-  width: min(100%, 550px); max-height: 90vh; border-radius: 30px;
+  width: min(100%, 550px); max-height: 90vh; border-radius: 36px;
   border: 1px solid var(--border-strong); background: var(--bg-glass-strong);
   -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
   box-shadow: var(--inset), 0 24px 60px rgba(0, 0, 0, 0.72);
@@ -696,7 +696,7 @@ details.faq-item p { margin-top: 7px; font-size: 13px; color: var(--text-2); }
 .s-chip.active { background: linear-gradient(135deg, #0A84FF, #38BDF8); border-color: rgba(255, 255, 255, 0.5); color: #fff; }
 
 .cart-row {
-  padding: 13px 15px; border-radius: 20px; border: 1px solid var(--border);
+  padding: 13px 16px; border-radius: 26px; border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; gap: 7px;
 }
 .cart-row-top, .cart-row-bot { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -782,6 +782,147 @@ footer.app-footer {
   body { padding-bottom: 132px; }
   .brand-sub { display: none; }
   .form-grid-2 { grid-template-columns: 1fr; }
+}
+
+/* Fast Zero-Lag Translucent Liquid Glass & Click-Only Drop System */
+:root {
+  --bg-card: linear-gradient(148deg, rgba(255, 255, 255, 0.1) 0%, rgba(16, 27, 52, 0.68) 52%, rgba(7, 13, 28, 0.82) 100%);
+  --bg-card-hover: linear-gradient(148deg, rgba(255, 255, 255, 0.1) 0%, rgba(16, 27, 52, 0.68) 52%, rgba(7, 13, 28, 0.82) 100%);
+  --liquid-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(56, 189, 248, 0.12), 0 10px 26px rgba(0, 0, 0, 0.36);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Zero scroll lag: no per-card backdrop-filter, no hover/scroll transforms */
+.hero-compact,
+.p-card,
+.t-card,
+.net-box,
+.order-card,
+.stat-card,
+.admin-banner,
+.trial-strip,
+details.faq-item,
+.d-box,
+.cart-row {
+  position: relative;
+  overflow: hidden;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: var(--liquid-shadow);
+  transition: border-color 0.2s ease;
+}
+
+.p-card:hover,
+.t-card:hover,
+.stat-card:hover {
+  transform: none;
+  box-shadow: var(--liquid-shadow);
+}
+
+/* Click-only liquid drop squish & ripple */
+.pv-clicked {
+  animation: pvBoxClick 0.36s var(--spring);
+}
+
+@keyframes pvBoxClick {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.975); }
+  100% { transform: scale(1); }
+}
+
+.pv-drop {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 2;
+  will-change: transform, opacity;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.38) 0%, rgba(56, 189, 248, 0.24) 42%, transparent 72%);
+  transform: translate3d(-50%, -50%, 0) scale(0);
+  animation: pvLiquidDrop 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pvLiquidDrop {
+  0% { transform: translate3d(-50%, -50%, 0) scale(0); opacity: 0.85; }
+  100% { transform: translate3d(-50%, -50%, 0) scale(1); opacity: 0; }
+}
+
+@keyframes pvDockBlob {
+  0% { transform: scale(0.88); }
+  55% { transform: scale(1.06, 0.96); }
+  100% { transform: scale(1); }
+}
+
+/* Floating Curved Translucent Lower Taskbar (single lightweight blur layer) */
+.bottom-nav {
+  position: fixed;
+  bottom: max(12px, env(safe-area-inset-bottom, 12px));
+  left: 50%;
+  right: auto;
+  transform: translate3d(-50%, 0, 0);
+  width: min(calc(100vw - 24px), 470px);
+  z-index: 160;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.13) 0%, rgba(14, 24, 48, 0.66) 55%, rgba(7, 12, 26, 0.8) 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), inset 0 -1px 0 rgba(56, 189, 248, 0.18), 0 12px 32px rgba(0, 0, 0, 0.52);
+  padding: 6px 8px;
+  overflow: hidden;
+  gap: 4px;
+}
+
+.bottom-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14%;
+  right: 14%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), rgba(56, 189, 248, 0.85), transparent);
+  pointer-events: none;
+}
+
+.b-nav-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  padding: 7px 4px;
+  transition: background 0.22s ease, color 0.18s ease;
+}
+
+.b-nav-btn.active {
+  color: #fff;
+  background: linear-gradient(145deg, rgba(125, 211, 252, 0.36) 0%, rgba(10, 132, 255, 0.28) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 4px 14px rgba(10, 132, 255, 0.32);
+  animation: pvDockBlob 0.36s var(--spring);
+}
+
+.float-cart-bar {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(11, 21, 42, 0.82));
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 12px 30px rgba(0, 0, 0, 0.56);
+  border-radius: 28px;
+}
+.float-cart-info { min-width: 0; flex: 1; }
+.float-cart-summary { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.float-cart-sub { font-size: 11.2px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.float-cart-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+@media (max-width: 840px) {
+  .float-cart-bar {
+    bottom: 84px;
+    padding: 9px 12px 9px 16px;
+    border-radius: 26px;
+    gap: 8px;
+  }
+  .float-cart-sub { display: none; }
+  body { padding-bottom: 148px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-drop, .pv-clicked, .b-nav-btn.active { animation: none !important; }
 }
 </style>
 </head>
@@ -935,8 +1076,6 @@ footer.app-footer {
         <span class="live-tag" id="adminSyncBadge" style="margin:0;"><span class="pulse-dot"></span><span id="adminSyncText">Checking Cloud...</span></span>
         <button type="button" class="btn ghost sm" id="adminNotifPermBtn">Enable Alerts</button>
         <button type="button" class="btn ghost sm" id="adminRefreshBtn">Refresh</button>
-        <button type="button" class="btn ghost sm" id="adminDemoBtn">+ Test Order</button>
-        <button type="button" class="btn warn sm" id="adminSetupBtn">DB Setup</button>
         <button type="button" class="btn ghost sm" id="adminViewStoreBtn">Store</button>
         <button type="button" class="btn danger sm" id="adminBannerLogoutBtn">Sign Out</button>
       </div>
@@ -1003,13 +1142,13 @@ footer.app-footer {
 
 <!-- Floating Checkout Bar -->
 <div class="float-cart-bar" id="floatCartBar" hidden>
-  <div>
-    <div style="font-size:13px;font-weight:700;" id="floatCartSummary">1 item &bull; ₹500</div>
-    <div style="font-size:11.5px;color:var(--text-muted);">Ready for instant in-app checkout</div>
+  <div class="float-cart-info">
+    <div class="float-cart-summary" id="floatCartSummary">1 item &bull; ₹500</div>
+    <div class="float-cart-sub">Ready for instant in-app checkout</div>
   </div>
-  <div style="display:flex;gap:7px;">
+  <div class="float-cart-actions">
     <button type="button" class="btn ghost sm" id="floatViewCartBtn">Cart</button>
-    <button type="button" class="btn sm" id="floatCheckoutBtn">Place Order →</button>
+    <button type="button" class="btn sm" id="floatCheckoutBtn">Order →</button>
   </div>
 </div>
 
@@ -1273,24 +1412,6 @@ footer.app-footer {
   </div>
 </div>
 
-<!-- Admin Appwrite DB Setup Modal -->
-<div class="backdrop center" id="setupBackdrop" aria-hidden="true">
-  <div class="modal-panel" style="max-width:540px;" role="dialog" aria-modal="true" aria-label="Appwrite Database Setup">
-    <div class="panel-head">
-      <h3>Live Orders DB Setup (Appwrite)</h3>
-      <button type="button" class="close-x" id="closeSetupBtn" aria-label="Close">&times;</button>
-    </div>
-    <div class="panel-body" style="font-size:13px;color:var(--text-2);line-height:1.55;">
-      <p>To receive orders from any customer's phone into this Admin Panel, create one collection inside your Appwrite project (<span class="code-pill">6b000dfb0005f103de3d</span>):</p>
-      <ol style="padding-left:18px;display:grid;gap:7px;">
-        <li>Go to <strong>Databases</strong> &rarr; Create Database with custom ID <span class="code-pill">paradoverse_db</span></li>
-        <li>Inside it, Create Collection with custom ID <span class="code-pill">orders</span></li>
-        <li>Add String attributes (optional): <span class="code-pill">orderId</span>, <span class="code-pill">clientName</span>, <span class="code-pill">clientContact</span>, <span class="code-pill">clientEmail</span>, <span class="code-pill">itemsJson</span>, <span class="code-pill">status</span>, <span class="code-pill">format</span>, <span class="code-pill">duration</span>, <span class="code-pill">styles</span>, <span class="code-pill">priority</span>, <span class="code-pill">footageLink</span>, <span class="code-pill">notes</span>, <span class="code-pill">promoChannels</span>, <span class="code-pill">assignedDesk</span>, <span class="code-pill">adminNote</span>, <span class="code-pill">createdAt</span> + 1 Integer attribute: <span class="code-pill">total</span>.</li>
-        <li>Collection <strong>Settings &rarr; Permissions</strong> &rarr; Add Role <strong>Any</strong> &rarr; enable Create, Read, Update, Delete &rarr; Save.</li>
-      </ol>
-    </div>
-  </div>
-</div>
 
 <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
@@ -1688,7 +1809,7 @@ footer.app-footer {
     var badge = document.getElementById("adminSyncBadge");
     var txt = document.getElementById("adminSyncText");
     if (badge && txt) {
-      txt.textContent = state.cloudOnline ? "Appwrite Cloud Live" : "Local Mode (Click DB Setup)";
+      txt.textContent = state.cloudOnline ? "Appwrite Cloud Live" : "Local Mode";
       badge.style.borderColor = state.cloudOnline ? "rgba(134,239,172,0.45)" : "rgba(245,158,11,0.5)";
       badge.style.color = state.cloudOnline ? "#D1FAE5" : "#FDE68A";
     }
@@ -1704,7 +1825,7 @@ footer.app-footer {
     var grid = document.getElementById("adminOrdersGrid");
     if (!grid) return;
     if (!filtered.length) {
-      grid.innerHTML = '<div class="order-card" style="text-align:center;padding:34px;color:var(--text-2);">No orders match this filter. Click <strong>+ Test Order</strong> above or place one from the Shop tab.</div>';
+      grid.innerHTML = '<div class="order-card" style="text-align:center;padding:34px;color:var(--text-2);">No orders match this filter. New customer orders placed from the Shop tab will appear here.</div>';
       return;
     }
 
@@ -1801,7 +1922,7 @@ footer.app-footer {
   }
 
   function closeAllOverlays() {
-    ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "setupBackdrop"].forEach(function (id) {
+    ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
     });
@@ -2126,7 +2247,6 @@ footer.app-footer {
   document.getElementById("closeCheckoutBtn").addEventListener("click", closeAllOverlays);
   document.getElementById("closeAuthBtn").addEventListener("click", closeAllOverlays);
   document.getElementById("skipAuthBtn").addEventListener("click", closeAllOverlays);
-  document.getElementById("closeSetupBtn").addEventListener("click", closeAllOverlays);
 
   document.getElementById("adminNotifCloseBtn").addEventListener("click", function () {
     document.getElementById("adminOrderNotif").classList.remove("show");
@@ -2145,7 +2265,7 @@ footer.app-footer {
     }
   });
 
-  ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "setupBackdrop"].forEach(function (id) {
+  ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop"].forEach(function (id) {
     document.getElementById(id).addEventListener("click", function (e) { if (e.target.id === id) closeAllOverlays(); });
   });
 
@@ -2162,25 +2282,8 @@ footer.app-footer {
   document.getElementById("sucContinueBtn").addEventListener("click", function () { closeAllOverlays(); switchTab("shop"); });
   document.getElementById("refreshOrdersBtn").addEventListener("click", function () { syncOrdersFromCloud(true, false); });
   document.getElementById("adminRefreshBtn").addEventListener("click", function () { syncOrdersFromCloud(true, true); });
-  document.getElementById("adminSetupBtn").addEventListener("click", function () { openOverlay("setupBackdrop"); });
   document.getElementById("adminViewStoreBtn").addEventListener("click", function () { switchTab("shop"); });
   document.getElementById("adminBannerLogoutBtn").addEventListener("click", function () { document.getElementById("menuLogoutBtn").click(); });
-  document.getElementById("adminDemoBtn").addEventListener("click", function () {
-    var demo = {
-      orderId: "PV-TEST-" + String(Math.floor(1000 + Math.random() * 9000)),
-      clientName: "Rohan Sharma", clientContact: "+91 98765 43210", clientEmail: "rohan@example.com",
-      items: [{ id: "svc-reels", name: "Reels & Shorts Editing", price: 500, qty: 2 }],
-      total: 1000, status: "Ordered", format: "9:16 Vertical", duration: "30–60 sec",
-      styles: "Fast Viral Cuts, Dynamic Captions", priority: "Standard (24–48h)",
-      footageLink: "", notes: "Sample test order", promoChannels: "@paradoverse.media",
-      assignedDesk: "Manas Raj", adminNote: "", createdAt: new Date().toISOString()
-    };
-    state.orders.unshift(demo);
-    seenOrderIds[demo.orderId] = true;
-    safeWrite(SHARED_ORDERS_KEY, state.orders);
-    renderCustomerOrders(); renderAdminDashboard();
-    triggerNewOrderNotification(demo);
-  });
 
   var searchInput = document.getElementById("searchInput");
   var searchClear = document.getElementById("searchClearBtn");
@@ -2302,6 +2405,32 @@ footer.app-footer {
     } finally {
       this.disabled = false; this.textContent = "Verify & Sign In";
     }
+  });
+
+
+  /* Click-Only Liquid Drop Animation (zero animation while scrolling) */
+  document.addEventListener("click", function (e) {
+    var target = e.target.closest(".b-nav-btn, .p-card, .t-card, .net-box, .order-card, .stat-card, .admin-banner, .trial-strip, details.faq-item, .hero-compact, .d-box, .cart-row");
+    if (!target) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var rect = target.getBoundingClientRect();
+    var size = Math.min(Math.max(rect.width, rect.height) * 1.2, 420);
+    var x = e.clientX ? (e.clientX - rect.left) : (rect.width / 2);
+    var y = e.clientY ? (e.clientY - rect.top) : (rect.height / 2);
+    var drop = document.createElement("span");
+    drop.className = "pv-drop";
+    drop.style.width = size + "px";
+    drop.style.height = size + "px";
+    drop.style.left = x + "px";
+    drop.style.top = y + "px";
+    target.appendChild(drop);
+    target.classList.remove("pv-clicked");
+    void target.offsetWidth;
+    target.classList.add("pv-clicked");
+    setTimeout(function () {
+      if (drop.parentNode) drop.parentNode.removeChild(drop);
+      target.classList.remove("pv-clicked");
+    }, 540);
   });
 
   /* Init — if Admin is already logged in, open Admin Interface immediately on refresh */
