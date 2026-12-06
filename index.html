@@ -747,12 +747,58 @@ details.faq-item p { margin-top: 7px; font-size: 13px; color: var(--text-2); }
 }
 .toast.show { transform: translate3d(-50%, 0, 0); opacity: 1; }
 
-.otp-digits { display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; }
+/* Compact Login & OTP Modal */
+#authBackdrop .modal-panel {
+  max-width: 330px !important;
+  border-radius: 24px;
+}
+#authBackdrop .panel-head { padding: 11px 14px; }
+#authBackdrop .panel-head h3 { font-size: 15px; }
+#authBackdrop .close-x { width: 28px; height: 28px; font-size: 16px; }
+#authBackdrop .panel-body { padding: 12px 14px 14px; gap: 8px; }
+#authBackdrop .role-switch { padding: 3px; gap: 4px; }
+#authBackdrop .role-btn { height: 30px; font-size: 12px; }
+#authBackdrop #adminPassForm,
+#authBackdrop #authStep1,
+#authBackdrop #authStep2 { gap: 8px !important; }
+#authBackdrop #adminPassForm p,
+#authBackdrop #authRoleDesc,
+#authBackdrop .otp-hint { font-size: 11.8px !important; line-height: 1.38; }
+#authBackdrop .f-field { gap: 4px; font-size: 11.5px; }
+#authBackdrop .f-field input { padding: 8px 11px; border-radius: 12px; font-size: 12.8px; }
+#authBackdrop .btn.full { height: 35px; font-size: 12.5px; }
+#authBackdrop .btn.sm { height: 32px; padding: 0 12px; font-size: 12px; }
+#authBackdrop .msg-box { padding: 7px 10px; border-radius: 12px; font-size: 11.5px; }
+
+.otp-digits {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+  max-width: 246px;
+  width: 100%;
+  margin-inline: auto;
+}
 .otp-digit {
-  height: 48px; text-align: center; font-family: Outfit, sans-serif; font-size: 20px; font-weight: 700;
-  border-radius: 16px; border: 1px solid var(--border-strong); background: rgba(4, 7, 15, 0.8); color: #fff;
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  text-align: center;
+  font-family: Outfit, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: rgba(4, 7, 15, 0.8);
+  color: #fff;
 }
 .otp-digit:focus { border-color: var(--accent-sky); outline: none; }
+.otp-actions-row {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 7px;
+  align-items: center;
+}
 .msg-box { display: none; padding: 10px 14px; border-radius: 16px; font-size: 12.5px; }
 .msg-box.show { display: block; }
 .msg-box.error { background: rgba(255, 69, 58, 0.18); border: 1px solid rgba(255, 69, 58, 0.45); color: #FECACA; }
@@ -1353,7 +1399,7 @@ details.faq-item,
 
 <!-- Dual Customer (Default) / Admin (Username+Password OR Email OTP) Modal -->
 <div class="backdrop center" id="authBackdrop" aria-hidden="true">
-  <div class="modal-panel" style="max-width:425px;" role="dialog" aria-modal="true" aria-label="Sign In">
+  <div class="modal-panel" style="max-width:330px;" role="dialog" aria-modal="true" aria-label="Sign In">
     <div class="panel-head">
       <h3 id="authModalTitle">Sign In to Paradoverse</h3>
       <button type="button" class="close-x" id="closeAuthBtn" aria-label="Close">&times;</button>
@@ -1394,8 +1440,8 @@ details.faq-item,
       </div>
 
       <!-- Email OTP Step 2 -->
-      <div id="authStep2" style="display:grid;gap:11px;" hidden>
-        <div style="font-size:13px;color:var(--text-2);">Enter the 6-digit OTP sent to <strong id="authTargetEmail" style="color:#fff;"></strong></div>
+      <div id="authStep2" style="display:grid;gap:8px;" hidden>
+        <div class="otp-hint" style="color:var(--text-2);">Enter the 6-digit OTP sent to <strong id="authTargetEmail" style="color:#fff;"></strong></div>
         <div class="otp-digits" id="otpWrap">
           <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1">
           <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2">
@@ -1405,8 +1451,10 @@ details.faq-item,
           <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6">
         </div>
         <div class="msg-box" id="authMsg2"></div>
-        <button type="button" class="btn full" id="verifyOtpBtn">Verify &amp; Sign In</button>
-        <button type="button" class="btn ghost sm" id="changeEmailBtn">Back</button>
+        <div class="otp-actions-row">
+          <button type="button" class="btn ghost sm" id="changeEmailBtn">Back</button>
+          <button type="button" class="btn full" id="verifyOtpBtn">Verify &amp; Sign In</button>
+        </div>
       </div>
     </div>
   </div>
