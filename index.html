@@ -1028,6 +1028,18 @@ details.faq-item,
   justify-content: space-between;
   gap: 12px;
 }
+.receipt-lock-note {
+  font-size: 11.2px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.cancel-lock-note {
+  font-size: 11.2px;
+  color: #C084FC;
+  font-weight: 600;
+}
 .cancel-modal-panel {
   max-width: 380px !important;
   border-radius: 28px;
@@ -1202,6 +1214,16 @@ body {
   grid-template-columns: repeat(4, 1fr);
   gap: 5px;
 }
+#checkoutBackdrop #coTeamChips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+#checkoutBackdrop #coTeamChips .s-chip.active {
+  background: linear-gradient(135deg, #22C55E, #16A34A);
+  border-color: rgba(187, 247, 208, 0.7);
+  color: #fff;
+}
 #checkoutBackdrop #coStyleChips {
   grid-template-columns: repeat(3, 1fr);
 }
@@ -1330,6 +1352,199 @@ header.app-header {
   }
 }
 
+/* Compact Header Auth Group & Narrow Screen Fit */
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  min-width: 0;
+}
+.hdr-auth-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.hdr-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-2);
+  font-size: 11.2px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.hdr-mini-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
+.hdr-mini-btn.user-active {
+  background: rgba(48, 209, 88, 0.18);
+  border-color: rgba(48, 209, 88, 0.45);
+  color: #D1FAE5;
+}
+.hdr-mini-btn.admin-pill {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(245, 158, 11, 0.42);
+  color: #FDE68A;
+}
+.hdr-mini-btn.cust-pill {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #BAE6FD;
+}
+.hdr-mini-btn.logout-pill {
+  background: rgba(255, 69, 58, 0.16);
+  border-color: rgba(255, 69, 58, 0.45);
+  color: #FECACA;
+}
+.hdr-mini-btn.logout-pill:hover { background: rgba(255, 69, 58, 0.28); color: #fff; }
+
+/* My Account Page Styles */
+.acc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 14px;
+}
+.acc-card {
+  padding: 20px 22px;
+  border-radius: 32px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 18px rgba(0, 0, 0, 0.3);
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+.acc-profile-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.acc-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid var(--accent-sky);
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.32), rgba(129, 140, 248, 0.28));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Outfit, sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+  color: #fff;
+}
+.acc-role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.8px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.16);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: #BAE6FD;
+  margin-top: 4px;
+}
+.acc-role-badge.admin {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.48);
+  color: #FDE68A;
+}
+.acc-role-badge.guest {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--text-2);
+}
+.acc-info-list {
+  display: grid;
+  gap: 8px;
+}
+.acc-info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: rgba(4, 7, 15, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12.6px;
+}
+.acc-info-row span { color: var(--text-muted); font-weight: 600; }
+.acc-info-row strong { color: #fff; text-align: right; word-break: break-word; }
+.acc-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.acc-stat-pill {
+  padding: 11px 10px;
+  border-radius: 20px;
+  background: rgba(4, 7, 15, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  text-align: center;
+}
+.acc-stat-pill .num {
+  font-family: Outfit, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #7DD3FC;
+}
+.acc-stat-pill .lbl {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-top: 2px;
+}
+.acc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 6-item bottom nav fit on narrow screens */
+.bottom-nav {
+  grid-template-columns: repeat(6, 1fr);
+  width: min(calc(100vw - 14px), 500px);
+  padding: 5px 5px;
+  gap: 2px;
+}
+.b-nav-btn {
+  font-size: 9.8px;
+  padding: 6px 2px;
+  gap: 2px;
+}
+.b-nav-btn .ic { width: 15px; height: 15px; }
+.b-badge { right: 10%; }
+
+@media (max-width: 560px) {
+  .wrap { width: min(100% - 14px, 1160px); }
+  .header-row { gap: 5px; min-height: 52px; padding: 6px 0; }
+  .header-left { gap: 5px; }
+  .icon-btn { width: 32px; height: 32px; }
+  .brand-logo { width: 26px; height: 26px; border-radius: 9px; }
+  .brand-name { font-size: 12.2px; letter-spacing: 0.05em; }
+  .hdr-auth-group { gap: 2px; padding: 2px; }
+  .hdr-mini-btn { height: 26px; padding: 0 6px; font-size: 10.2px; max-width: 72px; }
+  #openCartBtn { height: 30px; padding: 0 8px; font-size: 11px; gap: 4px; }
+  #headerCartTotal { display: none; }
+}
+
 /* Team Direct Contact Footer Card */
 .team-contact-card {
   margin-top: 16px;
@@ -1376,10 +1591,433 @@ header.app-header {
   word-break: break-all;
 }
 
+
+/* === Universal Zero-Overflow & Compact Mobile Layout === */
+.app-main, .app-view,
+.product-grid > *, .team-grid > *, .net-grid > *, .orders-list > *,
+.stats-grid > *, .acc-grid > *, .admin-details-grid > *, .team-contact-grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.acc-name-title {
+  font-family: Outfit, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.acc-sub-text {
+  font-size: 11.8px;
+  color: var(--text-muted);
+  line-height: 1.35;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.acc-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+}
+.acc-card {
+  min-width: 0;
+  max-width: 100%;
+  padding: 15px 16px;
+  border-radius: 24px;
+  gap: 11px;
+}
+.acc-profile-head {
+  gap: 11px;
+  min-width: 0;
+}
+.acc-avatar {
+  width: 46px;
+  height: 46px;
+  font-size: 17px;
+}
+.acc-mini-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.acc-stat-pill {
+  min-width: 0;
+  padding: 9px 6px;
+  border-radius: 16px;
+}
+.acc-stat-pill .num {
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.acc-stat-pill .lbl {
+  font-size: 10px;
+}
+.acc-info-list {
+  gap: 6px;
+}
+.acc-info-row {
+  min-width: 0;
+  padding: 8px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+}
+.acc-info-row span {
+  flex-shrink: 0;
+}
+.acc-info-row strong {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.acc-actions {
+  gap: 6px;
+}
+.acc-actions .btn.sm {
+  height: 32px;
+  padding: 0 11px;
+  font-size: 11.6px;
+}
+
+/* Header zero-overflow guarantee */
+.header-row {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.header-left {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.brand-btn {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.brand-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Bottom Nav: 6 clean equal slots, zero clipping */
+.bottom-nav {
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  width: min(calc(100vw - 12px), 480px) !important;
+  padding: 5px 4px !important;
+  gap: 1px !important;
+}
+.b-nav-btn {
+  min-width: 0;
+  padding: 5px 2px !important;
+  font-size: 9.2px !important;
+  gap: 2px !important;
+  letter-spacing: -0.01em;
+}
+.b-nav-btn span:not(.b-badge) {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.b-nav-btn .ic {
+  width: 15px;
+  height: 15px;
+}
+.b-badge {
+  right: 8%;
+  top: 1px;
+  min-width: 14px;
+  height: 14px;
+  font-size: 8.8px;
+}
+
+/* Compact Mobile Scaling across ALL pages (Shop, Bundles, Team, Orders, Account, Admin, FAQ) */
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 14px); }
+  main.app-main { padding: 10px 0 18px; }
+  body { padding-bottom: 104px; }
+
+  /* Ultra-compact single-row header */
+  .header-row { gap: 4px; min-height: 48px; padding: 5px 0; }
+  .header-left { gap: 4px; }
+  .icon-btn { width: 30px; height: 30px; flex-shrink: 0; }
+  .icon-btn .ic { width: 14px; height: 14px; }
+  .brand-btn { gap: 5px; }
+  .brand-logo { width: 24px; height: 24px; border-radius: 8px; flex-shrink: 0; }
+  .brand-name { font-size: 11.4px; letter-spacing: 0.03em; }
+  .header-right { gap: 3px; flex-shrink: 0; }
+  .hdr-auth-group { gap: 2px; padding: 2px; }
+  .hdr-mini-btn {
+    height: 24px;
+    padding: 0 5.5px;
+    font-size: 9.6px;
+    max-width: 58px;
+  }
+  #openCartBtn {
+    height: 28px;
+    padding: 0 7px;
+    font-size: 10.5px;
+    gap: 3px;
+  }
+  #openCartBtn .ic-sm { width: 12px; height: 12px; }
+  #headerCartTotal { display: none; }
+
+  /* Compact View Headers */
+  .view-head { margin-bottom: 10px; gap: 6px; }
+  .view-head h2 { font-size: 18px; }
+  .view-head p { font-size: 11.6px; line-height: 1.35; }
+
+  /* Compact Hero & Catalog */
+  .hero-compact {
+    padding: 14px 15px;
+    border-radius: 22px;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .live-tag { font-size: 10px; padding: 3px 9px; margin-bottom: 5px; }
+  .hero-compact h1 { font-size: 20px; }
+  .hero-compact p { font-size: 11.8px; margin-top: 4px; }
+  .hero-compact-right { gap: 6px; }
+
+  .catalog-toolbar { gap: 7px; margin-bottom: 10px; }
+  .search-box input { height: 35px; font-size: 12.4px; }
+  .f-pill { height: 30px; padding: 0 11px; font-size: 11.4px; }
+
+  /* Compact Cards Everywhere */
+  .product-grid, .team-grid, .net-grid, .orders-list, .acc-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .p-card, .order-card, .net-box, .admin-banner, .trial-strip,
+  .orders-support-card, .team-contact-card, .acc-card {
+    padding: 13px 14px;
+    border-radius: 22px;
+  }
+  .t-card {
+    padding: 12px 13px;
+    border-radius: 22px;
+    gap: 10px;
+  }
+  .t-avatar { width: 42px; height: 42px; font-size: 14px; }
+  .t-info h3 { font-size: 13.8px; }
+  .t-role { font-size: 10.6px; }
+  .t-bio { font-size: 11.2px; }
+
+  .p-price { font-size: 16.5px; }
+  .p-card h3 { font-size: 14.8px; }
+  .p-card p { font-size: 11.8px; }
+  .p-meta { font-size: 10.8px; margin-top: 6px; }
+  .p-actions { margin-top: 10px; padding-top: 9px; gap: 7px; }
+
+  /* Compact Buttons & Forms */
+  .btn.sm { height: 30px; padding: 0 10px; font-size: 11.2px; }
+  .qty-stepper { height: 30px; }
+  .qty-stepper button { width: 22px; height: 22px; }
+  .qty-stepper span { font-size: 12px; }
+
+  /* Compact Order Tracker & Admin Stats */
+  .tracker { padding: 8px 6px; gap: 3px; border-radius: 16px; }
+  .track-dot { width: 20px; height: 20px; font-size: 9.8px; margin-bottom: 3px; }
+  .track-label { font-size: 9.6px; }
+  .order-contact-strip { padding: 9px 11px; border-radius: 16px; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .stat-card { padding: 12px 13px; border-radius: 18px; }
+  .stat-val { font-size: 19px; }
+  .d-box { padding: 10px 12px; border-radius: 16px; }
+  details.faq-item { padding: 12px 15px; border-radius: 20px; margin-bottom: 8px; }
+  details.faq-item summary { font-size: 13px; }
+  details.faq-item p { font-size: 12px; }
+
+  /* Compact My Account Form */
+  #accProfileForm { gap: 7px !important; }
+  #accProfileForm .f-field { font-size: 11.2px; gap: 3px; }
+  #accProfileForm .f-field input { padding: 8px 11px; border-radius: 12px; font-size: 12.2px; }
+}
+
+
+/* === 120FPS GPU-COMPOSITED LIQUID, DOPPLER & BUTTERFLY MOTION ENGINE === */
+:root {
+  --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --ease-doppler: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ambient 120fps Butterfly / Light-Mote Canvas */
+#pvMotionCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.72;
+}
+
+/* Pure GPU-composited Liquid Glass Specular Sheen on Hero */
+.hero-compact::after {
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(56, 189, 248, 0.09) 46%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(129, 140, 248, 0.09) 54%,
+    transparent 65%
+  );
+  transform: translate3d(-65%, 0, 0) skewX(-14deg);
+  animation: pvLiquidSheen 7.5s var(--ease-fluid) infinite;
+  will-change: transform;
+}
+
+@keyframes pvLiquidSheen {
+  0%, 18% { transform: translate3d(-70%, 0, 0) skewX(-14deg); }
+  52%, 100% { transform: translate3d(70%, 0, 0) skewX(-14deg); }
+}
+
+/* Doppler Pulse Wave on Live Indicator Dot */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(48, 209, 88, 0.75);
+  transform: scale3d(0.7, 0.7, 1);
+  opacity: 0.9;
+  animation: pvDopplerPulse 2.1s var(--ease-doppler) infinite;
+}
+@keyframes pvDopplerPulse {
+  0% { transform: scale3d(0.8, 0.8, 1); opacity: 0.95; }
+  100% { transform: scale3d(2.6, 2.6, 1); opacity: 0; }
+}
+
+/* View Transition: Smooth Doppler Glide */
+.app-view.active {
+  animation: pvDopplerViewIn 0.34s var(--ease-doppler) both !important;
+}
+@keyframes pvDopplerViewIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale3d(0.99, 0.99, 1);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+}
+
+/* Butterfly Cascade Card Entrance (GPU-only transform + opacity) */
+.pv-cascade {
+  animation: pvButterflyIn 0.42s var(--ease-spring) both;
+  animation-delay: var(--pv-d, 0ms);
+}
+@keyframes pvButterflyIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale3d(0.96, 0.96, 1) rotateX(4deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(0, -1.5px, 0) scale3d(1.006, 1.006, 1) rotateX(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0deg);
+  }
+}
+
+/* Silky 120fps Spring Tactile Press on Interactive Elements */
+.btn, .pill-btn, .icon-btn, .f-pill, .s-chip, .st-btn, .top-tab, .b-nav-btn, .hdr-mini-btn, .ch-chip {
+  transition: transform 0.22s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, color 0.16s ease, opacity 0.16s ease !important;
+  backface-visibility: hidden;
+}
+.btn:active, .pill-btn:active, .icon-btn:active, .f-pill:active, .s-chip:active, .st-btn:active, .hdr-mini-btn:active, .b-nav-btn:active {
+  transform: scale3d(0.93, 0.93, 1) !important;
+}
+
+/* Subtle GPU Lift on Hover (Desktop pointers only, zero scroll lag on touch) */
+@media (hover: hover) and (pointer: fine) {
+  .p-card, .t-card, .order-card, .stat-card, .acc-card, .team-contact-item {
+    transition: transform 0.28s var(--ease-spring), border-color 0.2s ease !important;
+  }
+  .p-card:hover, .t-card:hover, .stat-card:hover, .acc-card:hover {
+    transform: translate3d(0, -3px, 0) scale3d(1.008, 1.008, 1) !important;
+    border-color: var(--border-accent);
+  }
+}
+
+/* Liquid Doppler Ripple Ring on Tap/Click (re-enabled cleanly, GPU-only) */
+.pv-liquid-wave {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(56, 189, 248, 0.26) 35%,
+    rgba(129, 140, 248, 0.16) 60%,
+    transparent 74%
+  );
+  border: 1px solid rgba(125, 211, 252, 0.38);
+  transform: translate3d(-50%, -50%, 0) scale3d(0, 0, 1);
+  animation: pvDopplerRipple 0.56s var(--ease-doppler) forwards;
+  will-change: transform, opacity;
+}
+@keyframes pvDopplerRipple {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale3d(0.05, 0.05, 1);
+    opacity: 0.9;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale3d(1.18, 1.18, 1);
+    opacity: 0;
+  }
+}
+
+/* Elastic Spring Modals & Drawers */
+.backdrop {
+  transition: opacity 0.22s var(--ease-fluid) !important;
+}
+.drawer-panel {
+  transition: transform 0.32s var(--ease-doppler) !important;
+}
+.modal-panel {
+  transition: transform 0.34s var(--ease-spring), opacity 0.22s var(--ease-fluid) !important;
+}
+.b-nav-btn.active {
+  animation: pvDockLiquid 0.38s var(--ease-spring) !important;
+}
+@keyframes pvDockLiquid {
+  0% { transform: scale3d(0.86, 0.92, 1); }
+  55% { transform: scale3d(1.06, 0.97, 1); }
+  100% { transform: scale3d(1, 1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pvMotionCanvas { display: none !important; }
+  .hero-compact::after, .pulse-dot::after, .pv-cascade, .pv-liquid-wave, .app-view.active, .b-nav-btn.active {
+    animation: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
 <div class="pv-bg" aria-hidden="true"></div>
+<canvas id="pvMotionCanvas" aria-hidden="true"></canvas>
 
 <!-- Live Admin Drop-Down Notification -->
 <div class="order-notif-drop" id="adminOrderNotif" role="alert" aria-live="assertive">
@@ -1417,11 +2055,16 @@ header.app-header {
       <button type="button" class="top-tab" data-tab="team">Team &amp; Network</button>
       <button type="button" class="top-tab" data-tab="orders">My Orders <span class="tab-badge" id="topOrdersBadge">0</span></button>
       <button type="button" class="top-tab admin-tab" data-tab="admin" id="topAdminTab" hidden>Admin Panel <span class="tab-badge" id="topAdminBadge">0</span></button>
+      <button type="button" class="top-tab" data-tab="account">My Account</button>
       <button type="button" class="top-tab" data-tab="faq">Help</button>
     </nav>
 
     <div class="header-right">
-      <button type="button" class="pill-btn" id="topAuthBtn">Login</button>
+      <div class="hdr-auth-group" id="hdrAuthGroup">
+        <button type="button" class="hdr-mini-btn cust-pill" id="topAuthBtn" title="Account / Customer Login">Customer</button>
+        <button type="button" class="hdr-mini-btn admin-pill" id="topAdminQuickBtn" title="Admin Login / Panel">Admin</button>
+        <button type="button" class="hdr-mini-btn logout-pill" id="topLogoutBtn" title="Log Out" hidden>Logout</button>
+      </div>
       <button type="button" class="pill-btn primary" id="openCartBtn">
         <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
         <span id="headerCartCount">0</span>
@@ -1439,7 +2082,7 @@ header.app-header {
       <div class="hero-compact-left">
         <div class="live-tag"><span class="pulse-dot"></span> Studio Live &bull; Instant In-App Ordering</div>
         <h1>We create beyond limits.</h1>
-        <p>Pick video editing, VFX, or promotion services, place your order in-app with direct WhatsApp confirmation, and track or cancel anytime in My Orders.</p>
+        <p>Pick video editing, VFX, or promotion services, place your order in-app with direct WhatsApp confirmation, and track live in My Orders (cancellable before Proceeding).</p>
       </div>
       <div class="hero-compact-right">
         <button type="button" class="btn sm" id="heroQuickCheckoutBtn">Checkout Now</button>
@@ -1540,7 +2183,7 @@ header.app-header {
     <div class="view-head">
       <div>
         <h2>My Orders &amp; Live Tracking</h2>
-        <p id="ordersSubtitle">Track your order live, cancel anytime, or contact us directly on WhatsApp, Instagram, or Email.</p>
+        <p id="ordersSubtitle">Track your order live, cancel before Proceeding, download receipts after acceptance, or contact us directly.</p>
       </div>
       <button type="button" class="btn ghost sm" id="refreshOrdersBtn">Refresh Status</button>
     </div>
@@ -1599,6 +2242,81 @@ header.app-header {
     <div class="orders-list" id="adminOrdersGrid"></div>
   </section>
 
+  <!-- TAB 6: MY ACCOUNT -->
+  <section class="app-view" id="view-account" data-view="account">
+    <div class="view-head">
+      <div>
+        <h2>My Account</h2>
+        <p>Manage your Paradoverse profile, login role, saved details, and sign out anytime.</p>
+      </div>
+    </div>
+
+    <div class="acc-grid">
+      <div class="acc-card">
+        <div class="acc-profile-head">
+          <div class="acc-avatar" id="accAvatar">G</div>
+          <div style="min-width:0;flex:1;">
+            <div class="acc-name-title" id="accDisplayName">Guest Visitor</div>
+            <div class="acc-sub-text" id="accSubLabel">Not signed in</div>
+            <span class="acc-role-badge guest" id="accRoleBadge">Guest</span>
+          </div>
+        </div>
+
+        <div class="acc-mini-stats">
+          <div class="acc-stat-pill">
+            <div class="num" id="accStatOrders">0</div>
+            <div class="lbl">Orders</div>
+          </div>
+          <div class="acc-stat-pill">
+            <div class="num" id="accStatActive" style="color:#C084FC;">0</div>
+            <div class="lbl">Active</div>
+          </div>
+          <div class="acc-stat-pill">
+            <div class="num" id="accStatSpent" style="color:#86EFAC;">₹0</div>
+            <div class="lbl">Total</div>
+          </div>
+        </div>
+
+        <div class="acc-info-list">
+          <div class="acc-info-row"><span>Username</span><strong id="accInfoUsername">Guest</strong></div>
+          <div class="acc-info-row"><span>Account Type</span><strong id="accInfoRole">Guest Visitor</strong></div>
+          <div class="acc-info-row"><span>Email</span><strong id="accInfoEmail">Not linked</strong></div>
+          <div class="acc-info-row"><span>Phone</span><strong id="accInfoPhone">Not saved</strong></div>
+        </div>
+
+        <div class="acc-actions">
+          <button type="button" class="btn sm" id="accCustomerLoginBtn">Customer Login</button>
+          <button type="button" class="btn warn sm" id="accAdminLoginBtn">Admin Login</button>
+          <button type="button" class="btn warn sm" id="accOpenAdminBtn" hidden>Open Admin Panel</button>
+          <button type="button" class="btn ghost sm" id="accViewOrdersBtn">My Orders</button>
+          <button type="button" class="btn danger sm" id="accLogoutBtn" hidden>Sign Out / Logout</button>
+        </div>
+      </div>
+
+      <div class="acc-card">
+        <div>
+          <h3 style="font-family:Outfit,sans-serif;font-size:16.5px;font-weight:700;color:#fff;">Saved Contact &amp; Checkout Info</h3>
+          <p style="font-size:12.2px;color:var(--text-2);margin-top:2px;">Pre-fills automatically when you place an order.</p>
+        </div>
+        <form id="accProfileForm" style="display:grid;gap:10px;" novalidate>
+          <label class="f-field">
+            Your Name / Brand
+            <input type="text" id="accEditName" placeholder="e.g. Manas / Studio XYZ">
+          </label>
+          <label class="f-field">
+            Phone / WhatsApp Number
+            <input type="tel" id="accEditPhone" placeholder="+91 98765 43210">
+          </label>
+          <label class="f-field">
+            Contact Email
+            <input type="email" id="accEditEmail" placeholder="you@example.com">
+          </label>
+          <button type="submit" class="btn success sm full">Save Account Details</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- TAB 6: HELP & FAQ -->
   <section class="app-view" id="view-faq" data-view="faq">
     <div class="view-head">
@@ -1609,7 +2327,7 @@ header.app-header {
     </div>
     <details class="faq-item" open>
       <summary>How do I place, track, or cancel an order?</summary>
-      <p>Tap <strong>+ Add</strong> or <strong>Order Now</strong> on any service, fill in your quick project specs, and tap <strong>Place Order &amp; Send on WhatsApp</strong>. Your order is saved live to both <strong>My Orders</strong> and the Paradoverse Admin Dashboard, and opens Manas's Business WhatsApp with your details. You can cancel or message us via WhatsApp, Instagram, or Email anytime from <strong>My Orders</strong>.</p>
+      <p>Tap <strong>+ Add</strong> or <strong>Order Now</strong> on any service, fill in your quick project specs, and tap <strong>Place Order &amp; Send on WhatsApp</strong>. Your order is saved live to both <strong>My Orders</strong> and the Paradoverse Admin Dashboard, and opens Manas's Business WhatsApp with your details. You can cancel before the order enters <strong>Proceeding</strong>, download your receipt once <strong>Accepted</strong>, or message us via WhatsApp, Instagram, or Email from <strong>My Orders</strong>.</p>
     </details>
     <details class="faq-item">
       <summary>How fast do you deliver Reels, Shorts, and VFX edits?</summary>
@@ -1669,6 +2387,10 @@ header.app-header {
     <span>Cart</span>
     <span class="b-badge" id="bottomCartBadge" hidden>0</span>
   </button>
+  <button type="button" class="b-nav-btn" data-tab="account">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span>Account</span>
+  </button>
 </nav>
 
 <!-- Left Side Menu Drawer -->
@@ -1691,6 +2413,7 @@ header.app-header {
       <button type="button" class="btn ghost full" data-menu-tab="bundles" style="justify-content:flex-start;">Bundle Plans</button>
       <button type="button" class="btn ghost full" data-menu-tab="team" style="justify-content:flex-start;">Team &amp; Promo Network</button>
       <button type="button" class="btn ghost full" data-menu-tab="orders" style="justify-content:flex-start;">My Orders &amp; Tracking</button>
+      <button type="button" class="btn ghost full" data-menu-tab="account" style="justify-content:flex-start;">My Account</button>
       <button type="button" class="btn warn full" data-menu-tab="admin" id="menuAdminBtn" style="justify-content:flex-start;" hidden>Admin Panel (Orders)</button>
       <button type="button" class="btn ghost full" data-menu-tab="faq" style="justify-content:flex-start;">Help &amp; FAQ</button>
     </div>
@@ -1801,6 +2524,10 @@ header.app-header {
               </div>
             </div>
             <div class="f-field">
+              <span>Assign Team Member * <small id="coTeamReqHint" style="color:#FDE68A;font-weight:600;">(Select 1 required)</small></span>
+              <div class="spec-chips" id="coTeamChips"></div>
+            </div>
+            <div class="f-field">
               <span>Style &amp; Extras</span>
               <div class="spec-chips" id="coStyleChips">
                 <button type="button" class="s-chip active" data-style="Fast Viral Cuts">Viral Cuts</button>
@@ -1849,9 +2576,10 @@ header.app-header {
           <a class="btn mail sm" id="sucMailLink" href="mailto:paradoverse69@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
-          <button type="button" class="btn ghost sm" id="sucReceiptBtn">Download Receipt</button>
+          <button type="button" class="btn ghost sm" id="sucReceiptBtn" disabled title="Available after order is accepted">Download Receipt</button>
           <button type="button" class="btn sm" id="sucTrackBtn">My Orders</button>
         </div>
+        <div id="sucReceiptHint" style="font-size:11.4px;color:var(--text-muted);margin-top:-4px;">Receipt can be downloaded in My Orders only after your order is Accepted.</div>
         <button type="button" class="divider-link" id="sucContinueBtn">Continue Shopping</button>
       </div>
     </div>
@@ -2309,6 +3037,7 @@ header.app-header {
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (tabName === "orders" || tabName === "admin") syncOrdersFromCloud(false, false);
     renderCartUI();
+    if (window.pvCascadeView) window.pvCascadeView(tabName);
   }
 
   function renderCardHtml(it) {
@@ -2424,7 +3153,14 @@ header.app-header {
 
     container.innerHTML = list.map(function (ord, idx) {
       var st = mapStatus(ord.status);
-      var canCancel = st !== "Cancelled" && st !== "Done 👍";
+      var canCancel = st === "Ordered" || st === "Accepted";
+      var canDownloadReceipt = st === "Accepted" || st === "Proceeding" || st === "Done 👍";
+      var receiptHintHtml = st === "Ordered"
+        ? '<span class="receipt-lock-note">Receipt available only after order is Accepted</span>'
+        : (st === "Cancelled" ? '<span class="receipt-lock-note" style="color:#FCA5A5;">Receipt unavailable for cancelled orders</span>' : '');
+      var cancelAreaHtml = canCancel
+        ? '<button type="button" class="btn danger sm" data-cancel-oid="' + esc(ord.orderId) + '">Cancel Order</button>'
+        : (st === "Proceeding" ? '<span class="cancel-lock-note">Cannot cancel during Proceeding</span>' : '');
       var itemsStr = (ord.items || []).map(function (i) { return esc(i.name) + (i.qty > 1 ? " × " + i.qty : ""); }).join(" • ");
       var dateStr = ord.createdAt ? new Date(ord.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
       var waHelpUrl = buildInquiryWaUrl(ord);
@@ -2444,11 +3180,12 @@ header.app-header {
             '</div>' +
           '</div>' +
           '<div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:space-between;align-items:center;">' +
-            '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+            '<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">' +
               '<button type="button" class="btn ghost sm" data-reorder-idx="' + idx + '">Reorder</button>' +
-              '<button type="button" class="btn ghost sm" data-receipt-idx="' + idx + '">Download Receipt</button>' +
+              '<button type="button" class="btn ghost sm" data-receipt-idx="' + idx + '"' + (canDownloadReceipt ? '' : ' disabled title="Available after order is accepted"') + '>Download Receipt</button>' +
+              receiptHintHtml +
             '</div>' +
-            (canCancel ? '<button type="button" class="btn danger sm" data-cancel-oid="' + esc(ord.orderId) + '">Cancel Order</button>' : '') +
+            cancelAreaHtml +
           '</div>' +
         '</div>'
       );
@@ -2532,8 +3269,83 @@ header.app-header {
     state.pollTimer = setInterval(function () { syncOrdersFromCloud(false, true); }, 10000);
   }
 
+  function emailPrefix(em) {
+    var s = String(em || "").trim();
+    if (!s) return "";
+    return s.indexOf("@") !== -1 ? s.split("@")[0] : s;
+  }
+
+  function renderAccountView() {
+    var all = state.orders || [];
+    var activeCount = all.filter(function (o) {
+      var st = mapStatus(o.status);
+      return st === "Ordered" || st === "Accepted" || st === "Proceeding";
+    }).length;
+    var totalSpent = all.filter(function (o) { return mapStatus(o.status) !== "Cancelled"; })
+      .reduce(function (sum, o) { return sum + Number(o.total || 0); }, 0);
+
+    var avatarEl = document.getElementById("accAvatar");
+    var nameEl = document.getElementById("accDisplayName");
+    var subEl = document.getElementById("accSubLabel");
+    var badgeEl = document.getElementById("accRoleBadge");
+    var infoUser = document.getElementById("accInfoUsername");
+    var infoRole = document.getElementById("accInfoRole");
+    var infoEmail = document.getElementById("accInfoEmail");
+    var infoPhone = document.getElementById("accInfoPhone");
+
+    var custLoginBtn = document.getElementById("accCustomerLoginBtn");
+    var admLoginBtn = document.getElementById("accAdminLoginBtn");
+    var openAdmBtn = document.getElementById("accOpenAdminBtn");
+    var logoutBtn = document.getElementById("accLogoutBtn");
+
+    var loggedIn = state.isAdmin || Boolean(state.user && state.user.email);
+    var shortName = state.isAdmin
+      ? ADMIN_USER
+      : (state.user && state.user.email ? emailPrefix(state.user.email) : (state.clientName || "Guest Visitor"));
+
+    if (avatarEl) avatarEl.textContent = (shortName || "G").slice(0, 2).toUpperCase();
+    if (nameEl) nameEl.textContent = shortName;
+    if (subEl) {
+      subEl.textContent = state.isAdmin
+        ? "Signed in as Admin"
+        : (state.user && state.user.email ? "Signed in as Customer" : "Sign in to sync your orders across devices");
+    }
+    if (badgeEl) {
+      badgeEl.className = "acc-role-badge " + (state.isAdmin ? "admin" : (loggedIn ? "" : "guest"));
+      badgeEl.textContent = state.isAdmin ? "Admin" : (loggedIn ? "Customer" : "Guest");
+    }
+    if (infoUser) infoUser.textContent = state.isAdmin ? ADMIN_USER : (loggedIn ? emailPrefix(state.user.email) : "Guest");
+    if (infoRole) infoRole.textContent = state.isAdmin ? "Paradoverse Admin" : (loggedIn ? "Verified Customer" : "Guest Visitor");
+    if (infoEmail) infoEmail.textContent = state.isAdmin ? ADMIN_EMAIL : ((state.user && state.user.email) || state.clientEmail || "Not linked");
+    if (infoPhone) infoPhone.textContent = state.clientPhone || "Not saved";
+
+    var stOrd = document.getElementById("accStatOrders");
+    var stAct = document.getElementById("accStatActive");
+    var stSp = document.getElementById("accStatSpent");
+    if (stOrd) stOrd.textContent = String(all.length);
+    if (stAct) stAct.textContent = String(activeCount);
+    if (stSp) stSp.textContent = inr(totalSpent);
+
+    if (custLoginBtn) {
+      custLoginBtn.hidden = Boolean(!state.isAdmin && loggedIn);
+      custLoginBtn.textContent = state.isAdmin ? "Switch to Customer" : "Customer Login";
+    }
+    if (admLoginBtn) admLoginBtn.hidden = state.isAdmin;
+    if (openAdmBtn) openAdmBtn.hidden = !state.isAdmin;
+    if (logoutBtn) logoutBtn.hidden = !loggedIn;
+
+    var edName = document.getElementById("accEditName");
+    var edPhone = document.getElementById("accEditPhone");
+    var edEmail = document.getElementById("accEditEmail");
+    if (edName && document.activeElement !== edName) edName.value = state.clientName || (loggedIn && !state.isAdmin ? shortName : "");
+    if (edPhone && document.activeElement !== edPhone) edPhone.value = state.clientPhone || "";
+    if (edEmail && document.activeElement !== edEmail) edEmail.value = state.clientEmail || (state.user && state.user.email) || "";
+  }
+
   function renderAuthUI() {
     var topBtn = document.getElementById("topAuthBtn");
+    var topAdminQuickBtn = document.getElementById("topAdminQuickBtn");
+    var topLogoutBtn = document.getElementById("topLogoutBtn");
     var mName = document.getElementById("menuAccName");
     var mEmail = document.getElementById("menuAccEmail");
     var mLogin = document.getElementById("menuLoginBtn");
@@ -2548,29 +3360,51 @@ header.app-header {
     topAdminTab.hidden = !state.isAdmin;
     menuAdminBtn.hidden = !state.isAdmin;
 
-    topBtn.classList.remove("signed-in", "admin-signed");
+    topBtn.classList.remove("user-active", "cust-pill");
     if (state.isAdmin) {
-      topBtn.textContent = "Admin";
-      topBtn.classList.add("admin-signed");
-      mName.textContent = "Paradoverse Admin";
-      mEmail.textContent = ADMIN_USER + " (" + ADMIN_EMAIL + ")";
+      var admShort = ADMIN_USER;
+      topBtn.textContent = admShort;
+      topBtn.classList.add("user-active");
+      topBtn.title = "My Account (" + admShort + ")";
+      if (topAdminQuickBtn) {
+        topAdminQuickBtn.textContent = "Admin";
+        topAdminQuickBtn.hidden = false;
+      }
+      if (topLogoutBtn) topLogoutBtn.hidden = false;
+      mName.textContent = admShort;
+      mEmail.textContent = "Admin Account";
       mLogin.hidden = true;
       mLogout.hidden = false;
       startAdminPolling();
     } else if (state.user && state.user.email) {
-      topBtn.textContent = state.user.email.split("@")[0];
-      topBtn.classList.add("signed-in");
-      mName.textContent = state.user.name || state.user.email.split("@")[0];
-      mEmail.textContent = state.user.email;
+      var shortName = emailPrefix(state.user.email);
+      topBtn.textContent = shortName;
+      topBtn.classList.add("user-active");
+      topBtn.title = "My Account (" + shortName + ")";
+      if (topAdminQuickBtn) {
+        topAdminQuickBtn.textContent = "Admin";
+        topAdminQuickBtn.hidden = false;
+      }
+      if (topLogoutBtn) topLogoutBtn.hidden = false;
+      mName.textContent = shortName;
+      mEmail.textContent = "Customer Account";
       mLogin.hidden = true;
       mLogout.hidden = false;
     } else {
-      topBtn.textContent = "Login";
+      topBtn.textContent = "Customer";
+      topBtn.classList.add("cust-pill");
+      topBtn.title = "Customer Login";
+      if (topAdminQuickBtn) {
+        topAdminQuickBtn.textContent = "Admin";
+        topAdminQuickBtn.hidden = false;
+      }
+      if (topLogoutBtn) topLogoutBtn.hidden = true;
       mName.textContent = "Guest Visitor";
       mEmail.textContent = "Sign in as Customer or Admin";
       mLogin.hidden = false;
       mLogout.hidden = true;
     }
+    renderAccountView();
   }
 
   function renderAll() {
@@ -2579,6 +3413,7 @@ header.app-header {
     renderCartUI();
     renderCustomerOrders();
     renderAdminDashboard();
+    renderAccountView();
     renderAuthUI();
   }
 
@@ -2672,6 +3507,42 @@ header.app-header {
     return false;
   }
 
+  function updateCheckoutSummaryExtras() {
+    var extras = [];
+    if (state.selectedMember) extras.push("Assigned: " + state.selectedMember);
+    else extras.push("Assign 1 team member to order");
+    if (state.selectedChannels.length) extras.push("Pages: " + state.selectedChannels.join(", "));
+    var el = document.getElementById("coSummaryExtras");
+    if (el) el.textContent = extras.join(" • ");
+  }
+
+  function renderCheckoutTeamChips() {
+    var wrap = document.getElementById("coTeamChips");
+    var hint = document.getElementById("coTeamReqHint");
+    var submitBtn = document.getElementById("submitOrderBtn");
+    if (wrap) {
+      wrap.innerHTML = TEAM.map(function (m) {
+        var active = state.selectedMember === m.name;
+        var shortLabel = m.name.split(" ")[0];
+        return '<button type="button" class="s-chip' + (active ? ' active' : '') + '" data-co-member="' + esc(m.name) + '" title="' + esc(m.name + ' — ' + m.role) + '">' + (active ? '✓ ' : '') + esc(shortLabel) + '</button>';
+      }).join("");
+    }
+    if (hint) {
+      if (state.selectedMember) {
+        hint.textContent = "(" + state.selectedMember + ")";
+        hint.style.color = "#86EFAC";
+      } else {
+        hint.textContent = "(Select 1 required)";
+        hint.style.color = "#FDE68A";
+      }
+    }
+    if (submitBtn) {
+      submitBtn.disabled = !state.selectedMember;
+      submitBtn.textContent = state.selectedMember ? "Place Order & Open WhatsApp" : "Assign 1 Team Member to Order";
+    }
+    updateCheckoutSummaryExtras();
+  }
+
   /* Checkout Modal */
   function openCheckoutModal(isTrial) {
     clearTimeout(state.postCheckoutTimer);
@@ -2684,10 +3555,7 @@ header.app-header {
       ? "FREE 30-Second Trial Edit"
       : st.count + " item" + (st.count > 1 ? "s" : "") + ": " + state.cart.map(function (c) { return c.name; }).join(", ");
     document.getElementById("coSummaryTotal").textContent = state.trialMode ? "FREE" : inr(st.total);
-    var extras = [];
-    if (state.selectedMember) extras.push("Desk: " + state.selectedMember);
-    if (state.selectedChannels.length) extras.push("Pages: " + state.selectedChannels.join(", "));
-    document.getElementById("coSummaryExtras").textContent = extras.length ? extras.join(" • ") : "Direct in-app submission to Paradoverse Admin";
+    renderCheckoutTeamChips();
     document.getElementById("coName").value = state.clientName || (state.user && state.user.name) || "";
     document.getElementById("coPhone").value = state.clientPhone || "";
     document.getElementById("coEmail").value = state.clientEmail || (state.user && state.user.email) || "";
@@ -2713,6 +3581,11 @@ header.app-header {
       errBox.textContent = "Please enter a valid Name or Brand (at least 2 characters).";
       errBox.className = "msg-box show error";
       document.getElementById("coName").focus();
+      return;
+    }
+    if (!state.selectedMember) {
+      errBox.textContent = "Please assign 1 team member before placing your order.";
+      errBox.className = "msg-box show error";
       return;
     }
     errBox.className = "msg-box";
@@ -2788,6 +3661,8 @@ header.app-header {
     document.getElementById("sucWaLink").href = waOrderUrl;
     document.getElementById("sucIgLink").href = BUSINESS_IG_URL;
     document.getElementById("sucMailLink").href = mailOrderUrl;
+    var sucRcBtn = document.getElementById("sucReceiptBtn");
+    if (sucRcBtn) sucRcBtn.disabled = true;
     document.getElementById("checkoutFormView").hidden = true;
     document.getElementById("checkoutSuccessView").hidden = false;
 
@@ -2833,6 +3708,7 @@ header.app-header {
     safeWrite(SHARED_ORDERS_KEY, state.orders);
     renderCustomerOrders();
     renderAdminDashboard();
+    renderAccountView();
 
     if (newlyArrived.length > 0 && state.isAdmin) {
       triggerNewOrderNotification(newlyArrived[0]);
@@ -2861,6 +3737,7 @@ header.app-header {
     safeWrite(SHARED_ORDERS_KEY, state.orders);
     renderCustomerOrders();
     renderAdminDashboard();
+    renderAccountView();
     if (ord.cloudDocId) {
       try {
         await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + ord.cloudDocId, "PATCH", { data: patch });
@@ -2881,12 +3758,18 @@ header.app-header {
     safeWrite(SHARED_ORDERS_KEY, state.orders);
     renderCustomerOrders();
     renderAdminDashboard();
+    renderAccountView();
     showToast("Deleted " + orderId);
   }
 
   function openCancelOrderModal(orderId) {
     var ord = state.orders.find(function (o) { return o.orderId === orderId; });
     if (!ord) return;
+    var curSt = mapStatus(ord.status);
+    if (curSt !== "Ordered" && curSt !== "Accepted") {
+      showToast("Order cannot be cancelled once it is in Proceeding.");
+      return;
+    }
     state.pendingCancelOrderId = orderId;
     document.getElementById("cancelOrderIdLabel").textContent = orderId;
     document.getElementById("cancelReasonInput").value = "";
@@ -2898,6 +3781,13 @@ header.app-header {
     if (!orderId) return;
     var ord = state.orders.find(function (o) { return o.orderId === orderId; });
     if (!ord) { closeAllOverlays(); return; }
+    var curSt = mapStatus(ord.status);
+    if (curSt !== "Ordered" && curSt !== "Accepted") {
+      closeAllOverlays();
+      state.pendingCancelOrderId = "";
+      showToast("Order cannot be cancelled once it is in Proceeding.");
+      return;
+    }
 
     var reason = document.getElementById("cancelReasonInput").value.trim();
     var cancelNote = reason ? ("Cancelled by customer: " + reason) : "Cancelled by customer";
@@ -2907,6 +3797,7 @@ header.app-header {
     safeWrite(SHARED_ORDERS_KEY, state.orders);
     renderCustomerOrders();
     renderAdminDashboard();
+    renderAccountView();
     closeAllOverlays();
     state.pendingCancelOrderId = "";
 
@@ -2926,6 +3817,15 @@ header.app-header {
   /* Professional High-Resolution Itemized Digital Receipt Generator (PNG) */
   function downloadProfessionalReceipt(o) {
     if (!o) return;
+    var rStatus = mapStatus(o.status);
+    if (rStatus === "Ordered") {
+      showToast("Receipt can only be downloaded after your order is Accepted.");
+      return;
+    }
+    if (rStatus === "Cancelled") {
+      showToast("Receipt cannot be downloaded for cancelled orders.");
+      return;
+    }
     try {
       var W = 900;
       var items = Array.isArray(o.items) && o.items.length
@@ -3327,6 +4227,16 @@ header.app-header {
     if (memBtn) { var m = memBtn.getAttribute("data-pick-member"); state.selectedMember = state.selectedMember === m ? "" : m; saveClientState(); renderTeamAndNetwork(); showToast(state.selectedMember ? "Assigned " + state.selectedMember : "Cleared desk"); return; }
     var chChip = e.target.closest("[data-pick-ch]");
     if (chChip) { var ch = chChip.getAttribute("data-pick-ch"); var idx = state.selectedChannels.indexOf(ch); if (idx === -1) state.selectedChannels.push(ch); else state.selectedChannels.splice(idx, 1); saveClientState(); renderTeamAndNetwork(); return; }
+    var coMemChip = e.target.closest("#coTeamChips [data-co-member]");
+    if (coMemChip) {
+      var pickedName = coMemChip.getAttribute("data-co-member");
+      state.selectedMember = pickedName;
+      saveClientState();
+      renderTeamAndNetwork();
+      renderCheckoutTeamChips();
+      document.getElementById("coErrorBox").className = "msg-box";
+      return;
+    }
     var fmtChip = e.target.closest("#coFormatChips [data-format]");
     if (fmtChip) { state.format = fmtChip.getAttribute("data-format"); document.querySelectorAll("#coFormatChips .s-chip").forEach(function (c) { c.classList.toggle("active", c === fmtChip); }); return; }
     var stChip = e.target.closest("#coStyleChips [data-style]");
@@ -3486,13 +4396,7 @@ header.app-header {
     }
   });
 
-  document.getElementById("topAuthBtn").addEventListener("click", function () {
-    if (state.isAdmin) switchTab("admin");
-    else if (state.user) openOverlay("menuBackdrop");
-    else openAuthModal("customer");
-  });
-  document.getElementById("menuLoginBtn").addEventListener("click", function () { openAuthModal("customer"); });
-  document.getElementById("menuLogoutBtn").addEventListener("click", async function () {
+  async function performSignOut() {
     try { await awFetch("/account/sessions/current", "DELETE"); } catch (_) {}
     try { localStorage.removeItem(COOKIE_KEY); localStorage.removeItem(ADMIN_SESSION_KEY); } catch (_) {}
     state.user = null; state.isAdmin = false;
@@ -3500,7 +4404,34 @@ header.app-header {
     renderAuthUI();
     closeAllOverlays();
     if (state.tab === "admin") switchTab("shop");
-    showToast("Signed out");
+    showToast("Logged out");
+  }
+
+  document.getElementById("topAuthBtn").addEventListener("click", function () {
+    if (state.isAdmin || (state.user && state.user.email)) switchTab("account");
+    else openAuthModal("customer");
+  });
+  document.getElementById("topAdminQuickBtn").addEventListener("click", function () {
+    if (state.isAdmin) switchTab("admin");
+    else openAuthModal("admin");
+  });
+  document.getElementById("topLogoutBtn").addEventListener("click", performSignOut);
+  document.getElementById("menuLoginBtn").addEventListener("click", function () { openAuthModal("customer"); });
+  document.getElementById("menuLogoutBtn").addEventListener("click", performSignOut);
+
+  document.getElementById("accCustomerLoginBtn").addEventListener("click", function () { openAuthModal("customer"); });
+  document.getElementById("accAdminLoginBtn").addEventListener("click", function () { openAuthModal("admin"); });
+  document.getElementById("accOpenAdminBtn").addEventListener("click", function () { switchTab("admin"); });
+  document.getElementById("accViewOrdersBtn").addEventListener("click", function () { switchTab("orders"); });
+  document.getElementById("accLogoutBtn").addEventListener("click", performSignOut);
+  document.getElementById("accProfileForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    state.clientName = document.getElementById("accEditName").value.trim();
+    state.clientPhone = document.getElementById("accEditPhone").value.trim();
+    state.clientEmail = document.getElementById("accEditEmail").value.trim();
+    saveClientState();
+    renderAccountView();
+    showToast("Account details saved");
   });
 
   var otpInputs = Array.prototype.slice.call(document.querySelectorAll(".otp-digit"));
@@ -3579,6 +4510,172 @@ header.app-header {
 
 
   /* Zero-lag: CSS-only active feedback, no DOM ripple nodes */
+
+  /* === 120FPS Liquid Ripple + Butterfly Cascade + Doppler Ambient Engine === */
+  (function initMotionEngine() {
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) return;
+
+    // 1. Liquid Doppler Ripple on interactive clicks (GPU-only, self-cleaning)
+    var rippleSelector = ".btn, .pill-btn, .f-pill, .s-chip, .b-nav-btn, .top-tab, .hdr-mini-btn, .p-card, .t-card";
+    document.addEventListener("pointerdown", function (e) {
+      var target = e.target.closest(rippleSelector);
+      if (!target || target.disabled) return;
+      var rect = target.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height) * 1.45;
+      var wave = document.createElement("span");
+      wave.className = "pv-liquid-wave";
+      wave.style.width = size + "px";
+      wave.style.height = size + "px";
+      wave.style.left = (e.clientX - rect.left) + "px";
+      wave.style.top = (e.clientY - rect.top) + "px";
+      if (getComputedStyle(target).position === "static") target.style.position = "relative";
+      target.appendChild(wave);
+      wave.addEventListener("animationend", function () { wave.remove(); }, { once: true });
+    }, { passive: true });
+
+    // 2. Butterfly Cascade Stagger helper on view switch
+    window.pvCascadeView = function (tabName) {
+      var view = document.getElementById("view-" + tabName);
+      if (!view) return;
+      var cards = view.querySelectorAll(".p-card, .t-card, .order-card, .stat-card, .acc-card, .net-box, details.faq-item");
+      var limit = Math.min(cards.length, 10);
+      for (var i = 0; i < limit; i++) {
+        var el = cards[i];
+        el.classList.remove("pv-cascade");
+        el.style.setProperty("--pv-d", (i * 34) + "ms");
+        void el.offsetWidth;
+        el.classList.add("pv-cascade");
+      }
+    };
+
+    // 3. Ultra-lightweight 120fps Ambient Butterfly / Doppler Particle Canvas
+    var canvas = document.getElementById("pvMotionCanvas");
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext("2d", { alpha: true });
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0, rafId = 0, running = true;
+    var ptr = { x: -999, y: -999, vx: 0, vy: 0, active: false };
+    var ripples = [];
+
+    function resize() {
+      W = window.innerWidth;
+      H = window.innerHeight;
+      canvas.width = Math.floor(W * dpr);
+      canvas.height = Math.floor(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resize();
+    window.addEventListener("resize", resize, { passive: true });
+
+    var count = W < 640 ? 14 : 22;
+    var palette = [
+      [56, 189, 248],   // Sky Cyan
+      [129, 140, 248],  // Violet
+      [48, 209, 88],    // Emerald Accent
+      [186, 230, 253]   // Soft Ice
+    ];
+    var motes = [];
+    for (var i = 0; i < count; i++) {
+      var col = palette[i % palette.length];
+      motes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: 1.4 + Math.random() * 2.1,
+        phase: Math.random() * Math.PI * 2,
+        wingSpeed: 0.045 + Math.random() * 0.04,
+        c: col
+      });
+    }
+
+    window.addEventListener("pointermove", function (e) {
+      if (ptr.active) {
+        ptr.vx = (e.clientX - ptr.x) * 0.35;
+        ptr.vy = (e.clientY - ptr.y) * 0.35;
+      }
+      ptr.x = e.clientX;
+      ptr.y = e.clientY;
+      ptr.active = true;
+    }, { passive: true });
+
+    window.addEventListener("pointerdown", function (e) {
+      if (ripples.length < 4) {
+        ripples.push({ x: e.clientX, y: e.clientY, r: 8, maxR: 130, alpha: 0.32 });
+      }
+    }, { passive: true });
+
+    document.addEventListener("visibilitychange", function () {
+      running = !document.hidden;
+      if (running && !rafId) rafId = requestAnimationFrame(tick);
+    });
+
+    function tick() {
+      if (!running) { rafId = 0; return; }
+      ctx.clearRect(0, 0, W, H);
+
+      // Doppler expanding rings
+      for (var ri = ripples.length - 1; ri >= 0; ri--) {
+        var rp = ripples[ri];
+        rp.r += (rp.maxR - rp.r) * 0.09 + 1.8;
+        rp.alpha *= 0.93;
+        if (rp.alpha < 0.015) { ripples.splice(ri, 1); continue; }
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(56, 189, 248, " + rp.alpha.toFixed(3) + ")";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+
+      // Butterfly motes with gentle fluid flutter & pointer butterfly-effect wake
+      for (var i = 0; i < motes.length; i++) {
+        var m = motes[i];
+        m.phase += m.wingSpeed;
+        var flutter = Math.sin(m.phase);
+        m.x += m.vx + flutter * 0.28;
+        m.y += m.vy + Math.cos(m.phase * 0.8) * 0.22;
+
+        if (ptr.active) {
+          var dx = m.x - ptr.x;
+          var dy = m.y - ptr.y;
+          var distSq = dx * dx + dy * dy;
+          if (distSq < 19600 && distSq > 1) {
+            var inv = 1 - Math.sqrt(distSq) / 140;
+            m.vx += (dx * 0.0022 + ptr.vx * 0.018) * inv;
+            m.vy += (dy * 0.0022 + ptr.vy * 0.018) * inv;
+          }
+        }
+
+        // Smooth fluid damping
+        m.vx *= 0.985;
+        m.vy *= 0.985;
+        if (Math.abs(m.vx) < 0.08) m.vx += (Math.random() - 0.5) * 0.04;
+        if (Math.abs(m.vy) < 0.08) m.vy += (Math.random() - 0.5) * 0.04;
+
+        // Soft wrap around screen
+        if (m.x < -12) m.x = W + 12;
+        else if (m.x > W + 12) m.x = -12;
+        if (m.y < -12) m.y = H + 12;
+        else if (m.y > H + 12) m.y = -12;
+
+        // Wing-flutter scale (butterfly silhouette shimmer)
+        var wingX = m.r * (1.25 + 0.55 * Math.abs(flutter));
+        var wingY = m.r * (0.85 + 0.3 * Math.abs(Math.cos(m.phase)));
+        var alpha = 0.24 + 0.26 * Math.abs(flutter);
+
+        ctx.beginPath();
+        ctx.ellipse(m.x, m.y, wingX, wingY, m.phase * 0.25, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + m.c[0] + "," + m.c[1] + "," + m.c[2] + "," + alpha.toFixed(3) + ")";
+        ctx.fill();
+      }
+
+      ptr.vx *= 0.86;
+      ptr.vy *= 0.86;
+      rafId = requestAnimationFrame(tick);
+    }
+    rafId = requestAnimationFrame(tick);
+  })();
 
   /* Init — if Admin is already logged in, open Admin Interface immediately on refresh; otherwise pop up login if not signed in */
   renderAll();
