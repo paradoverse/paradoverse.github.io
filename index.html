@@ -1316,12 +1316,11 @@ header.app-header {
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
 }
 .p-card, .t-card, .order-card, .stat-card, .net-box, .orders-support-card, .hero-compact, .admin-banner, .trial-strip, details.faq-item {
-  transform: none !important;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 18px rgba(0, 0, 0, 0.3) !important;
   transition: border-color 0.15s ease;
 }
-.p-card:active, .t-card:active {
-  border-color: var(--border-accent);
+.p-card, .t-card {
+  touch-action: pan-y;
 }
 .pv-drop { display: none !important; }
 .pv-clicked { animation: none !important; }
@@ -1839,10 +1838,10 @@ header.app-header {
 }
 
 
-/* === 120FPS GPU-COMPOSITED LIQUID, DOPPLER & BUTTERFLY MOTION ENGINE === */
+/* === 120FPS ULTRA-SMOOTH GPU MOTION ENGINE (NO BOX-CLICK ANIMATION) === */
 :root {
   --ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.48, 0.64, 1);
+  --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
   --ease-doppler: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -1854,7 +1853,8 @@ header.app-header {
   height: 100%;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.72;
+  opacity: 0.7;
+  transform: translate3d(0, 0, 0);
 }
 
 /* Pure GPU-composited Liquid Glass Specular Sheen on Hero */
@@ -1865,20 +1865,20 @@ header.app-header {
   pointer-events: none;
   background: linear-gradient(
     115deg,
-    transparent 35%,
-    rgba(56, 189, 248, 0.09) 46%,
-    rgba(255, 255, 255, 0.14) 50%,
-    rgba(129, 140, 248, 0.09) 54%,
-    transparent 65%
+    transparent 34%,
+    rgba(56, 189, 248, 0.08) 46%,
+    rgba(255, 255, 255, 0.13) 50%,
+    rgba(129, 140, 248, 0.08) 54%,
+    transparent 66%
   );
-  transform: translate3d(-65%, 0, 0) skewX(-14deg);
-  animation: pvLiquidSheen 7.5s var(--ease-fluid) infinite;
+  transform: translate3d(-70%, 0, 0) skewX(-14deg);
+  animation: pvLiquidSheen 8.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
   will-change: transform;
 }
 
 @keyframes pvLiquidSheen {
-  0%, 18% { transform: translate3d(-70%, 0, 0) skewX(-14deg); }
-  52%, 100% { transform: translate3d(70%, 0, 0) skewX(-14deg); }
+  0%, 16% { transform: translate3d(-72%, 0, 0) skewX(-14deg); }
+  54%, 100% { transform: translate3d(72%, 0, 0) skewX(-14deg); }
 }
 
 /* Doppler Pulse Wave on Live Indicator Dot */
@@ -1890,24 +1890,49 @@ header.app-header {
   position: absolute;
   inset: -3px;
   border-radius: 50%;
-  border: 1.5px solid rgba(48, 209, 88, 0.75);
-  transform: scale3d(0.7, 0.7, 1);
+  border: 1.5px solid rgba(48, 209, 88, 0.72);
+  transform: scale3d(0.75, 0.75, 1);
   opacity: 0.9;
-  animation: pvDopplerPulse 2.1s var(--ease-doppler) infinite;
+  animation: pvDopplerPulse 2.3s var(--ease-doppler) infinite;
+  will-change: transform, opacity;
 }
 @keyframes pvDopplerPulse {
-  0% { transform: scale3d(0.8, 0.8, 1); opacity: 0.95; }
+  0% { transform: scale3d(0.8, 0.8, 1); opacity: 0.9; }
   100% { transform: scale3d(2.6, 2.6, 1); opacity: 0; }
 }
 
-/* View Transition: Smooth Doppler Glide */
+/* View Transition: Silky GPU Glide (no full-section scale blur) */
 .app-view.active {
-  animation: pvDopplerViewIn 0.34s var(--ease-doppler) both !important;
+  animation: pvDopplerViewIn 0.28s var(--ease-doppler) both !important;
 }
 @keyframes pvDopplerViewIn {
   0% {
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale3d(0.99, 0.99, 1);
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* iOS Notification-Stack Scroll Depth (pure GPU transform + opacity, zero layout shift) */
+.pv-stack-card {
+  transform-origin: center top;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+/* Butterfly Cascade Card Entrance (pure GPU transform + opacity, zero jitter) */
+.pv-cascade {
+  animation: pvButterflyIn 0.36s var(--ease-doppler) both;
+  animation-delay: var(--pv-d, 0ms);
+  will-change: transform, opacity;
+}
+@keyframes pvButterflyIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale3d(0.988, 0.988, 1);
   }
   100% {
     opacity: 1;
@@ -1915,47 +1940,27 @@ header.app-header {
   }
 }
 
-/* Butterfly Cascade Card Entrance (GPU-only transform + opacity) */
-.pv-cascade {
-  animation: pvButterflyIn 0.42s var(--ease-spring) both;
-  animation-delay: var(--pv-d, 0ms);
-}
-@keyframes pvButterflyIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 16px, 0) scale3d(0.96, 0.96, 1) rotateX(4deg);
-  }
-  65% {
-    opacity: 1;
-    transform: translate3d(0, -1.5px, 0) scale3d(1.006, 1.006, 1) rotateX(0deg);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0deg);
-  }
-}
-
-/* Silky 120fps Spring Tactile Press on Interactive Elements */
+/* Silky 120fps Tactile Press on Buttons & Controls Only (never on card boxes) */
 .btn, .pill-btn, .icon-btn, .f-pill, .s-chip, .st-btn, .top-tab, .b-nav-btn, .hdr-mini-btn, .ch-chip {
-  transition: transform 0.22s var(--ease-spring), background-color 0.18s ease, border-color 0.18s ease, color 0.16s ease, opacity 0.16s ease !important;
+  transition: transform 0.2s var(--ease-doppler), background-color 0.18s ease, border-color 0.18s ease, color 0.16s ease, opacity 0.16s ease !important;
   backface-visibility: hidden;
 }
 .btn:active, .pill-btn:active, .icon-btn:active, .f-pill:active, .s-chip:active, .st-btn:active, .hdr-mini-btn:active, .b-nav-btn:active {
-  transform: scale3d(0.93, 0.93, 1) !important;
+  transform: scale3d(0.95, 0.95, 1) !important;
 }
 
-/* Subtle GPU Lift on Hover (Desktop pointers only, zero scroll lag on touch) */
+/* Subtle GPU Lift on Hover (Desktop mouse only, zero touch/scroll interference) */
 @media (hover: hover) and (pointer: fine) {
   .p-card, .t-card, .order-card, .stat-card, .acc-card, .team-contact-item {
-    transition: transform 0.28s var(--ease-spring), border-color 0.2s ease !important;
+    transition: transform 0.26s var(--ease-doppler), border-color 0.2s ease !important;
   }
   .p-card:hover, .t-card:hover, .stat-card:hover, .acc-card:hover {
-    transform: translate3d(0, -3px, 0) scale3d(1.008, 1.008, 1) !important;
+    transform: translate3d(0, -3px, 0) !important;
     border-color: var(--border-accent);
   }
 }
 
-/* Liquid Doppler Ripple Ring on Tap/Click (re-enabled cleanly, GPU-only) */
+/* Liquid Doppler Ripple Ring on Intentional Button Clicks Only */
 .pv-liquid-wave {
   position: absolute;
   border-radius: 50%;
@@ -1963,46 +1968,90 @@ header.app-header {
   z-index: 5;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(56, 189, 248, 0.26) 35%,
-    rgba(129, 140, 248, 0.16) 60%,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(56, 189, 248, 0.22) 38%,
+    rgba(129, 140, 248, 0.12) 62%,
     transparent 74%
   );
-  border: 1px solid rgba(125, 211, 252, 0.38);
-  transform: translate3d(-50%, -50%, 0) scale3d(0, 0, 1);
-  animation: pvDopplerRipple 0.56s var(--ease-doppler) forwards;
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  transform: translate3d(-50%, -50%, 0) scale3d(0.05, 0.05, 1);
+  animation: pvDopplerRipple 0.46s var(--ease-doppler) forwards;
   will-change: transform, opacity;
 }
 @keyframes pvDopplerRipple {
   0% {
     transform: translate3d(-50%, -50%, 0) scale3d(0.05, 0.05, 1);
-    opacity: 0.9;
-  }
-  55% {
-    opacity: 0.45;
+    opacity: 0.82;
   }
   100% {
-    transform: translate3d(-50%, -50%, 0) scale3d(1.18, 1.18, 1);
+    transform: translate3d(-50%, -50%, 0) scale3d(1.15, 1.15, 1);
     opacity: 0;
   }
 }
 
-/* Elastic Spring Modals & Drawers */
+/* === BUTTER EFFECTS: VELVETY SHEEN, SPRING PILLS & AMBIENT DEPTH === */
+.pv-bg {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Soft Butter Specular Sheen on Primary Buttons */
+.btn:not(.ghost):not(.danger):not(.wa):not(.ig):not(.mail) {
+  position: relative;
+  overflow: hidden;
+}
+.btn:not(.ghost):not(.danger):not(.wa):not(.ig):not(.mail)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 70%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 0.65s var(--ease-doppler);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:not(.ghost):not(.danger):not(.wa):not(.ig):not(.mail):hover::after {
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+/* Butter-Smooth Floating Cart Bar & Toast */
+.float-cart-bar {
+  transition: transform 0.36s var(--ease-doppler), opacity 0.28s var(--ease-doppler) !important;
+  will-change: transform, opacity;
+}
+.toast {
+  transition: transform 0.34s var(--ease-spring), opacity 0.24s var(--ease-doppler) !important;
+}
+.order-notif-drop {
+  transition: transform 0.42s var(--ease-spring), opacity 0.28s var(--ease-doppler) !important;
+}
+
+/* Butter Filter Pills & Active Tab Soft Glow */
+.f-pill.active, .top-tab.active {
+  transition: transform 0.28s var(--ease-spring), background 0.24s ease, box-shadow 0.28s ease !important;
+}
+
+/* Silky GPU Modals, Drawers & Dock */
 .backdrop {
-  transition: opacity 0.22s var(--ease-fluid) !important;
+  transition: opacity 0.22s var(--ease-doppler) !important;
 }
 .drawer-panel {
-  transition: transform 0.32s var(--ease-doppler) !important;
+  transition: transform 0.3s var(--ease-doppler) !important;
 }
 .modal-panel {
-  transition: transform 0.34s var(--ease-spring), opacity 0.22s var(--ease-fluid) !important;
+  transition: transform 0.3s var(--ease-doppler), opacity 0.22s var(--ease-doppler) !important;
 }
 .b-nav-btn.active {
-  animation: pvDockLiquid 0.38s var(--ease-spring) !important;
+  animation: pvDockLiquid 0.32s var(--ease-doppler) !important;
 }
 @keyframes pvDockLiquid {
-  0% { transform: scale3d(0.86, 0.92, 1); }
-  55% { transform: scale3d(1.06, 0.97, 1); }
+  0% { transform: scale3d(0.92, 0.94, 1); }
   100% { transform: scale3d(1, 1, 1); }
 }
 
@@ -3037,7 +3086,7 @@ header.app-header {
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (tabName === "orders" || tabName === "admin") syncOrdersFromCloud(false, false);
     renderCartUI();
-    if (window.pvCascadeView) window.pvCascadeView(tabName);
+    if (window.pvRefreshStack) window.pvRefreshStack();
   }
 
   function renderCardHtml(it) {
@@ -3415,6 +3464,7 @@ header.app-header {
     renderAdminDashboard();
     renderAccountView();
     renderAuthUI();
+    if (window.pvRefreshStack) window.pvRefreshStack();
   }
 
   function closeAllOverlays() {
@@ -4511,56 +4561,182 @@ header.app-header {
 
   /* Zero-lag: CSS-only active feedback, no DOM ripple nodes */
 
-  /* === 120FPS Liquid Ripple + Butterfly Cascade + Doppler Ambient Engine === */
+  /* === 120FPS Ultra-Smooth Motion Engine (Zero Box-Click Ripple, Delta-Time Canvas) === */
   (function initMotionEngine() {
     var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
-    // 1. Liquid Doppler Ripple on interactive clicks (GPU-only, self-cleaning)
-    var rippleSelector = ".btn, .pill-btn, .f-pill, .s-chip, .b-nav-btn, .top-tab, .hdr-mini-btn, .p-card, .t-card";
-    document.addEventListener("pointerdown", function (e) {
+    // 1. Liquid Doppler Ripple on intentional button clicks only (never on card boxes or during scroll)
+    var rippleSelector = ".btn, .pill-btn, .f-pill, .s-chip, .b-nav-btn, .top-tab, .hdr-mini-btn";
+    document.addEventListener("click", function (e) {
       var target = e.target.closest(rippleSelector);
       if (!target || target.disabled) return;
       var rect = target.getBoundingClientRect();
-      var size = Math.max(rect.width, rect.height) * 1.45;
+      var size = Math.max(rect.width, rect.height) * 1.4;
+      var x = e.clientX ? (e.clientX - rect.left) : rect.width / 2;
+      var y = e.clientY ? (e.clientY - rect.top) : rect.height / 2;
       var wave = document.createElement("span");
       wave.className = "pv-liquid-wave";
       wave.style.width = size + "px";
       wave.style.height = size + "px";
-      wave.style.left = (e.clientX - rect.left) + "px";
-      wave.style.top = (e.clientY - rect.top) + "px";
+      wave.style.left = x + "px";
+      wave.style.top = y + "px";
       if (getComputedStyle(target).position === "static") target.style.position = "relative";
       target.appendChild(wave);
       wave.addEventListener("animationend", function () { wave.remove(); }, { once: true });
     }, { passive: true });
 
-    // 2. Butterfly Cascade Stagger helper on view switch
+    // 2. Zero-Reflow Butterfly Cascade Stagger on view switch
+    var cascadeRaf = 0;
     window.pvCascadeView = function (tabName) {
       var view = document.getElementById("view-" + tabName);
       if (!view) return;
+      if (cascadeRaf) cancelAnimationFrame(cascadeRaf);
       var cards = view.querySelectorAll(".p-card, .t-card, .order-card, .stat-card, .acc-card, .net-box, details.faq-item");
       var limit = Math.min(cards.length, 10);
       for (var i = 0; i < limit; i++) {
-        var el = cards[i];
-        el.classList.remove("pv-cascade");
-        el.style.setProperty("--pv-d", (i * 34) + "ms");
-        void el.offsetWidth;
-        el.classList.add("pv-cascade");
+        cards[i].classList.remove("pv-cascade");
+        cards[i].style.setProperty("--pv-d", (i * 24) + "ms");
       }
+      cascadeRaf = requestAnimationFrame(function () {
+        cascadeRaf = 0;
+        for (var j = 0; j < limit; j++) {
+          (function (el) {
+            el.classList.add("pv-cascade");
+            el.addEventListener("animationend", function () {
+              el.classList.remove("pv-cascade");
+            }, { once: true });
+          })(cards[j]);
+        }
+      });
     };
 
-    // 3. Ultra-lightweight 120fps Ambient Butterfly / Doppler Particle Canvas
+    // 2.5. Ultra-Silky Inertia-Interpolated iOS Notification-Stack Scroll Effect
+    var stackSelector = ".p-card, .t-card, .order-card, .acc-card, .net-box, details.faq-item";
+    var stackRaf = 0;
+    var stackLastTs = 0;
+    var bgEl = document.querySelector(".pv-bg");
+    var bgCurY = 0;
+
+    function smoothstep(x) {
+      var t = x < 0 ? 0 : (x > 1 ? 1 : x);
+      return t * t * (3 - 2 * t);
+    }
+
+    function stepNotificationStack(ts) {
+      stackRaf = 0;
+      var activeView = document.querySelector(".app-view.active");
+      if (!activeView) return;
+      var cards = activeView.querySelectorAll(stackSelector);
+      var len = cards.length;
+      if (!len) return;
+
+      var dtSec = stackLastTs ? Math.min(Math.max((ts - stackLastTs) / 1000, 0.004), 0.05) : 0.0167;
+      stackLastTs = ts;
+      // Frame-rate independent exponential smoothing (silky at 60Hz, 90Hz, 120Hz, 144Hz)
+      var lerpFactor = 1 - Math.exp(-11.5 * dtSec);
+
+      var vh = window.innerHeight || 700;
+      var isMobile = window.innerWidth <= 760;
+      var topEdge = isMobile ? 52 : 62;
+      var bottomZone = isMobile ? Math.min(280, vh * 0.4) : Math.min(240, vh * 0.32);
+      var topZone = isMobile ? 140 : 120;
+      var maxPullY = isMobile ? 18 : 12;
+      var maxTopY = isMobile ? 8 : 6;
+      var minBottomScale = isMobile ? 0.93 : 0.96;
+      var minTopScale = isMobile ? 0.96 : 0.975;
+
+      // Pass 1: batch all DOM measurements (zero layout thrash)
+      var rects = new Array(len);
+      for (var i = 0; i < len; i++) {
+        rects[i] = cards[i].getBoundingClientRect();
+      }
+
+      var needsMoreFrames = false;
+
+      // Pass 2: compute seamless smoothstep targets & interpolate GPU transform + opacity
+      for (var j = 0; j < len; j++) {
+        var el = cards[j];
+        var r = rects[j];
+        if (!el.classList.contains("pv-stack-card")) {
+          el.classList.add("pv-stack-card");
+        }
+        el.style.zIndex = String(100 - Math.min(j, 90));
+
+        // Seamless bottom & top smoothstep curves (zero-derivative ease at both ends)
+        var bottomP = smoothstep((vh - r.top) / bottomZone);
+        var topP = smoothstep((r.top - (topEdge - 48)) / (topZone + 48));
+
+        var targetScale = 1 - (1 - bottomP) * (1 - minBottomScale) - (1 - topP) * (1 - minTopScale);
+        var targetY = -(1 - bottomP) * maxPullY + (1 - topP) * maxTopY;
+        var targetOp = 1 - (1 - bottomP) * 0.36 - (1 - topP) * 0.26;
+        if (targetOp < 0.58) targetOp = 0.58;
+
+        var st = el._pvStack;
+        if (!st) {
+          st = { y: targetY, s: targetScale, o: targetOp };
+          el._pvStack = st;
+        } else {
+          st.y += (targetY - st.y) * lerpFactor;
+          st.s += (targetScale - st.s) * lerpFactor;
+          st.o += (targetOp - st.o) * lerpFactor;
+          if (
+            Math.abs(targetY - st.y) > 0.08 ||
+            Math.abs(targetScale - st.s) > 0.0006 ||
+            Math.abs(targetOp - st.o) > 0.002
+          ) {
+            needsMoreFrames = true;
+          } else {
+            st.y = targetY;
+            st.s = targetScale;
+            st.o = targetOp;
+          }
+        }
+
+        el.style.transform = "translate3d(0," + st.y.toFixed(2) + "px,0) scale3d(" + st.s.toFixed(4) + "," + st.s.toFixed(4) + ",1)";
+        el.style.opacity = st.o.toFixed(3);
+      }
+
+      // Subtle butter parallax drift on ambient background mesh
+      if (bgEl) {
+        var targetBgY = -Math.min(48, (window.scrollY || window.pageYOffset || 0) * 0.035);
+        bgCurY += (targetBgY - bgCurY) * lerpFactor;
+        if (Math.abs(targetBgY - bgCurY) > 0.05) needsMoreFrames = true;
+        else bgCurY = targetBgY;
+        bgEl.style.transform = "translate3d(0," + bgCurY.toFixed(2) + "px,0) scale3d(1.04,1.04,1)";
+      }
+
+      if (needsMoreFrames) {
+        stackRaf = requestAnimationFrame(stepNotificationStack);
+      } else {
+        stackLastTs = 0;
+      }
+    }
+
+    function scheduleStackUpdate() {
+      if (!stackRaf) stackRaf = requestAnimationFrame(stepNotificationStack);
+    }
+
+    window.pvRefreshStack = function () {
+      stackLastTs = 0;
+      scheduleStackUpdate();
+    };
+    window.addEventListener("scroll", scheduleStackUpdate, { passive: true });
+    window.addEventListener("resize", scheduleStackUpdate, { passive: true });
+    setTimeout(scheduleStackUpdate, 50);
+
+    // 3. Delta-Time Normalized 60/120Hz Ambient Butterfly Particle Canvas
     var canvas = document.getElementById("pvMotionCanvas");
     if (!canvas || !canvas.getContext) return;
     var ctx = canvas.getContext("2d", { alpha: true });
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = 0, H = 0, rafId = 0, running = true;
+    var W = 0, H = 0, dpr = 1, rafId = 0, running = true, lastTs = 0;
     var ptr = { x: -999, y: -999, vx: 0, vy: 0, active: false };
     var ripples = [];
 
     function resize() {
       W = window.innerWidth;
       H = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, W < 768 ? 1.5 : 2);
       canvas.width = Math.floor(W * dpr);
       canvas.height = Math.floor(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -4568,110 +4744,120 @@ header.app-header {
     resize();
     window.addEventListener("resize", resize, { passive: true });
 
-    var count = W < 640 ? 14 : 22;
+    var count = W < 640 ? 12 : 20;
     var palette = [
-      [56, 189, 248],   // Sky Cyan
-      [129, 140, 248],  // Violet
-      [48, 209, 88],    // Emerald Accent
-      [186, 230, 253]   // Soft Ice
+      "rgba(56,189,248,",
+      "rgba(129,140,248,",
+      "rgba(48,209,88,",
+      "rgba(186,230,253,"
     ];
     var motes = [];
     for (var i = 0; i < count; i++) {
-      var col = palette[i % palette.length];
       motes.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        r: 1.4 + Math.random() * 2.1,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: 1.4 + Math.random() * 2.0,
         phase: Math.random() * Math.PI * 2,
-        wingSpeed: 0.045 + Math.random() * 0.04,
-        c: col
+        wingSpeed: 0.042 + Math.random() * 0.036,
+        c: palette[i % palette.length]
       });
     }
 
     window.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
       if (ptr.active) {
-        ptr.vx = (e.clientX - ptr.x) * 0.35;
-        ptr.vy = (e.clientY - ptr.y) * 0.35;
+        ptr.vx = ptr.vx * 0.65 + (e.clientX - ptr.x) * 0.14;
+        ptr.vy = ptr.vy * 0.65 + (e.clientY - ptr.y) * 0.14;
       }
       ptr.x = e.clientX;
       ptr.y = e.clientY;
       ptr.active = true;
     }, { passive: true });
 
-    window.addEventListener("pointerdown", function (e) {
-      if (ripples.length < 4) {
-        ripples.push({ x: e.clientX, y: e.clientY, r: 8, maxR: 130, alpha: 0.32 });
+    // Subtle ambient ring only on intentional button clicks (never while scrolling boxes)
+    window.addEventListener("click", function (e) {
+      if (!e.target.closest(rippleSelector)) return;
+      if (ripples.length < 3 && e.clientX) {
+        ripples.push({ x: e.clientX, y: e.clientY, r: 8, maxR: 115, alpha: 0.26 });
       }
     }, { passive: true });
 
     document.addEventListener("visibilitychange", function () {
       running = !document.hidden;
-      if (running && !rafId) rafId = requestAnimationFrame(tick);
+      if (running && !rafId) {
+        lastTs = 0;
+        rafId = requestAnimationFrame(tick);
+      }
     });
 
-    function tick() {
+    function tick(ts) {
       if (!running) { rafId = 0; return; }
+      var dt = lastTs ? Math.min(Math.max((ts - lastTs) / 16.6667, 0.2), 2.0) : 1;
+      lastTs = ts;
+
       ctx.clearRect(0, 0, W, H);
 
-      // Doppler expanding rings
+      // Smooth Doppler expanding rings
       for (var ri = ripples.length - 1; ri >= 0; ri--) {
         var rp = ripples[ri];
-        rp.r += (rp.maxR - rp.r) * 0.09 + 1.8;
-        rp.alpha *= 0.93;
-        if (rp.alpha < 0.015) { ripples.splice(ri, 1); continue; }
+        rp.r += ((rp.maxR - rp.r) * 0.085 + 1.5) * dt;
+        rp.alpha *= Math.pow(0.925, dt);
+        if (rp.alpha < 0.012) { ripples.splice(ri, 1); continue; }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(56, 189, 248, " + rp.alpha.toFixed(3) + ")";
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "rgba(56,189,248," + rp.alpha.toFixed(3) + ")";
+        ctx.lineWidth = 1.15;
         ctx.stroke();
       }
 
-      // Butterfly motes with gentle fluid flutter & pointer butterfly-effect wake
+      var damp = Math.pow(0.985, dt);
       for (var i = 0; i < motes.length; i++) {
         var m = motes[i];
-        m.phase += m.wingSpeed;
+        m.phase += m.wingSpeed * dt;
         var flutter = Math.sin(m.phase);
-        m.x += m.vx + flutter * 0.28;
-        m.y += m.vy + Math.cos(m.phase * 0.8) * 0.22;
+        m.x += (m.vx + flutter * 0.24) * dt;
+        m.y += (m.vy + Math.cos(m.phase * 0.8) * 0.2) * dt;
 
         if (ptr.active) {
           var dx = m.x - ptr.x;
           var dy = m.y - ptr.y;
           var distSq = dx * dx + dy * dy;
           if (distSq < 19600 && distSq > 1) {
-            var inv = 1 - Math.sqrt(distSq) / 140;
-            m.vx += (dx * 0.0022 + ptr.vx * 0.018) * inv;
-            m.vy += (dy * 0.0022 + ptr.vy * 0.018) * inv;
+            var inv = (1 - Math.sqrt(distSq) / 140) * dt;
+            m.vx += (dx * 0.0018 + ptr.vx * 0.014) * inv;
+            m.vy += (dy * 0.0018 + ptr.vy * 0.014) * inv;
           }
         }
 
-        // Smooth fluid damping
-        m.vx *= 0.985;
-        m.vy *= 0.985;
-        if (Math.abs(m.vx) < 0.08) m.vx += (Math.random() - 0.5) * 0.04;
-        if (Math.abs(m.vy) < 0.08) m.vy += (Math.random() - 0.5) * 0.04;
+        m.vx *= damp;
+        m.vy *= damp;
+        if (Math.abs(m.vx) < 0.07) m.vx += (Math.random() - 0.5) * 0.03 * dt;
+        if (Math.abs(m.vy) < 0.07) m.vy += (Math.random() - 0.5) * 0.03 * dt;
 
-        // Soft wrap around screen
         if (m.x < -12) m.x = W + 12;
         else if (m.x > W + 12) m.x = -12;
         if (m.y < -12) m.y = H + 12;
         else if (m.y > H + 12) m.y = -12;
 
-        // Wing-flutter scale (butterfly silhouette shimmer)
-        var wingX = m.r * (1.25 + 0.55 * Math.abs(flutter));
-        var wingY = m.r * (0.85 + 0.3 * Math.abs(Math.cos(m.phase)));
-        var alpha = 0.24 + 0.26 * Math.abs(flutter);
+        var absF = Math.abs(flutter);
+        var wingSpread = 0.45 + 0.65 * absF;
+        var wingW = m.r * (1.15 + 0.45 * wingSpread);
+        var wingH = m.r * 0.82;
+        var alpha = 0.2 + 0.24 * absF;
+        var tilt = m.vx * 0.6;
 
+        ctx.fillStyle = m.c + alpha.toFixed(3) + ")";
         ctx.beginPath();
-        ctx.ellipse(m.x, m.y, wingX, wingY, m.phase * 0.25, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(" + m.c[0] + "," + m.c[1] + "," + m.c[2] + "," + alpha.toFixed(3) + ")";
+        ctx.ellipse(m.x - wingW * 0.55, m.y, wingW, wingH, -0.38 * wingSpread + tilt, 0, Math.PI * 2);
+        ctx.ellipse(m.x + wingW * 0.55, m.y, wingW, wingH, 0.38 * wingSpread + tilt, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      ptr.vx *= 0.86;
-      ptr.vy *= 0.86;
+      var ptrDamp = Math.pow(0.86, dt);
+      ptr.vx *= ptrDamp;
+      ptr.vy *= ptrDamp;
       rafId = requestAnimationFrame(tick);
     }
     rafId = requestAnimationFrame(tick);
