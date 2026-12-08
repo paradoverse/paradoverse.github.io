@@ -970,6 +970,412 @@ details.faq-item,
 @media (prefers-reduced-motion: reduce) {
   .pv-drop, .pv-clicked, .b-nav-btn.active { animation: none !important; }
 }
+
+/* Order Contact Strip & Social Action Pills */
+.btn.wa {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: rgba(74, 222, 128, 0.48);
+  color: #BBF7D0;
+  box-shadow: var(--inset);
+}
+.btn.wa:hover { background: rgba(34, 197, 94, 0.28); border-color: rgba(134, 239, 172, 0.72); }
+.btn.ig {
+  background: rgba(236, 72, 153, 0.15);
+  border-color: rgba(244, 114, 182, 0.45);
+  color: #FBCFE8;
+  box-shadow: var(--inset);
+}
+.btn.ig:hover { background: rgba(236, 72, 153, 0.26); border-color: rgba(249, 168, 212, 0.72); }
+.btn.mail {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(125, 211, 252, 0.45);
+  color: #BAE6FD;
+  box-shadow: var(--inset);
+}
+.btn.mail:hover { background: rgba(56, 189, 248, 0.26); border-color: rgba(186, 230, 253, 0.72); }
+
+.order-contact-strip {
+  padding: 12px 15px;
+  border-radius: 22px;
+  background: rgba(4, 7, 15, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.order-contact-title {
+  font-size: 11.8px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.order-contact-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.orders-support-card {
+  margin-top: 14px;
+  padding: 18px 22px;
+  border-radius: 32px;
+  border: 1px solid rgba(74, 222, 128, 0.34);
+  background: linear-gradient(145deg, rgba(16, 42, 34, 0.42), rgba(10, 18, 36, 0.82));
+  box-shadow: var(--liquid-shadow);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.cancel-modal-panel {
+  max-width: 380px !important;
+  border-radius: 28px;
+}
+
+
+/* Ultra-Smooth 60/120fps Motion & Touch Optimization */
+html { scroll-behavior: smooth; }
+body {
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.panel-body, .filter-pills {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.product-grid, .team-grid, .orders-list {
+  contain: layout style;
+}
+.p-card, .t-card, .order-card, .stat-card, .net-box, .orders-support-card {
+  contain: layout style paint;
+  transform: translateZ(0);
+}
+.btn, .pill-btn, .icon-btn, .f-pill, .s-chip, .st-btn, .top-tab, .b-nav-btn {
+  touch-action: manipulation;
+  transition: transform 0.16s var(--ease), background-color 0.18s ease, border-color 0.18s ease, opacity 0.16s ease, box-shadow 0.18s ease;
+}
+.btn:active, .pill-btn:active, .f-pill:active, .s-chip:active, .st-btn:active {
+  transform: scale(0.96);
+}
+.backdrop {
+  transition: opacity 0.22s var(--ease);
+  will-change: opacity;
+}
+.drawer-panel {
+  transition: transform 0.28s var(--ease);
+  will-change: transform;
+}
+.modal-panel {
+  transition: transform 0.26s var(--ease), opacity 0.22s var(--ease);
+  will-change: transform, opacity;
+}
+.app-view.active {
+  animation: pvIn 0.24s var(--ease) both;
+}
+
+
+/* Full-Screen Single-Screen Checkout (No Scroll Layout) */
+#checkoutBackdrop {
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  background: rgba(3, 6, 14, 0.96);
+}
+#checkoutBackdrop .modal-panel {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  border: 0;
+  background:
+    radial-gradient(60% 45% at 15% 5%, rgba(14, 165, 233, 0.22), transparent 65%),
+    radial-gradient(50% 45% at 88% 92%, rgba(129, 140, 248, 0.18), transparent 65%),
+    linear-gradient(180deg, #070D1D 0%, #03060E 100%);
+  transform: translate3d(0, 14px, 0) scale(0.99);
+}
+#checkoutBackdrop.open .modal-panel {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+#checkoutBackdrop .panel-head {
+  padding: 10px 18px;
+  min-height: 52px;
+  flex-shrink: 0;
+  background: rgba(7, 12, 24, 0.86);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+#checkoutBackdrop .panel-head h3 {
+  font-size: 16px;
+}
+#checkoutFormView {
+  flex: 1;
+  padding: 12px 18px 14px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.co-shell {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.co-summary-strip {
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(17, 29, 54, 0.85));
+  border: 1px solid rgba(125, 211, 252, 0.36);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.co-summary-left {
+  min-width: 0;
+  flex: 1;
+}
+.co-summary-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.co-summary-sub {
+  font-size: 11px;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.co-summary-price {
+  font-family: Outfit, sans-serif;
+  font-size: 19px;
+  font-weight: 800;
+  color: #7DD3FC;
+  flex-shrink: 0;
+}
+.co-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+.co-card {
+  padding: 14px 16px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: rgba(11, 19, 36, 0.72);
+  display: grid;
+  gap: 9px;
+}
+.co-card-title {
+  font-size: 10.8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-sky);
+}
+.co-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#checkoutBackdrop .f-field {
+  gap: 3px;
+  font-size: 11.2px;
+}
+#checkoutBackdrop .f-field input,
+#checkoutBackdrop .f-field select {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 12.8px;
+}
+#checkoutBackdrop .spec-chips {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+#checkoutBackdrop #coStyleChips {
+  grid-template-columns: repeat(3, 1fr);
+}
+#checkoutBackdrop .s-chip {
+  padding: 6px 6px;
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.co-submit-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#checkoutBackdrop #submitOrderBtn {
+  height: 44px;
+  font-size: 14.2px;
+}
+#checkoutSuccessView {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+}
+#checkoutSuccessView .success-box {
+  width: 100%;
+  max-width: 440px;
+  padding: 22px 20px;
+  border-radius: 30px;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: rgba(11, 19, 36, 0.84);
+  box-shadow: var(--liquid-shadow);
+}
+
+@media (max-width: 760px) {
+  #checkoutBackdrop .panel-head { padding: 8px 14px; min-height: 46px; }
+  #checkoutFormView {
+    padding: 8px 12px 10px;
+    justify-content: space-between;
+  }
+  .co-shell { gap: 7px; height: 100%; justify-content: space-between; }
+  .co-summary-strip { padding: 8px 12px; border-radius: 16px; }
+  .co-summary-price { font-size: 16.5px; }
+  .co-grid { grid-template-columns: 1fr; gap: 7px; }
+  .co-card { padding: 10px 12px; border-radius: 18px; gap: 6px; }
+  .co-card-title { display: none; }
+  #checkoutBackdrop .f-field { font-size: 10.6px; gap: 2px; }
+  #checkoutBackdrop .f-field input,
+  #checkoutBackdrop .f-field select {
+    height: 33px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 12.2px;
+  }
+  #checkoutBackdrop .s-chip { padding: 5px 4px; font-size: 10.4px; }
+  #checkoutBackdrop #submitOrderBtn { height: 42px; font-size: 13.5px; }
+}
+
+
+/* Zero-Lag Mobile & Desktop Performance Overrides */
+header.app-header,
+.drawer-panel,
+.modal-panel,
+.order-notif-drop,
+.float-cart-bar,
+.bottom-nav {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+header.app-header {
+  background: rgba(7, 12, 24, 0.96);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+.drawer-panel, .modal-panel {
+  background: linear-gradient(165deg, #111C35 0%, #070D1D 100%);
+  will-change: auto;
+}
+.backdrop {
+  will-change: auto;
+  transition: opacity 0.16s ease;
+}
+.drawer-panel {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal-panel {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+}
+.p-card, .t-card, .order-card, .stat-card, .net-box, .orders-support-card, .hero-compact, .admin-banner, .trial-strip, details.faq-item {
+  transform: none !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 18px rgba(0, 0, 0, 0.3) !important;
+  transition: border-color 0.15s ease;
+}
+.p-card:active, .t-card:active {
+  border-color: var(--border-accent);
+}
+.pv-drop { display: none !important; }
+.pv-clicked { animation: none !important; }
+
+/* Keep Bottom Taskbar ALWAYS Visible & Interactive even when Cart or Checkout is open */
+.bottom-nav {
+  z-index: 320 !important;
+  background: linear-gradient(155deg, rgba(19, 31, 58, 0.97) 0%, rgba(8, 14, 28, 0.98) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px rgba(0, 0, 0, 0.55);
+}
+.float-cart-bar {
+  background: linear-gradient(145deg, rgba(16, 28, 54, 0.97), rgba(8, 14, 28, 0.98));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+@media (max-width: 840px) {
+  #cartBackdrop .drawer-panel,
+  #menuBackdrop .drawer-panel {
+    padding-bottom: 84px;
+  }
+  #checkoutBackdrop {
+    bottom: 0;
+  }
+  #checkoutBackdrop .modal-panel {
+    padding-bottom: 78px;
+  }
+  #checkoutFormView {
+    padding: 8px 12px 6px;
+  }
+}
+
+/* Team Direct Contact Footer Card */
+.team-contact-card {
+  margin-top: 16px;
+  padding: 20px 22px;
+  border-radius: 32px;
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  background: linear-gradient(145deg, rgba(16, 28, 54, 0.85), rgba(8, 14, 28, 0.94));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 20px rgba(0, 0, 0, 0.32);
+  display: grid;
+  gap: 12px;
+}
+.team-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.team-contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(4, 7, 15, 0.58);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.team-contact-item:hover {
+  border-color: var(--border-accent);
+  background: rgba(14, 165, 233, 0.1);
+}
+.tc-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.tc-val {
+  font-size: 13.2px;
+  font-weight: 700;
+  color: #fff;
+  margin-top: 2px;
+  word-break: break-all;
+}
+
 </style>
 </head>
 <body>
@@ -1033,7 +1439,7 @@ details.faq-item,
       <div class="hero-compact-left">
         <div class="live-tag"><span class="pulse-dot"></span> Studio Live &bull; Instant In-App Ordering</div>
         <h1>We create beyond limits.</h1>
-        <p>Pick video editing, VFX, or promotion services and order directly inside the app with live status tracking — zero WhatsApp redirects.</p>
+        <p>Pick video editing, VFX, or promotion services, place your order in-app with direct WhatsApp confirmation, and track or cancel anytime in My Orders.</p>
       </div>
       <div class="hero-compact-right">
         <button type="button" class="btn sm" id="heroQuickCheckoutBtn">Checkout Now</button>
@@ -1097,6 +1503,36 @@ details.faq-item,
         <div class="chip-wrap" id="ytChannelsWrap"></div>
       </div>
     </div>
+
+    <div class="team-contact-card">
+      <div>
+        <h3 style="font-family:Outfit,sans-serif;font-size:16.5px;font-weight:700;color:#fff;">Contact Paradoverse Team Directly</h3>
+        <p style="font-size:12.4px;color:var(--text-2);margin-top:2px;">Reach out to Manas &amp; the team directly on WhatsApp, Instagram, or Email.</p>
+      </div>
+      <div class="team-contact-grid">
+        <a class="team-contact-item" href="https://api.whatsapp.com/send?phone=917079050010&text=Hi%20Paradoverse%20Team%2C%20I%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="tc-label">WhatsApp</div>
+            <div class="tc-val" style="color:#86EFAC;">+91 70790 50010</div>
+          </div>
+          <span class="btn wa sm" style="pointer-events:none;">Chat</span>
+        </a>
+        <a class="team-contact-item" href="https://instagram.com/paradoverse.media" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="tc-label">Instagram</div>
+            <div class="tc-val" style="color:#F9A8D4;">@paradoverse.media</div>
+          </div>
+          <span class="btn ig sm" style="pointer-events:none;">Follow</span>
+        </a>
+        <a class="team-contact-item" href="mailto:paradoverse69@gmail.com?subject=Paradoverse%20Inquiry" target="_blank" rel="noopener noreferrer">
+          <div>
+            <div class="tc-label">Email</div>
+            <div class="tc-val" style="color:#7DD3FC;">paradoverse69@gmail.com</div>
+          </div>
+          <span class="btn mail sm" style="pointer-events:none;">Mail</span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- TAB 4: MY ORDERS (CUSTOMER TRACKING) -->
@@ -1104,11 +1540,22 @@ details.faq-item,
     <div class="view-head">
       <div>
         <h2>My Orders &amp; Live Tracking</h2>
-        <p id="ordersSubtitle">Track your order live: Ordered &rarr; Accepted &rarr; Proceeding &rarr; Done 👍</p>
+        <p id="ordersSubtitle">Track your order live, cancel anytime, or contact us directly on WhatsApp, Instagram, or Email.</p>
       </div>
       <button type="button" class="btn ghost sm" id="refreshOrdersBtn">Refresh Status</button>
     </div>
     <div class="orders-list" id="ordersContainer"></div>
+    <div class="orders-support-card">
+      <div>
+        <strong style="font-size:14px;color:#fff;">For More Information &amp; Order Support</strong>
+        <div style="font-size:12.3px;color:var(--text-2);margin-top:2px;">Have a question about your order? Contact Manas directly on WhatsApp, Instagram, or Email.</div>
+      </div>
+      <div class="order-contact-btns">
+        <a class="btn wa sm" href="https://api.whatsapp.com/send?phone=917079050010&text=Hi%20Paradoverse%2C%20I%20need%20more%20information%20regarding%20my%20order." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn ig sm" href="https://instagram.com/paradoverse.media" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="btn mail sm" href="mailto:paradoverse69@gmail.com?subject=Paradoverse%20Order%20Inquiry" target="_blank" rel="noopener noreferrer">Email</a>
+      </div>
+    </div>
   </section>
 
   <!-- TAB 5: INTEGRATED ADMIN PANEL -->
@@ -1161,8 +1608,8 @@ details.faq-item,
       </div>
     </div>
     <details class="faq-item" open>
-      <summary>How do I place an order without WhatsApp?</summary>
-      <p>Tap <strong>+ Add</strong> or <strong>Order Now</strong> on any service, fill in your quick project specs in the checkout sheet, and tap <strong>Place Order</strong>. Your order goes straight to the Paradoverse Admin Dashboard and you can track it live from Ordered to Done 👍.</p>
+      <summary>How do I place, track, or cancel an order?</summary>
+      <p>Tap <strong>+ Add</strong> or <strong>Order Now</strong> on any service, fill in your quick project specs, and tap <strong>Place Order &amp; Send on WhatsApp</strong>. Your order is saved live to both <strong>My Orders</strong> and the Paradoverse Admin Dashboard, and opens Manas's Business WhatsApp with your details. You can cancel or message us via WhatsApp, Instagram, or Email anytime from <strong>My Orders</strong>.</p>
     </details>
     <details class="faq-item">
       <summary>How fast do you deliver Reels, Shorts, and VFX edits?</summary>
@@ -1272,126 +1719,140 @@ details.faq-item,
   </aside>
 </div>
 
-<!-- In-App Checkout Modal -->
+<!-- Full-Screen Single-Screen Checkout -->
 <div class="backdrop center" id="checkoutBackdrop" aria-hidden="true">
-  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="In-App Checkout">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Full-Screen Checkout">
     <div class="panel-head">
       <div>
         <h3 id="checkoutTitle">Complete Your Order</h3>
-        <div style="font-size:12px;color:var(--text-muted);" id="checkoutSub">Direct in-app order &bull; Instant confirmation</div>
+        <div style="font-size:11.2px;color:var(--text-muted);" id="checkoutSub">One-screen checkout &bull; Auto-copied &amp; sent to WhatsApp</div>
       </div>
       <button type="button" class="close-x" id="closeCheckoutBtn" aria-label="Close checkout">&times;</button>
     </div>
 
     <div class="panel-body" id="checkoutFormView">
-      <div class="cart-row" style="background:rgba(14,165,233,0.12);border-color:rgba(125,211,252,0.38);">
-        <div class="cart-row-top">
-          <strong style="font-size:13px;" id="coSummaryItems">1 item selected</strong>
-          <strong style="font-family:Outfit,sans-serif;font-size:17px;color:#7DD3FC;" id="coSummaryTotal">₹500</strong>
-        </div>
-        <div style="font-size:11.8px;color:var(--text-2);" id="coSummaryExtras">Direct in-app submission to Paradoverse Admin</div>
-      </div>
-
-      <form id="inAppOrderForm" style="display:grid;gap:11px;" novalidate>
-        <div class="form-grid-2">
-          <label class="f-field">
-            Your Name / Brand *
-            <input type="text" id="coName" placeholder="e.g. Aryan / Studio XYZ" required>
-          </label>
-          <label class="f-field">
-            Phone / WhatsApp Number *
-            <input type="tel" id="coPhone" placeholder="e.g. +91 98765 43210" required>
-          </label>
+      <form id="inAppOrderForm" class="co-shell" novalidate>
+        <div class="co-summary-strip">
+          <div class="co-summary-left">
+            <div class="co-summary-title" id="coSummaryItems">1 item selected</div>
+            <div class="co-summary-sub" id="coSummaryExtras">Saved to My Orders &amp; Admin Panel</div>
+          </div>
+          <div class="co-summary-price" id="coSummaryTotal">₹500</div>
         </div>
 
-        <label class="f-field">
-          Email Address (for order updates)
-          <input type="email" id="coEmail" placeholder="you@example.com">
-        </label>
+        <div class="co-grid">
+          <div class="co-card">
+            <div class="co-card-title">Client &amp; Reference</div>
+            <label class="f-field">
+              Your Name / Brand *
+              <input type="text" id="coName" placeholder="e.g. Aryan / Studio XYZ" autocomplete="name" required>
+            </label>
+            <div class="co-row-2">
+              <label class="f-field">
+                Phone (Optional)
+                <input type="tel" id="coPhone" placeholder="+91 98765 43210" autocomplete="tel">
+              </label>
+              <label class="f-field">
+                Email (Optional)
+                <input type="email" id="coEmail" placeholder="you@example.com" autocomplete="email">
+              </label>
+            </div>
+            <div class="co-row-2">
+              <label class="f-field">
+                Footage / Ref Link (Optional)
+                <input type="url" id="coLink" placeholder="Drive / YT link...">
+              </label>
+              <label class="f-field">
+                Notes (Optional)
+                <input type="text" id="coNotes" placeholder="Music vibe, theme...">
+              </label>
+            </div>
+          </div>
 
-        <div class="f-field">
-          <span>Video Format</span>
-          <div class="spec-chips" id="coFormatChips">
-            <button type="button" class="s-chip active" data-format="9:16 Vertical">9:16 Vertical</button>
-            <button type="button" class="s-chip" data-format="16:9 Landscape">16:9 Landscape</button>
-            <button type="button" class="s-chip" data-format="1:1 Square">1:1 Square</button>
-            <button type="button" class="s-chip" data-format="Multiple">Multiple</button>
+          <div class="co-card">
+            <div class="co-card-title">Project Specifications</div>
+            <div class="f-field">
+              <span>Video Format</span>
+              <div class="spec-chips" id="coFormatChips">
+                <button type="button" class="s-chip active" data-format="9:16 Vertical">9:16</button>
+                <button type="button" class="s-chip" data-format="16:9 Landscape">16:9</button>
+                <button type="button" class="s-chip" data-format="1:1 Square">1:1</button>
+                <button type="button" class="s-chip" data-format="Multiple">Multi</button>
+              </div>
+            </div>
+            <div class="co-row-2">
+              <div class="f-field">
+                <span>Duration</span>
+                <select id="coDuration">
+                  <option value="Under 30 sec">Under 30 sec</option>
+                  <option value="30–60 sec" selected>30–60 sec</option>
+                  <option value="1–5 min">1–5 min</option>
+                  <option value="5–15 min">5–15 min</option>
+                  <option value="Full Campaign">Full Campaign</option>
+                </select>
+              </div>
+              <div class="f-field">
+                <span>Delivery Speed</span>
+                <select id="coPriority">
+                  <option value="Standard (24–48h)" selected>Standard (24–48h)</option>
+                  <option value="Express Rush (Priority)">Express Rush</option>
+                  <option value="Flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+            <div class="f-field">
+              <span>Style &amp; Extras</span>
+              <div class="spec-chips" id="coStyleChips">
+                <button type="button" class="s-chip active" data-style="Fast Viral Cuts">Viral Cuts</button>
+                <button type="button" class="s-chip active" data-style="Dynamic Captions">Captions</button>
+                <button type="button" class="s-chip" data-style="Beat-Synced SFX">Beat SFX</button>
+                <button type="button" class="s-chip" data-style="Cinematic Grade">Cinematic</button>
+                <button type="button" class="s-chip" data-style="3D Titles">3D Titles</button>
+                <button type="button" class="s-chip" data-style="VFX Compositing">VFX</button>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="form-grid-2">
-          <div class="f-field">
-            <span>Duration</span>
-            <select id="coDuration">
-              <option value="Under 30 sec">Under 30 sec</option>
-              <option value="30–60 sec" selected>30–60 sec</option>
-              <option value="1–5 min">1–5 min</option>
-              <option value="5–15 min">5–15 min</option>
-              <option value="Full Campaign">Full Campaign</option>
-            </select>
-          </div>
-          <div class="f-field">
-            <span>Delivery Speed</span>
-            <select id="coPriority">
-              <option value="Standard (24–48h)" selected>Standard (24–48h)</option>
-              <option value="Express Rush (Priority)">Express Rush</option>
-              <option value="Flexible">Flexible</option>
-            </select>
-          </div>
+        <div class="co-submit-bar">
+          <div class="msg-box" id="coErrorBox"></div>
+          <button type="submit" class="btn success full" id="submitOrderBtn">Place Order &amp; Open WhatsApp</button>
         </div>
-
-        <div class="f-field">
-          <span>Style &amp; Extras</span>
-          <div class="spec-chips" id="coStyleChips">
-            <button type="button" class="s-chip active" data-style="Fast Viral Cuts">Fast Viral Cuts</button>
-            <button type="button" class="s-chip active" data-style="Dynamic Captions">Dynamic Captions</button>
-            <button type="button" class="s-chip" data-style="Beat-Synced SFX">Beat-Synced SFX</button>
-            <button type="button" class="s-chip" data-style="Cinematic Grade">Cinematic Grade</button>
-            <button type="button" class="s-chip" data-style="3D Titles">3D Titles</button>
-            <button type="button" class="s-chip" data-style="VFX Compositing">VFX</button>
-          </div>
-        </div>
-
-        <label class="f-field">
-          Google Drive / Song / Reference Link (Optional)
-          <input type="url" id="coLink" placeholder="https://drive.google.com/... (or share later)">
-        </label>
-
-        <label class="f-field">
-          Creative Notes (Optional)
-          <textarea id="coNotes" placeholder="Any music vibe, color theme, or instructions..."></textarea>
-        </label>
-
-        <div class="msg-box" id="coErrorBox"></div>
-        <button type="submit" class="btn success full" id="submitOrderBtn">Place Order Directly In-App</button>
       </form>
     </div>
 
     <div class="panel-body" id="checkoutSuccessView" hidden>
       <div class="success-box">
         <div class="success-circle">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-        <h2 style="font-family:Outfit,sans-serif;font-size:22px;">Order Placed!</h2>
-        <div style="font-size:13.5px;color:var(--text-2);">Your order has been sent directly to Paradoverse Admin.</div>
-        <div class="cart-row" style="width:100%;text-align:left;">
+        <h2 style="font-family:Outfit,sans-serif;font-size:21px;">Order Placed!</h2>
+        <div style="font-size:12.6px;color:var(--text-2);">Saved to My Orders &amp; Admin Panel. Message copied for WhatsApp.</div>
+        <div class="cart-row" style="width:100%;text-align:left;padding:11px 14px;">
           <div class="cart-row-top">
-            <span style="font-size:12px;color:var(--text-muted);">Order ID</span>
+            <span style="font-size:11.8px;color:var(--text-muted);">Order ID</span>
             <strong id="sucOrderId" style="color:#7DD3FC;font-family:Outfit,sans-serif;">PV-000000</strong>
           </div>
           <div class="cart-row-top">
-            <span style="font-size:12px;color:var(--text-muted);">Total Amount</span>
+            <span style="font-size:11.8px;color:var(--text-muted);">Total Amount</span>
             <strong id="sucOrderTotal">₹500</strong>
           </div>
           <div class="cart-row-top">
-            <span style="font-size:12px;color:var(--text-muted);">Status</span>
+            <span style="font-size:11.8px;color:var(--text-muted);">Status</span>
             <strong id="sucSyncStatus" style="color:#86EFAC;font-size:12px;">Ordered</strong>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:4px;">
-          <button type="button" class="btn" id="sucTrackBtn">Track My Order</button>
-          <button type="button" class="btn ghost" id="sucContinueBtn">Continue Shopping</button>
+        <a class="btn success full" id="sucWaLink" href="https://api.whatsapp.com/send?phone=917079050010" target="_blank" rel="noopener noreferrer">Open WhatsApp &amp; Send Order</a>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;width:100%;">
+          <button type="button" class="btn ghost sm" id="sucCopyMsgBtn">Copy Order</button>
+          <a class="btn ig sm" id="sucIgLink" href="https://instagram.com/paradoverse.media" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a class="btn mail sm" id="sucMailLink" href="mailto:paradoverse69@gmail.com" target="_blank" rel="noopener noreferrer">Email</a>
         </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;">
+          <button type="button" class="btn ghost sm" id="sucReceiptBtn">Download Receipt</button>
+          <button type="button" class="btn sm" id="sucTrackBtn">My Orders</button>
+        </div>
+        <button type="button" class="divider-link" id="sucContinueBtn">Continue Shopping</button>
       </div>
     </div>
   </div>
@@ -1461,6 +1922,27 @@ details.faq-item,
 </div>
 
 
+<!-- Cancel Order Confirmation Modal -->
+<div class="backdrop center" id="cancelOrderBackdrop" aria-hidden="true">
+  <div class="modal-panel cancel-modal-panel" role="dialog" aria-modal="true" aria-label="Cancel Order">
+    <div class="panel-head">
+      <h3>Cancel This Order?</h3>
+      <button type="button" class="close-x" id="closeCancelModalBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="panel-body">
+      <p style="font-size:13.2px;color:var(--text-2);">Are you sure you want to cancel order <strong id="cancelOrderIdLabel" style="color:#7DD3FC;">PV-000000</strong>? Its status will immediately update to <strong>Cancelled</strong> in My Orders and the Admin Panel.</p>
+      <label class="f-field">
+        Reason (Optional)
+        <input type="text" id="cancelReasonInput" placeholder="e.g. Changed plan, ordered by mistake...">
+      </label>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+        <button type="button" class="btn ghost" id="keepOrderBtn">Keep Order</button>
+        <button type="button" class="btn danger" id="confirmCancelOrderBtn">Yes, Cancel Order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
 <script>
@@ -1468,6 +1950,9 @@ details.faq-item,
   var ADMIN_EMAIL = "paradoverse69@gmail.com";
   var ADMIN_USER = "paradoverse69";
   var ADMIN_PASS = "parado69@";
+  var BUSINESS_WA_NUMBER = "917079050010";
+  var BUSINESS_IG_URL = "https://instagram.com/paradoverse.media";
+  var BUSINESS_EMAIL = "paradoverse69@gmail.com";
 
   var APPWRITE = {
     endpoint: "https://sgp.cloud.appwrite.io/v1",
@@ -1518,6 +2003,107 @@ details.faq-item,
   function inr(n) { return "₹" + Number(n || 0).toLocaleString("en-IN"); }
   function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
+  function copyTextSilently(text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function () {});
+        return true;
+      }
+    } catch (_) {}
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function buildOrderMessage(o) {
+    var itemsText = (o.items || []).map(function (i) {
+      return "• " + i.name + (i.qty > 1 ? " × " + i.qty : "") + " — " + (i.price > 0 ? inr(i.price * i.qty) : "FREE");
+    }).join("\n");
+    var lines = [
+      "🎬 *PARADOVERSE — NEW ORDER*",
+      "━━━━━━━━━━━━━━━━━━━━",
+      "🆔 *Order ID:* " + o.orderId,
+      "👤 *Client Name:* " + o.clientName
+    ];
+    if (o.clientContact && o.clientContact !== "Not provided") lines.push("📞 *Phone:* " + o.clientContact);
+    if (o.clientEmail && o.clientEmail !== "Guest" && o.clientEmail !== "Not provided") lines.push("📧 *Email:* " + o.clientEmail);
+    lines.push(
+      "",
+      "📦 *Selected Services:*",
+      itemsText,
+      "💰 *Total Amount:* " + (o.total > 0 ? inr(o.total) : "FREE Trial"),
+      "",
+      "⚙️ *Project Details:*"
+    );
+    if (o.format) lines.push("• *Format:* " + o.format);
+    if (o.duration) lines.push("• *Duration:* " + o.duration);
+    if (o.priority) lines.push("• *Delivery:* " + o.priority);
+    if (o.styles) lines.push("• *Style:* " + o.styles);
+    if (o.assignedDesk && o.assignedDesk !== "Any Available") lines.push("• *Assigned Desk:* " + o.assignedDesk);
+    if (o.promoChannels) lines.push("• *Promo Pages:* " + o.promoChannels);
+    if (o.footageLink) lines.push("• *Footage / Ref Link:* " + o.footageLink);
+    if (o.notes) lines.push("• *Notes:* " + o.notes);
+    lines.push("━━━━━━━━━━━━━━━━━━━━", "✅ Ordered via Paradoverse");
+    return lines.join("\n");
+  }
+
+  function buildOrderWaUrl(o) {
+    return "https://api.whatsapp.com/send?phone=" + BUSINESS_WA_NUMBER + "&text=" + encodeURIComponent(buildOrderMessage(o));
+  }
+
+  function buildOrderMailUrl(o) {
+    var subj = "Paradoverse Order " + o.orderId + " - " + (o.clientName || "Client");
+    return "mailto:" + BUSINESS_EMAIL + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(buildOrderMessage(o));
+  }
+
+  function buildInquiryWaUrl(o) {
+    var msg = "Hi Paradoverse, I need more information about my order:\n🆔 *Order ID:* " + o.orderId + "\n📌 *Status:* " + mapStatus(o.status) + "\n👤 *Name:* " + (o.clientName || "Client");
+    return "https://api.whatsapp.com/send?phone=" + BUSINESS_WA_NUMBER + "&text=" + encodeURIComponent(msg);
+  }
+
+  function openWhatsAppDirect(waUrl) {
+    try {
+      var win = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (win) return true;
+    } catch (_) {}
+    try {
+      var a = document.createElement("a");
+      a.href = waUrl;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.display = "none";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return true;
+    } catch (_) {}
+    try {
+      window.location.href = waUrl;
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function buildInquiryMailUrl(o) {
+    var subj = "Order Inquiry: " + o.orderId;
+    var body = "Hi Paradoverse Team,\n\nI need more information regarding my order:\nOrder ID: " + o.orderId + "\nStatus: " + mapStatus(o.status) + "\nName: " + (o.clientName || "Client") + "\n\nMy question: ";
+    return "mailto:" + BUSINESS_EMAIL + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(body);
+  }
+
   function mapStatus(raw) {
     var s = String(raw || "Ordered").trim();
     if (s === "Pending") return "Ordered";
@@ -1566,7 +2152,10 @@ details.faq-item,
     notifTimer: null,
     postCheckoutTimer: null,
     pendingPostCheckoutLogin: false,
-    postCheckoutEmail: ""
+    postCheckoutEmail: "",
+    pendingCancelOrderId: "",
+    lastOrderMessage: "",
+    lastOrderRecord: null
   };
 
   function isLoggedInWithEmail() {
@@ -1640,7 +2229,7 @@ details.faq-item,
     var headers = { "Content-Type": "application/json", "X-Appwrite-Project": APPWRITE.projectId };
     try { var fb = localStorage.getItem(COOKIE_KEY); if (fb) headers["X-Fallback-Cookies"] = fb; } catch (_) {}
     var res = await fetch(APPWRITE.endpoint + path, {
-      method: method || "GET", headers: headers, body: body ? JSON.stringify(body) : undefined
+      method: method || "GET", headers: headers, body: body ? JSON.stringify(body) : undefined, keepalive: method === "POST" || method === "PATCH"
     });
     var newCookie = res.headers.get("X-Fallback-Cookies");
     if (newCookie) { try { localStorage.setItem(COOKIE_KEY, newCookie); } catch (_) {} }
@@ -1835,15 +2424,32 @@ details.faq-item,
 
     container.innerHTML = list.map(function (ord, idx) {
       var st = mapStatus(ord.status);
+      var canCancel = st !== "Cancelled" && st !== "Done 👍";
       var itemsStr = (ord.items || []).map(function (i) { return esc(i.name) + (i.qty > 1 ? " × " + i.qty : ""); }).join(" • ");
       var dateStr = ord.createdAt ? new Date(ord.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
+      var waHelpUrl = buildInquiryWaUrl(ord);
+      var mailHelpUrl = buildInquiryMailUrl(ord);
       return (
         '<div class="order-card">' +
           '<div class="order-head"><div><div class="order-id">' + esc(ord.orderId) + '</div><div class="order-date">' + esc(dateStr) + ' &bull; ' + esc(ord.format || "") + ' &bull; ' + esc(ord.priority || "") + '</div></div><span class="status-pill status-' + esc(statusCssKey(st)) + '">' + esc(st) + '</span></div>' +
           renderTracker(st) +
           '<div class="order-items-box"><span>' + itemsStr + '</span><strong style="color:#7DD3FC;">' + (ord.total > 0 ? inr(ord.total) : "FREE Trial") + '</strong></div>' +
           (ord.adminNote ? '<div class="order-admin-note"><strong>Team Update:</strong> ' + esc(ord.adminNote) + '</div>' : '') +
-          '<div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" class="btn ghost sm" data-reorder-idx="' + idx + '">Reorder</button><button type="button" class="btn ghost sm" data-receipt-idx="' + idx + '">Download Receipt</button></div>' +
+          '<div class="order-contact-strip">' +
+            '<span class="order-contact-title">For more information, contact us:</span>' +
+            '<div class="order-contact-btns">' +
+              '<a class="btn wa sm" href="' + esc(waHelpUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
+              '<a class="btn ig sm" href="' + esc(BUSINESS_IG_URL) + '" target="_blank" rel="noopener noreferrer">Instagram</a>' +
+              '<a class="btn mail sm" href="' + esc(mailHelpUrl) + '" target="_blank" rel="noopener noreferrer">Email</a>' +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:space-between;align-items:center;">' +
+            '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+              '<button type="button" class="btn ghost sm" data-reorder-idx="' + idx + '">Reorder</button>' +
+              '<button type="button" class="btn ghost sm" data-receipt-idx="' + idx + '">Download Receipt</button>' +
+            '</div>' +
+            (canCancel ? '<button type="button" class="btn danger sm" data-cancel-oid="' + esc(ord.orderId) + '">Cancel Order</button>' : '') +
+          '</div>' +
         '</div>'
       );
     }).join("");
@@ -1892,7 +2498,7 @@ details.faq-item,
         var cls = curSt === st ? ("active-" + statusCssKey(st)) : "";
         return '<button type="button" class="st-btn ' + cls + '" data-adm-st="' + esc(st) + '" data-oid="' + esc(o.orderId) + '">' + esc(st) + '</button>';
       }).join("");
-      var cleanPhone = (o.clientContact || "").replace(/[^\d]/g, "");
+      var cleanPhone = (o.clientContact && o.clientContact !== "Not provided") ? o.clientContact.replace(/[^\d]/g, "") : "";
       var waLink = cleanPhone ? "https://wa.me/" + (cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone) : "";
 
       return (
@@ -1977,7 +2583,7 @@ details.faq-item,
   }
 
   function closeAllOverlays() {
-    ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop"].forEach(function (id) {
+    ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
     });
@@ -2102,11 +2708,14 @@ details.faq-item,
     var notes = document.getElementById("coNotes").value.trim();
     var errBox = document.getElementById("coErrorBox");
 
-    if (!name || !phone) {
-      errBox.textContent = "Please enter your Name and Phone/WhatsApp number.";
+    name = name.replace(/\s+/g, " ").trim();
+    if (!name || name.length < 2) {
+      errBox.textContent = "Please enter a valid Name or Brand (at least 2 characters).";
       errBox.className = "msg-box show error";
+      document.getElementById("coName").focus();
       return;
     }
+    errBox.className = "msg-box";
 
     state.clientName = name; state.clientPhone = phone; state.clientEmail = email;
     var st = cartStats();
@@ -2115,7 +2724,7 @@ details.faq-item,
     var itemsPayload = state.trialMode ? [{ id: "trial", name: "FREE 30s Trial Edit", price: 0, qty: 1 }] : state.cart.map(function (c) { return { id: c.id, name: c.name, price: c.price, qty: c.qty }; });
 
     var orderRecord = {
-      orderId: orderId, clientName: name, clientContact: phone,
+      orderId: orderId, clientName: name, clientContact: phone || "Not provided",
       clientEmail: email || (state.user ? state.user.email : "Guest"),
       items: itemsPayload, itemsJson: JSON.stringify(itemsPayload),
       total: state.trialMode ? 0 : st.total, status: "Ordered",
@@ -2127,6 +2736,30 @@ details.faq-item,
 
     var submitBtn = document.getElementById("submitOrderBtn");
     submitBtn.disabled = true; submitBtn.textContent = "Placing Order...";
+
+    var orderMessage = buildOrderMessage(orderRecord);
+    var waOrderUrl = buildOrderWaUrl(orderRecord);
+    var mailOrderUrl = buildOrderMailUrl(orderRecord);
+    state.lastOrderMessage = orderMessage;
+    state.lastOrderRecord = orderRecord;
+
+    // Auto-copy formatted order message to clipboard
+    copyTextSilently(orderMessage);
+
+    // Save locally immediately so My Orders & Admin Panel show it right away
+    var existing = safeRead(SHARED_ORDERS_KEY, []);
+    existing.unshift(orderRecord);
+    if (existing.length > 50) existing = existing.slice(0, 50);
+    safeWrite(SHARED_ORDERS_KEY, existing);
+    seenOrderIds[orderRecord.orderId] = true;
+    state.orders = existing;
+    if (!state.trialMode) state.cart = [];
+    state.trialMode = false;
+    saveClientState();
+    renderAll();
+
+    // Open Manas's Business WhatsApp directly with pre-filled formatted order
+    openWhatsAppDirect(waOrderUrl);
 
     var syncMsg = "Ordered • Saved in App";
     try {
@@ -2141,29 +2774,25 @@ details.faq-item,
           adminNote: "", createdAt: orderRecord.createdAt
         }
       });
-      if (doc && doc.$id) { orderRecord.cloudDocId = doc.$id; syncMsg = "Ordered • Live Synced"; }
+      if (doc && doc.$id) {
+        orderRecord.cloudDocId = doc.$id;
+        syncMsg = "Ordered • Live Synced";
+        safeWrite(SHARED_ORDERS_KEY, state.orders);
+      }
     } catch (_) {}
 
-    var existing = safeRead(SHARED_ORDERS_KEY, []);
-    existing.unshift(orderRecord);
-    if (existing.length > 50) existing = existing.slice(0, 50);
-    safeWrite(SHARED_ORDERS_KEY, existing);
-    seenOrderIds[orderRecord.orderId] = true;
-    state.orders = existing;
-    if (!state.trialMode) state.cart = [];
-    state.trialMode = false;
-    saveClientState();
-    renderAll();
-
-    submitBtn.disabled = false; submitBtn.textContent = "Place Order Directly In-App";
+    submitBtn.disabled = false; submitBtn.textContent = "Place Order & Open WhatsApp";
     document.getElementById("sucOrderId").textContent = orderRecord.orderId;
     document.getElementById("sucOrderTotal").textContent = orderRecord.total > 0 ? inr(orderRecord.total) : "FREE Trial";
     document.getElementById("sucSyncStatus").textContent = syncMsg;
+    document.getElementById("sucWaLink").href = waOrderUrl;
+    document.getElementById("sucIgLink").href = BUSINESS_IG_URL;
+    document.getElementById("sucMailLink").href = mailOrderUrl;
     document.getElementById("checkoutFormView").hidden = true;
     document.getElementById("checkoutSuccessView").hidden = false;
 
     if (state.isAdmin) triggerNewOrderNotification(orderRecord);
-    else showToast("Order " + orderRecord.orderId + " placed!");
+    else showToast("Order copied & opening WhatsApp!");
 
     if (!isLoggedInWithEmail()) {
       state.pendingPostCheckoutLogin = true;
@@ -2214,14 +2843,14 @@ details.faq-item,
 
   /* Cross-tab instant notification if customer orders in another browser tab */
   window.addEventListener("storage", function (e) {
-    if (e.key === SHARED_ORDERS_KEY && state.isAdmin) {
+    if (e.key === SHARED_ORDERS_KEY) {
       var updated = safeRead(SHARED_ORDERS_KEY, []).map(normalizeDoc);
       var fresh = updated.find(function (o) { return !seenOrderIds[o.orderId]; });
       updated.forEach(function (o) { seenOrderIds[o.orderId] = true; });
       state.orders = updated;
       renderCustomerOrders();
       renderAdminDashboard();
-      if (fresh) triggerNewOrderNotification(fresh);
+      if (fresh && state.isAdmin) triggerNewOrderNotification(fresh);
     }
   });
 
@@ -2253,6 +2882,427 @@ details.faq-item,
     renderCustomerOrders();
     renderAdminDashboard();
     showToast("Deleted " + orderId);
+  }
+
+  function openCancelOrderModal(orderId) {
+    var ord = state.orders.find(function (o) { return o.orderId === orderId; });
+    if (!ord) return;
+    state.pendingCancelOrderId = orderId;
+    document.getElementById("cancelOrderIdLabel").textContent = orderId;
+    document.getElementById("cancelReasonInput").value = "";
+    openOverlay("cancelOrderBackdrop");
+  }
+
+  async function confirmCustomerCancelOrder() {
+    var orderId = state.pendingCancelOrderId;
+    if (!orderId) return;
+    var ord = state.orders.find(function (o) { return o.orderId === orderId; });
+    if (!ord) { closeAllOverlays(); return; }
+
+    var reason = document.getElementById("cancelReasonInput").value.trim();
+    var cancelNote = reason ? ("Cancelled by customer: " + reason) : "Cancelled by customer";
+    ord.status = "Cancelled";
+    ord.adminNote = ord.adminNote ? (ord.adminNote + " | " + cancelNote) : cancelNote;
+
+    safeWrite(SHARED_ORDERS_KEY, state.orders);
+    renderCustomerOrders();
+    renderAdminDashboard();
+    closeAllOverlays();
+    state.pendingCancelOrderId = "";
+
+    if (ord.cloudDocId) {
+      try {
+        await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + ord.cloudDocId, "PATCH", {
+          data: { status: "Cancelled", adminNote: ord.adminNote }
+        });
+        showToast("Order " + orderId + " cancelled (Synced)");
+        return;
+      } catch (_) {}
+    }
+    showToast("Order " + orderId + " cancelled");
+  }
+
+
+  /* Professional High-Resolution Itemized Digital Receipt Generator (PNG) */
+  function downloadProfessionalReceipt(o) {
+    if (!o) return;
+    try {
+      var W = 900;
+      var items = Array.isArray(o.items) && o.items.length
+        ? o.items
+        : [{ name: "Custom Service", qty: 1, price: Number(o.total || 0) }];
+
+      var specRows = [];
+      if (o.format) specRows.push(["Video Format", o.format]);
+      if (o.duration) specRows.push(["Duration", o.duration]);
+      if (o.priority) specRows.push(["Delivery Speed", o.priority]);
+      if (o.styles) specRows.push(["Style & Extras", o.styles]);
+      if (o.assignedDesk && o.assignedDesk !== "Any Available") specRows.push(["Assigned Desk", o.assignedDesk]);
+      if (o.promoChannels) specRows.push(["Promo Pages", o.promoChannels]);
+      if (o.footageLink) specRows.push(["Reference Link", o.footageLink]);
+      if (o.notes) specRows.push(["Creative Notes", o.notes]);
+
+      var itemsHeight = items.length * 56;
+      var specsHeight = specRows.length ? (54 + specRows.length * 30 + 18) : 0;
+      var H = 560 + itemsHeight + specsHeight + 170;
+
+      var canvas = document.createElement("canvas");
+      var scale = 2;
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      var ctx = canvas.getContext("2d");
+      ctx.scale(scale, scale);
+
+      function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function trimText(txt, maxW) {
+        var s = String(txt || "");
+        if (ctx.measureText(s).width <= maxW) return s;
+        while (s.length > 3 && ctx.measureText(s + "...").width > maxW) {
+          s = s.slice(0, -1);
+        }
+        return s + "...";
+      }
+
+      // Crisp Paper Background
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer Receipt Card with Soft Shadow
+      ctx.save();
+      ctx.shadowColor = "rgba(15, 23, 42, 0.12)";
+      ctx.shadowBlur = 24;
+      ctx.shadowOffsetY = 8;
+      roundRect(32, 28, W - 64, H - 56, 22);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.restore();
+
+      roundRect(32, 28, W - 64, H - 56, 22);
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Dark Luxury Agency Header Band
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(32 + 22, 28);
+      ctx.arcTo(W - 32, 28, W - 32, 188, 22);
+      ctx.lineTo(W - 32, 188);
+      ctx.lineTo(32, 188);
+      ctx.lineTo(32, 28 + 22);
+      ctx.arcTo(32, 28, 32 + 22, 28, 22);
+      ctx.closePath();
+      var hdrGrad = ctx.createLinearGradient(32, 28, W - 32, 188);
+      hdrGrad.addColorStop(0, "#070D1D");
+      hdrGrad.addColorStop(0.6, "#0F1E3A");
+      hdrGrad.addColorStop(1, "#0B162C");
+      ctx.fillStyle = hdrGrad;
+      ctx.fill();
+      ctx.restore();
+
+      // Accent Glow Line under Header
+      var lineGrad = ctx.createLinearGradient(32, 188, W - 32, 188);
+      lineGrad.addColorStop(0, "#0A84FF");
+      lineGrad.addColorStop(0.5, "#38BDF8");
+      lineGrad.addColorStop(1, "#818CF8");
+      ctx.fillStyle = lineGrad;
+      ctx.fillRect(32, 186, W - 64, 4);
+
+      // Brand Name & Subtitle
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 32px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("PARADOVERSE", 68, 86);
+
+      ctx.fillStyle = "#38BDF8";
+      ctx.font = "600 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("BEYOND CREATIVITY  •  VIDEO EDITING, VFX & PROMOTION", 68, 110);
+
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "500 12.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("WhatsApp: +91 70790 50010   |   paradoverse69@gmail.com   |   @paradoverse.media", 68, 154);
+
+      // Right Side Official Receipt Title + Status Badge
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#E2E8F0";
+      ctx.font = "800 20px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.fillText("ORDER RECEIPT", W - 68, 80);
+
+      var st = mapStatus(o.status);
+      var badgeBg = "#FEF3C7", badgeFg = "#B45309";
+      if (st === "Accepted") { badgeBg = "#E0F2FE"; badgeFg = "#0369A1"; }
+      else if (st === "Proceeding") { badgeBg = "#F3E8FF"; badgeFg = "#7E22CE"; }
+      else if (st.indexOf("Done") === 0) { badgeBg = "#DCFCE7"; badgeFg = "#15803D"; }
+      else if (st === "Cancelled") { badgeBg = "#FEE2E2"; badgeFg = "#B91C1C"; }
+
+      ctx.font = "700 13px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
+      var stLabel = st.replace(" 👍", "").toUpperCase();
+      var bw = Math.max(106, ctx.measureText(stLabel).width + 32);
+      roundRect(W - 68 - bw, 98, bw, 30, 15);
+      ctx.fillStyle = badgeBg;
+      ctx.fill();
+      ctx.fillStyle = badgeFg;
+      ctx.textAlign = "center";
+      ctx.fillText(stLabel, W - 68 - bw / 2, 118);
+      ctx.textAlign = "left";
+
+      // Receipt Meta & Client Details Row
+      var y = 222;
+      roundRect(64, y, 368, 118, 14);
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fill();
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      roundRect(452, y, 384, 118, 14);
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fill();
+      ctx.stroke();
+
+      // Left Box: Billed To
+      ctx.fillStyle = "#64748B";
+      ctx.font = "700 11px Inter, sans-serif";
+      ctx.fillText("BILLED TO", 84, y + 26);
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "700 18px Inter, sans-serif";
+      ctx.fillText(trimText(o.clientName || "Valued Client", 330), 84, y + 54);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "500 13px Inter, sans-serif";
+      var phoneStr = (o.clientContact && o.clientContact !== "Not provided") ? ("Phone: " + o.clientContact) : "Phone: Not provided";
+      var emailStr = (o.clientEmail && o.clientEmail !== "Guest") ? ("Email: " + o.clientEmail) : "Account: Guest Checkout";
+      ctx.fillText(trimText(phoneStr, 330), 84, y + 78);
+      ctx.fillText(trimText(emailStr, 330), 84, y + 100);
+
+      // Right Box: Receipt Info
+      var dateFormatted = o.createdAt
+        ? new Date(o.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
+        : new Date().toLocaleDateString("en-IN");
+
+      ctx.fillStyle = "#64748B";
+      ctx.font = "700 11px Inter, sans-serif";
+      ctx.fillText("RECEIPT DETAILS", 472, y + 26);
+
+      var metaPairs = [
+        ["Receipt / Order ID:", o.orderId || "PV-ORDER"],
+        ["Date & Time:", dateFormatted],
+        ["Currency:", "INR (₹)"]
+      ];
+      metaPairs.forEach(function (pair, i) {
+        var my = y + 52 + i * 24;
+        ctx.fillStyle = "#64748B";
+        ctx.font = "500 13px Inter, sans-serif";
+        ctx.fillText(pair[0], 472, my);
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "700 13px Inter, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText(pair[1], 816, my);
+        ctx.textAlign = "left";
+      });
+
+      // Itemized Services Table
+      y += 148;
+      roundRect(64, y, W - 128, 42, 10);
+      ctx.fillStyle = "#0F172A";
+      ctx.fill();
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "700 12px Inter, sans-serif";
+      ctx.fillText("#", 84, y + 26);
+      ctx.fillText("SERVICE / ITEM DESCRIPTION", 124, y + 26);
+      ctx.textAlign = "center";
+      ctx.fillText("QTY", 550, y + 26);
+      ctx.textAlign = "right";
+      ctx.fillText("UNIT PRICE", 688, y + 26);
+      ctx.fillText("AMOUNT", 818, y + 26);
+      ctx.textAlign = "left";
+
+      y += 42;
+      var computedSubtotal = 0;
+      items.forEach(function (it, idx) {
+        var qty = Number(it.qty || 1);
+        var price = Number(it.price || 0);
+        var lineTotal = price * qty;
+        computedSubtotal += lineTotal;
+
+        ctx.fillStyle = idx % 2 === 0 ? "#FFFFFF" : "#F8FAFC";
+        ctx.fillRect(64, y, W - 128, 56);
+
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(64, y + 56);
+        ctx.lineTo(W - 64, y + 56);
+        ctx.stroke();
+
+        ctx.fillStyle = "#64748B";
+        ctx.font = "600 13.5px Inter, sans-serif";
+        ctx.fillText(String(idx + 1).padStart(2, "0"), 84, y + 34);
+
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "700 14.5px Inter, sans-serif";
+        ctx.fillText(trimText(it.name || "Service", 390), 124, y + 34);
+
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#334155";
+        ctx.font = "600 14px Inter, sans-serif";
+        ctx.fillText(String(qty), 550, y + 34);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#475569";
+        ctx.font = "500 14px Inter, sans-serif";
+        ctx.fillText(price > 0 ? inr(price) : "FREE", 688, y + 34);
+
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "700 14.5px Inter, sans-serif";
+        ctx.fillText(lineTotal > 0 ? inr(lineTotal) : "FREE", 818, y + 34);
+        ctx.textAlign = "left";
+
+        y += 56;
+      });
+
+      // Totals Summary Section
+      var grandTotal = Number(o.total || 0);
+      y += 18;
+      ctx.fillStyle = "#64748B";
+      ctx.font = "600 14px Inter, sans-serif";
+      ctx.fillText("Subtotal", 548, y + 18);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "600 14px Inter, sans-serif";
+      ctx.fillText(computedSubtotal > 0 ? inr(computedSubtotal) : "FREE", 818, y + 18);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#64748B";
+      ctx.font = "600 14px Inter, sans-serif";
+      ctx.fillText("Service Fee / Tax", 548, y + 44);
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#16A34A";
+      ctx.font = "600 14px Inter, sans-serif";
+      ctx.fillText("₹0 (Included)", 818, y + 44);
+      ctx.textAlign = "left";
+
+      // Highlighted Grand Total Box
+      roundRect(530, y + 58, 306, 52, 12);
+      ctx.fillStyle = "#0F172A";
+      ctx.fill();
+
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "700 13px Inter, sans-serif";
+      ctx.fillText("TOTAL AMOUNT", 550, y + 89);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#38BDF8";
+      ctx.font = "800 22px Inter, sans-serif";
+      ctx.fillText(grandTotal > 0 ? inr(grandTotal) : "FREE TRIAL", 816, y + 91);
+      ctx.textAlign = "left";
+
+      // Verified Stamp on Left of Totals
+      roundRect(64, y + 18, 250, 74, 12);
+      ctx.fillStyle = "#F0FDF4";
+      ctx.fill();
+      ctx.strokeStyle = "#86EFAC";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#15803D";
+      ctx.font = "800 13px Inter, sans-serif";
+      ctx.fillText("✓  OFFICIAL DIGITAL RECEIPT", 84, y + 48);
+      ctx.fillStyle = "#166534";
+      ctx.font = "500 11.5px Inter, sans-serif";
+      ctx.fillText("Paradoverse Agency • Founder: Manas Raj", 84, y + 72);
+
+      y += 132;
+
+      // Project Specifications Box (if any)
+      if (specRows.length) {
+        roundRect(64, y, W - 128, 44 + specRows.length * 30 + 12, 14);
+        ctx.fillStyle = "#F8FAFC";
+        ctx.fill();
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "700 12px Inter, sans-serif";
+        ctx.fillText("PROJECT SPECIFICATIONS", 84, y + 28);
+
+        specRows.forEach(function (sr, i) {
+          var sy = y + 56 + i * 30;
+          ctx.fillStyle = "#64748B";
+          ctx.font = "600 13px Inter, sans-serif";
+          ctx.fillText(sr[0] + ":", 84, sy);
+          ctx.fillStyle = "#0F172A";
+          ctx.font = "500 13px Inter, sans-serif";
+          ctx.fillText(trimText(sr[1], 560), 236, sy);
+        });
+
+        y += 44 + specRows.length * 30 + 30;
+      }
+
+      // Dashed Receipt Tear Line
+      ctx.save();
+      ctx.setLineDash([7, 6]);
+      ctx.strokeStyle = "#CBD5E1";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(64, y + 8);
+      ctx.lineTo(W - 64, y + 8);
+      ctx.stroke();
+      ctx.restore();
+
+      // Footer
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "700 14px Inter, sans-serif";
+      ctx.fillText("Thank you for ordering with PARADOVERSE!", W / 2, y + 40);
+
+      ctx.fillStyle = "#64748B";
+      ctx.font = "500 12px Inter, sans-serif";
+      ctx.fillText("For support or revisions, message us on WhatsApp (+91 70790 50010), Instagram (@paradoverse.media), or paradoverse69@gmail.com", W / 2, y + 64);
+
+      ctx.fillStyle = "#94A3B8";
+      ctx.font = "500 11px Inter, sans-serif";
+      ctx.fillText("Generated electronically by Paradoverse In-App Store  •  https://paradoverse.github.io/", W / 2, y + 86);
+      ctx.textAlign = "left";
+
+      // Download as PNG
+      var fileName = (o.orderId || "Paradoverse-Order") + "-Receipt.png";
+      if (canvas.toBlob) {
+        canvas.toBlob(function (blob) {
+          if (!blob) return;
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+          showToast("Receipt downloaded (" + fileName + ")");
+        }, "image/png");
+      } else {
+        var dataUrl = canvas.toDataURL("image/png");
+        var a2 = document.createElement("a");
+        a2.href = dataUrl;
+        a2.download = fileName;
+        document.body.appendChild(a2);
+        a2.click();
+        document.body.removeChild(a2);
+        showToast("Receipt downloaded");
+      }
+    } catch (_) {
+      showToast("Could not generate receipt");
+    }
   }
 
   /* Global Click Delegation */
@@ -2304,6 +3354,8 @@ details.faq-item,
       return;
     }
 
+    var cancelBtn = e.target.closest("[data-cancel-oid]");
+    if (cancelBtn) { openCancelOrderModal(cancelBtn.getAttribute("data-cancel-oid")); return; }
     var reBtn = e.target.closest("[data-reorder-idx]");
     if (reBtn) {
       var ord = state.orders[parseInt(reBtn.getAttribute("data-reorder-idx"), 10)];
@@ -2316,14 +3368,7 @@ details.faq-item,
     var rcBtn = e.target.closest("[data-receipt-idx]");
     if (rcBtn) {
       var o = state.orders[parseInt(rcBtn.getAttribute("data-receipt-idx"), 10)];
-      if (o) {
-        var rtxt = "PARADOVERSE ORDER RECEIPT\nOrder ID: " + o.orderId + "\nStatus: " + mapStatus(o.status) + "\nName: " + o.clientName + "\nContact: " + o.clientContact + "\nTotal: " + inr(o.total) + "\nItems: " + (o.items || []).map(function (i) { return i.name + " x" + i.qty; }).join(", ") + "\n";
-        var blob = new Blob([rtxt], { type: "text/plain" });
-        var url = URL.createObjectURL(blob);
-        var a = document.createElement("a"); a.href = url; a.download = o.orderId + ".txt";
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      }
+      if (o) downloadProfessionalReceipt(o);
     }
   });
 
@@ -2332,7 +3377,14 @@ details.faq-item,
   document.getElementById("openMenuBtn").addEventListener("click", function () { openOverlay("menuBackdrop"); });
   document.getElementById("closeMenuBtn").addEventListener("click", closeAllOverlays);
   document.getElementById("openCartBtn").addEventListener("click", function () { openOverlay("cartBackdrop"); });
-  document.getElementById("bottomCartBtn").addEventListener("click", function () { openOverlay("cartBackdrop"); });
+  document.getElementById("bottomCartBtn").addEventListener("click", function () {
+    var cb = document.getElementById("cartBackdrop");
+    if (cb && cb.classList.contains("open")) {
+      closeAllOverlays();
+    } else {
+      openOverlay("cartBackdrop");
+    }
+  });
   document.getElementById("floatViewCartBtn").addEventListener("click", function () { openOverlay("cartBackdrop"); });
   document.getElementById("closeCartBtn").addEventListener("click", closeAllOverlays);
   document.getElementById("closeCheckoutBtn").addEventListener("click", function () {
@@ -2358,7 +3410,11 @@ details.faq-item,
     }
   });
 
-  ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop"].forEach(function (id) {
+  document.getElementById("closeCancelModalBtn").addEventListener("click", closeAllOverlays);
+  document.getElementById("keepOrderBtn").addEventListener("click", closeAllOverlays);
+  document.getElementById("confirmCancelOrderBtn").addEventListener("click", confirmCustomerCancelOrder);
+
+  ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop"].forEach(function (id) {
     document.getElementById(id).addEventListener("click", function (e) {
       if (e.target.id === id) {
         if (id === "checkoutBackdrop" && triggerPostCheckoutLoginIfNeeded()) return;
@@ -2376,6 +3432,15 @@ details.faq-item,
   document.getElementById("bookTrialBtn").addEventListener("click", function () { openCheckoutModal(true); });
   document.getElementById("clearCartBtn").addEventListener("click", function () { state.cart = []; saveClientState(); renderAll(); showToast("Cart cleared"); });
   document.getElementById("inAppOrderForm").addEventListener("submit", submitInAppOrder);
+  document.getElementById("sucReceiptBtn").addEventListener("click", function () {
+    if (state.lastOrderRecord) downloadProfessionalReceipt(state.lastOrderRecord);
+  });
+  document.getElementById("sucCopyMsgBtn").addEventListener("click", function () {
+    if (state.lastOrderMessage) {
+      copyTextSilently(state.lastOrderMessage);
+      showToast("Formatted order copied!");
+    }
+  });
   document.getElementById("sucTrackBtn").addEventListener("click", function () {
     switchTab("orders");
     triggerPostCheckoutLoginIfNeeded();
@@ -2513,30 +3578,7 @@ details.faq-item,
   });
 
 
-  /* Click-Only Liquid Drop Animation (zero animation while scrolling) */
-  document.addEventListener("click", function (e) {
-    var target = e.target.closest(".b-nav-btn, .p-card, .t-card, .net-box, .order-card, .stat-card, .admin-banner, .trial-strip, details.faq-item, .hero-compact, .d-box, .cart-row");
-    if (!target) return;
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var rect = target.getBoundingClientRect();
-    var size = Math.min(Math.max(rect.width, rect.height) * 1.2, 420);
-    var x = e.clientX ? (e.clientX - rect.left) : (rect.width / 2);
-    var y = e.clientY ? (e.clientY - rect.top) : (rect.height / 2);
-    var drop = document.createElement("span");
-    drop.className = "pv-drop";
-    drop.style.width = size + "px";
-    drop.style.height = size + "px";
-    drop.style.left = x + "px";
-    drop.style.top = y + "px";
-    target.appendChild(drop);
-    target.classList.remove("pv-clicked");
-    void target.offsetWidth;
-    target.classList.add("pv-clicked");
-    setTimeout(function () {
-      if (drop.parentNode) drop.parentNode.removeChild(drop);
-      target.classList.remove("pv-clicked");
-    }, 540);
-  });
+  /* Zero-lag: CSS-only active feedback, no DOM ripple nodes */
 
   /* Init — if Admin is already logged in, open Admin Interface immediately on refresh; otherwise pop up login if not signed in */
   renderAll();
