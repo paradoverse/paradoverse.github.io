@@ -1,6 +1,6 @@
 // FUTURE UPDATES: Change 'v5' to 'v6', 'v7', etc. whenever you upload new files or a new logo.
 // All installed apps will automatically show the "New Update Available — Update Now" popup!
-const APP_VERSION = 'v5';
+const APP_VERSION = 'v6';
 const CACHE_NAME = 'paradoverse-pwa-' + APP_VERSION;
 const CORE_ASSETS = [
   './',
