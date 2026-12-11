@@ -44,7 +44,6 @@
   "operatingSystem": "ANDROID, iOS, Web",
   "applicationCategory": "BusinessApplication",
   "url": "https://paradoverse.github.io/",
-  "downloadUrl": "https://paradoverse.github.io/download.html",
   "image": "https://paradoverse.github.io/icon-512.png",
   "offers": {
     "@type": "Offer",
@@ -115,6 +114,38 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   outline-offset: 2px;
 }
 [hidden] { display: none !important; }
+
+html { scroll-behavior: smooth; }
+.pv-install-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(134, 239, 172, 0.38);
+  background: rgba(48, 209, 88, 0.12);
+  color: #BBF7D0;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.pv-install-status::before {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(48, 209, 88, 0.2);
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 .ic { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
 .ic-sm { width: 14px; height: 14px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
@@ -2131,6 +2162,18 @@ html.pv-app-mode #pvSplashOverlay {
 }
 
 /* === Smoother Mobile & WebView Performance Boost === */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  overscroll-behavior-y: contain;
+}
+@media (hover: none) and (pointer: coarse) {
+  .p-card:hover, .t-card:hover, .stat-card:hover {
+    transform: none;
+  }
+}
 .brand-logo-ring::before {
   animation: none !important;
 }
@@ -2168,7 +2211,8 @@ html.pv-app-mode header.app-header {
 /* Hide Install/Download prompts & website footer when already inside the app */
 html.pv-app-mode #pvInstallAppBtn,
 html.pv-app-mode #pvMenuInstallBtn,
-html.pv-app-mode a[href="download.html"],
+html.pv-app-mode #pvInstallStatus,
+html.pv-app-mode #pvMenuInstallStatus,
 html.pv-app-mode footer.app-footer {
   display: none !important;
 }
@@ -2370,7 +2414,6 @@ html.pv-app-mode .p-card:active {
       <button type="button" class="top-tab admin-tab" data-tab="admin" id="topAdminTab" hidden>Admin Panel <span class="tab-badge" id="topAdminBadge">0</span></button>
       <button type="button" class="top-tab" data-tab="account">My Account</button>
       <button type="button" class="top-tab" data-tab="faq">Help</button>
-      <a class="top-tab" href="download.html">Download App</a>
     </nav>
 
     <div class="header-right">
@@ -2402,7 +2445,8 @@ html.pv-app-mode .p-card:active {
         <button type="button" class="btn sm" id="heroQuickCheckoutBtn">Checkout Now</button>
         <button type="button" class="btn ghost sm" id="heroTrackOrdersBtn">Track Orders</button>
         <a class="btn ghost sm" href="https://hostyoursite.github.io/" target="_blank" rel="noopener noreferrer">App Box ↗</a>
-        <a class="btn success sm" href="download.html" id="pvInstallAppBtn">Install App</a>
+        <button type="button" class="btn success sm" id="pvInstallAppBtn" hidden>Install App</button>
+        <span class="pv-install-status" id="pvInstallStatus" role="status" aria-live="polite" hidden>App is already installed</span>
       </div>
     </div>
 
@@ -2725,7 +2769,8 @@ html.pv-app-mode .p-card:active {
           <button type="button" class="btn ghost sm" id="menuLogoutBtn" hidden>Sign Out</button>
         </div>
       </div>
-      <a class="btn success full" href="download.html" id="pvMenuInstallBtn" style="justify-content:flex-start;">Install Free App</a>
+      <button type="button" class="btn success full" id="pvMenuInstallBtn" style="justify-content:flex-start;" hidden>Install Free App</button>
+      <div class="pv-install-status" id="pvMenuInstallStatus" role="status" aria-live="polite" hidden>App is already installed</div>
       <button type="button" class="btn ghost full" data-menu-tab="shop" style="justify-content:flex-start;">Shop Services</button>
       <button type="button" class="btn ghost full" data-menu-tab="bundles" style="justify-content:flex-start;">Bundle Plans</button>
       <button type="button" class="btn ghost full" data-menu-tab="team" style="justify-content:flex-start;">Team &amp; Promo Network</button>
@@ -5105,19 +5150,93 @@ html.pv-app-mode .p-card:active {
   }
 
   var deferredPrompt = null;
-  window.addEventListener('beforeinstallprompt', function (e) {
-    e.preventDefault();
-    deferredPrompt = e;
-  });
-  function handleInstallClick(e) {
-    if (deferredPrompt) {
-      e.preventDefault();
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.finally(function () { deferredPrompt = null; });
-    }
-  }
+  var installKey = 'pv_pwa_installed_v1';
   var heroBtn = document.getElementById('pvInstallAppBtn');
   var menuBtn = document.getElementById('pvMenuInstallBtn');
+  var heroStatus = document.getElementById('pvInstallStatus');
+  var menuStatus = document.getElementById('pvMenuInstallStatus');
+
+  function isRunningAsInstalledApp() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+      window.matchMedia('(display-mode: fullscreen)').matches ||
+      window.navigator.standalone === true ||
+      document.documentElement.classList.contains('pv-app-mode');
+  }
+  function hasInstalledMarker() {
+    try { return localStorage.getItem(installKey) === '1'; }
+    catch (_) { return false; }
+  }
+  function setInstalledState(showMessage) {
+    try { localStorage.setItem(installKey, '1'); } catch (_) {}
+    if (heroBtn) heroBtn.hidden = true;
+    if (menuBtn) menuBtn.hidden = true;
+    if (heroStatus) heroStatus.hidden = false;
+    if (menuStatus) menuStatus.hidden = false;
+    deferredPrompt = null;
+    if (showMessage) {
+      var notice = document.createElement('div');
+      notice.className = 'pv-install-status';
+      notice.textContent = 'App is already installed';
+      notice.setAttribute('role', 'status');
+      notice.style.position = 'fixed';
+      notice.style.left = '50%';
+      notice.style.bottom = '24px';
+      notice.style.transform = 'translateX(-50%)';
+      notice.style.zIndex = '99999';
+      document.body.appendChild(notice);
+      window.setTimeout(function () { notice.remove(); }, 2600);
+    }
+  }
+  function setInstallAvailable() {
+    if (isRunningAsInstalledApp() || hasInstalledMarker()) {
+      setInstalledState(false);
+      return;
+    }
+    if (heroBtn) heroBtn.hidden = false;
+    if (menuBtn) menuBtn.hidden = false;
+    if (heroStatus) heroStatus.hidden = true;
+    if (menuStatus) menuStatus.hidden = true;
+  }
+
+  if (isRunningAsInstalledApp()) setInstalledState(false);
+  else if (hasInstalledMarker()) setInstalledState(false);
+
+  window.addEventListener('appinstalled', function () {
+    setInstalledState(true);
+  });
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    if (isRunningAsInstalledApp() || hasInstalledMarker()) {
+      e.preventDefault();
+      setInstalledState(false);
+      return;
+    }
+    e.preventDefault();
+    deferredPrompt = e;
+    setInstallAvailable();
+  });
+
+  async function handleInstallClick(e) {
+    e.preventDefault();
+    if (isRunningAsInstalledApp() || hasInstalledMarker()) {
+      setInstalledState(true);
+      return;
+    }
+    if (!deferredPrompt) {
+      if (heroStatus) heroStatus.hidden = false;
+      if (menuStatus) menuStatus.hidden = false;
+      return;
+    }
+    var promptEvent = deferredPrompt;
+    deferredPrompt = null;
+    try {
+      await promptEvent.prompt();
+      var choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === 'accepted') setInstalledState(false);
+    } catch (_) {
+      setInstallAvailable();
+    }
+  }
   if (heroBtn) heroBtn.addEventListener('click', handleInstallClick);
   if (menuBtn) menuBtn.addEventListener('click', handleInstallClick);
   if (document.documentElement.classList.contains('pv-app-mode') && navigator.vibrate) {
