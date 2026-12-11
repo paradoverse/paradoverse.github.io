@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "ParadoVerse \u2014 Video Editing, VFX & Media Promotion",
+  "short_name": "ParadoVerse",
+  "description": "Order Reels & Shorts editing, YouTube edits, VFX, motion graphics, and media promotion directly from the ParadoVerse app.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#03060E",
+  "theme_color": "#03060E",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
