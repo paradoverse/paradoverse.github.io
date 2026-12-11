@@ -2344,9 +2344,10 @@ html.pv-app-mode .p-card:active {
     }
   }
 
+  // Only treat a real browser-installed standalone window as the app.
+  // An ordinary Android WebView/browser tab is not proof of installation.
   var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
-    || window.navigator.standalone === true
-    || /median|gonative|;\s*wv\)/i.test(navigator.userAgent || "");
+    || window.navigator.standalone === true;
 
   if (isStandalone) {
     document.documentElement.classList.add("pv-app-mode");
@@ -5150,7 +5151,6 @@ html.pv-app-mode .p-card:active {
   }
 
   var deferredPrompt = null;
-  var installKey = 'pv_pwa_installed_v1';
   var heroBtn = document.getElementById('pvInstallAppBtn');
   var menuBtn = document.getElementById('pvMenuInstallBtn');
   var heroStatus = document.getElementById('pvInstallStatus');
@@ -5159,15 +5159,9 @@ html.pv-app-mode .p-card:active {
   function isRunningAsInstalledApp() {
     return window.matchMedia('(display-mode: standalone)').matches ||
       window.matchMedia('(display-mode: fullscreen)').matches ||
-      window.navigator.standalone === true ||
-      document.documentElement.classList.contains('pv-app-mode');
-  }
-  function hasInstalledMarker() {
-    try { return localStorage.getItem(installKey) === '1'; }
-    catch (_) { return false; }
+      window.navigator.standalone === true;
   }
   function setInstalledState(showMessage) {
-    try { localStorage.setItem(installKey, '1'); } catch (_) {}
     if (heroBtn) heroBtn.hidden = true;
     if (menuBtn) menuBtn.hidden = true;
     if (heroStatus) heroStatus.hidden = false;
@@ -5176,7 +5170,7 @@ html.pv-app-mode .p-card:active {
     if (showMessage) {
       var notice = document.createElement('div');
       notice.className = 'pv-install-status';
-      notice.textContent = 'App is already installed';
+      notice.textContent = 'App installed successfully';
       notice.setAttribute('role', 'status');
       notice.style.position = 'fixed';
       notice.style.left = '50%';
@@ -5188,25 +5182,26 @@ html.pv-app-mode .p-card:active {
     }
   }
   function setInstallAvailable() {
-    if (isRunningAsInstalledApp() || hasInstalledMarker()) {
+    if (isRunningAsInstalledApp()) {
       setInstalledState(false);
       return;
     }
-    if (heroBtn) heroBtn.hidden = false;
-    if (menuBtn) menuBtn.hidden = false;
+    if (heroBtn) heroBtn.hidden = !deferredPrompt;
+    if (menuBtn) menuBtn.hidden = !deferredPrompt;
     if (heroStatus) heroStatus.hidden = true;
     if (menuStatus) menuStatus.hidden = true;
   }
 
+  // On a normal website tab, never claim that the app is installed.
+  // Browsers expose reliable installed-mode detection only when launched as an app.
   if (isRunningAsInstalledApp()) setInstalledState(false);
-  else if (hasInstalledMarker()) setInstalledState(false);
 
   window.addEventListener('appinstalled', function () {
     setInstalledState(true);
   });
 
   window.addEventListener('beforeinstallprompt', function (e) {
-    if (isRunningAsInstalledApp() || hasInstalledMarker()) {
+    if (isRunningAsInstalledApp()) {
       e.preventDefault();
       setInstalledState(false);
       return;
@@ -5218,21 +5213,22 @@ html.pv-app-mode .p-card:active {
 
   async function handleInstallClick(e) {
     e.preventDefault();
-    if (isRunningAsInstalledApp() || hasInstalledMarker()) {
-      setInstalledState(true);
+    if (isRunningAsInstalledApp()) {
+      setInstalledState(false);
       return;
     }
     if (!deferredPrompt) {
-      if (heroStatus) heroStatus.hidden = false;
-      if (menuStatus) menuStatus.hidden = false;
+      setInstallAvailable();
       return;
     }
     var promptEvent = deferredPrompt;
     deferredPrompt = null;
     try {
       await promptEvent.prompt();
-      var choice = await promptEvent.userChoice;
-      if (choice && choice.outcome === 'accepted') setInstalledState(false);
+      // An accepted prompt is not proof that installation completed.
+      // Wait for the browser's appinstalled event before showing installed status.
+      await promptEvent.userChoice;
+      setInstallAvailable();
     } catch (_) {
       setInstallAvailable();
     }
