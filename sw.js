@@ -1,11 +1,11 @@
-const CACHE_NAME = 'paradoverse-v8';
+const CACHE_NAME = 'paradoverse-v10';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json?v=8',
-  './favicon.png?v=8',
-  './icon-192.png?v=8',
-  './icon-512.png?v=8'
+  './manifest.json?v=10',
+  './favicon.png?v=10',
+  './icon-192.png?v=10',
+  './icon-512.png?v=10'
 ];
 
 self.addEventListener('install', (event) => {
