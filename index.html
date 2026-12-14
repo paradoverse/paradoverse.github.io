@@ -1706,6 +1706,7 @@ body {
   border: 1px solid transparent;
 }
 .pay-pending { background: rgba(245, 158, 11, 0.16); border-color: rgba(245, 158, 11, 0.45); color: #FDE68A; }
+.pay-unpaid { background: rgba(239, 68, 68, 0.18); border-color: rgba(248, 113, 113, 0.48); color: #FCA5A5; }
 .pay-submitted { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.48); color: #BAE6FD; }
 .pay-verified { background: rgba(48, 209, 88, 0.16); border-color: rgba(134, 239, 172, 0.5); color: #BBF7D0; }
 .pay-paid { background: rgba(16, 185, 129, 0.2); border-color: rgba(110, 231, 183, 0.55); color: #A7F3D0; }
@@ -3887,7 +3888,7 @@ html.pv-app-mode .bottom-nav {
                 </div>
                 <div class="pay-row-text">
                   <span class="pay-row-name">Scan UPI QR / Copy UPI ID</span>
-                  <span class="pay-row-sub">7079050010@axl &bull; Tap to show QR</span>
+                  <span class="pay-row-sub">Paradoverse Team &bull; Tap to show QR</span>
                 </div>
               </div>
               <span class="pay-row-chev" id="payQrToggleArrow">&#9662;</span>
@@ -3899,7 +3900,7 @@ html.pv-app-mode .bottom-nav {
                 <img id="payQrImg" alt="UPI Payment QR Code" width="156" height="156">
               </div>
               <div class="pay-upi-row">
-                <span class="pay-upi-id" id="payUpiIdText">7079050010@axl</span>
+                <span class="pay-upi-id" id="payUpiIdText">Paradoverse Team</span>
                 <button type="button" class="btn ghost sm" id="payCopyUpiBtn" style="padding:5px 10px;font-size:11px;">Copy UPI</button>
               </div>
             </div>
@@ -3909,14 +3910,14 @@ html.pv-app-mode .bottom-nav {
         <!-- UTR / Payment Verification Box (Unlocks WhatsApp Redirect) -->
         <div class="pay-utr-box" id="payUtrBox">
           <label class="f-field" style="font-size:11.6px;">
-            <span id="payRefLabel">Already Paid? Enter 12-Digit UPI UTR / Ref ID *</span>
-            <input type="text" id="payUtrInput" placeholder="e.g. 432198765432 or pay_XXXX" autocomplete="off" style="height:38px;border-radius:12px;padding:0 12px;">
+            <span id="payRefLabel">Already Paid? Enter Exact 12-Digit UPI UTR *</span>
+            <input type="text" id="payUtrInput" inputmode="numeric" maxlength="12" placeholder="12-digit UTR (e.g. 432198765432)" autocomplete="off" style="height:38px;border-radius:12px;padding:0 12px;">
           </label>
           <div id="payRefHint" style="font-size:11px;color:var(--text-muted);line-height:1.35;">
-            After paying <strong class="pay-dyn-amt">₹150</strong> in GPay / PhonePe / Paytm, paste the 12-digit UTR / Transaction ID above to confirm your advance &amp; open WhatsApp.
+            After paying <strong class="pay-dyn-amt">₹150</strong> in GPay / PhonePe / Paytm, paste the exact 12-digit UPI UTR above. Admin will verify your UTR before approving payment.
           </div>
           <div class="msg-box" id="payErrorBox"></div>
-          <button type="button" class="btn success full" id="confirmAdvanceBtn">Confirm Advance &amp; Open WhatsApp</button>
+          <button type="button" class="btn success full" id="confirmAdvanceBtn">Submit UTR for Verification</button>
         </div>
 
         <button type="button" class="divider-link" id="payLaterBtn" style="margin-top:4px;">Pay Later from My Orders</button>
@@ -4104,8 +4105,8 @@ html.pv-app-mode .bottom-nav {
 
   // === PAYMENT CONFIGURATION (Update upiId with your real UPI ID before publishing) ===
   var PAYMENT_CONFIG = {
-    upiId: "7079050010@axl",        // Live Direct UPI ID (0% fee)
-    payeeName: "Paradoverse",
+    upiId: "rajm65324-2@okicici",        // Live Direct UPI ID (0% fee)
+    payeeName: "Paradoverse Team",
     advancePercent: 30,              // Reasonable 30% minimum advance
     minAdvanceInr: 150               // Minimum ₹150 advance for any paid order
   };
@@ -4184,13 +4185,15 @@ html.pv-app-mode .bottom-nav {
     try {
       var p = JSON.parse(m[1]);
       var st = p.st || basePay.status;
-      var paid = Number(p.p || 0);
+      var claimed = Number(p.c || (st === "submitted" ? (p.p || 0) : 0));
+      var paid = (st === "verified" || st === "paid") ? Number(p.p || 0) : 0;
       if (st === "paid") paid = t;
       return {
         cleanNotes: clean,
         payment: {
           requiredAdvance: Number(p.r || def.minAdvance),
           paidAmount: paid,
+          claimedAmount: claimed,
           balance: Math.max(0, t - paid),
           pct: Number(p.pct || PAYMENT_CONFIG.advancePercent),
           status: st,
@@ -4213,6 +4216,7 @@ html.pv-app-mode .bottom-nav {
     var compact = {
       r: Number(payment.requiredAdvance || 0),
       p: Number(payment.paidAmount || 0),
+      c: Number(payment.claimedAmount || 0),
       pct: Number(payment.pct || PAYMENT_CONFIG.advancePercent),
       st: payment.status || "pending",
       u: payment.utr || "",
@@ -4228,10 +4232,23 @@ html.pv-app-mode .bottom-nav {
 
   function buildUpiUrl(orderId, amount) {
     var upi = encodeURIComponent(String(PAYMENT_CONFIG.upiId || "").trim());
-    var pn = encodeURIComponent(String(PAYMENT_CONFIG.payeeName || "Paradoverse").trim());
+    var pn = encodeURIComponent(String(PAYMENT_CONFIG.payeeName || "Paradoverse Team").trim());
     var am = encodeURIComponent(Number(amount || 0).toFixed(2));
     var tn = encodeURIComponent("Paradoverse Advance " + (orderId || ""));
     return "upi://pay?pa=" + upi + "&pn=" + pn + "&am=" + am + "&cu=INR&tn=" + tn;
+  }
+
+  function isValidUpiUtr(raw) {
+    var s = String(raw || "").replace(/\s+/g, "");
+    if (!/^\d{12}$/.test(s)) return { ok: false, reason: "UPI UTR must be an exact 12-digit number (e.g. 432198765432)." };
+    if (/^(\d)\1{11}$/.test(s)) return { ok: false, reason: "Invalid UTR: repeated digits are not a real UPI reference." };
+    var uniq = {};
+    for (var i = 0; i < s.length; i++) uniq[s[i]] = true;
+    if (Object.keys(uniq).length < 4) return { ok: false, reason: "Invalid UTR pattern. Please paste the real 12-digit UTR from your UPI app." };
+    if ("01234567890123456789".indexOf(s) !== -1 || "98765432109876543210".indexOf(s) !== -1) {
+      return { ok: false, reason: "Invalid sequential UTR. Please enter your real 12-digit UPI UTR." };
+    }
+    return { ok: true, utr: s };
   }
 
   function paymentStatusMeta(pay, total) {
@@ -4243,8 +4260,12 @@ html.pv-app-mode .bottom-nav {
     if (pay.refundStatus === "pending") return { cls: "pay-pending", label: "Refund Pending (" + inr(pay.paidAmount) + ")" };
     if (pay.status === "paid") return { cls: "pay-paid", label: "Paid in Full ✓" };
     if (pay.status === "verified") return { cls: "pay-verified", label: "Advance Verified ✓ (" + inr(pay.paidAmount) + ")" };
-    if (pay.status === "submitted") return { cls: "pay-submitted", label: "Advance Submitted (" + inr(pay.paidAmount) + ")" };
-    return { cls: "pay-pending", label: "Advance Pending (" + inr(pay.requiredAdvance) + ")" };
+    if (pay.status === "submitted") {
+      var clm = Number(pay.claimedAmount || pay.requiredAdvance || 0);
+      return { cls: "pay-submitted", label: "UTR Pending Check (" + inr(clm) + ")" };
+    }
+    if (pay.status === "rejected") return { cls: "pay-unpaid", label: "Payment Not Done (UTR Rejected)" };
+    return { cls: "pay-unpaid", label: "Payment Not Done" };
   }
 
   function copyTextSilently(text) {
@@ -4292,11 +4313,15 @@ html.pv-app-mode .bottom-nav {
     );
     if (o.total > 0 && o.payment) {
       if (o.payment.paidAmount > 0) {
-        lines.push("💳 *Advance Paid:* " + inr(o.payment.paidAmount) + " (" + (o.payment.pct || PAYMENT_CONFIG.advancePercent) + "%)");
+        lines.push("💳 *Advance Verified:* " + inr(o.payment.paidAmount) + " (" + (o.payment.pct || PAYMENT_CONFIG.advancePercent) + "%)");
         if (o.payment.utr) lines.push("🧾 *UPI Ref / UTR:* " + o.payment.utr);
         lines.push("📌 *Remaining Balance:* " + (o.payment.balance > 0 ? inr(o.payment.balance) + " (on Delivery)" : "₹0 (Paid in Full)"));
+      } else if (o.payment.status === "submitted" && o.payment.utr) {
+        lines.push("⏳ *Advance Claimed:* " + inr(o.payment.claimedAmount || o.payment.requiredAdvance) + " (Pending Admin Verification)");
+        lines.push("🧾 *Submitted 12-Digit UTR:* " + o.payment.utr);
+        lines.push("📌 *Total Order Value:* " + inr(o.total));
       } else {
-        lines.push("⏳ *Advance Required:* " + inr(o.payment.requiredAdvance) + " (Pending)");
+        lines.push("❌ *Payment Status:* Payment Not Done (Min Advance " + inr(o.payment.requiredAdvance) + ")");
       }
     }
     lines.push("", "⚙️ *Project Details:*");
@@ -4947,8 +4972,24 @@ html.pv-app-mode .bottom-nav {
       var waClientLink = cleanPhone ? "https://wa.me/" + (cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone) : "";
       var payControls = "";
       if (ord.total > 0) {
-        payControls += '<button type="button" class="btn ghost sm" data-adm-pay="verified" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(134,239,172,0.5);color:#BBF7D0;">Verify Advance ✓</button>';
-        payControls += '<button type="button" class="btn ghost sm" data-adm-pay="paid" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(56,189,248,0.5);color:#BAE6FD;">Mark Full Paid</button>';
+        if (pay.status !== "verified" && pay.status !== "paid") {
+          payControls += '<button type="button" class="btn ghost sm" data-adm-pay="verified" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(134,239,172,0.5);color:#BBF7D0;">Verify Advance ✓</button>';
+        }
+        if (pay.status !== "paid") {
+          payControls += '<button type="button" class="btn ghost sm" data-adm-pay="paid" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(56,189,248,0.5);color:#BAE6FD;">Mark Full Paid</button>';
+        }
+        if (pay.status === "verified" || pay.status === "paid") {
+          payControls += '<button type="button" class="btn warn sm" data-adm-pay="unverify" data-oid="' + esc(ord.orderId) + '">Unverify Payment ↺</button>';
+        }
+        if (pay.status === "submitted" || (pay.utr && pay.status !== "verified" && pay.status !== "paid")) {
+          payControls += '<button type="button" class="btn danger sm" data-adm-pay="rejected" data-oid="' + esc(ord.orderId) + '">Reject UTR (Not Paid)</button>';
+        }
+        if (pay.status !== "pending") {
+          payControls += '<button type="button" class="btn ghost sm" data-adm-pay="pending" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(248,113,113,0.45);color:#FCA5A5;">Reset to Unpaid</button>';
+        }
+        if (pay.refundStatus === "refunded" || pay.refundStatus === "auto_refunded") {
+          payControls += '<button type="button" class="btn warn sm" data-adm-pay="undo_refund" data-oid="' + esc(ord.orderId) + '">Undo Refund ↺</button>';
+        }
         if (st === "Cancelled" && pay.paidAmount > 0 && pay.refundStatus !== "refunded") {
           if (pay.refundUpi) {
             var refUpiUrl = "upi://pay?pa=" + encodeURIComponent(pay.refundUpi) + "&pn=" + encodeURIComponent(ord.clientName || "Customer") + "&am=" + encodeURIComponent(Number(pay.paidAmount).toFixed(2)) + "&cu=INR&tn=" + encodeURIComponent("Paradoverse Refund " + ord.orderId);
@@ -4981,7 +5022,7 @@ html.pv-app-mode .bottom-nav {
           '<div class="od-kv"><span>Total Amount</span><strong style="color:#7DD3FC;font-size:16px;">' + (ord.total > 0 ? inr(ord.total) : "FREE Trial") + '</strong></div>' +
           (ord.total > 0
             ? '<div class="od-kv"><span>Payment Status</span><span class="pay-badge ' + pm.cls + '">' + esc(pm.label) + '</span></div>' +
-              '<div class="od-kv"><span>Advance Paid</span><strong style="color:#86EFAC;">' + inr(pay.paidAmount || 0) + ' (Min ' + inr(pay.requiredAdvance) + ')</strong></div>' +
+              '<div class="od-kv"><span>Advance Verified</span><strong style="color:' + (pay.paidAmount > 0 ? '#86EFAC' : '#FCA5A5') + ';">' + (pay.paidAmount > 0 ? inr(pay.paidAmount) : (pay.status === 'submitted' ? '₹0 (' + inr(pay.claimedAmount || pay.requiredAdvance) + ' Unverified)' : '₹0 (Not Paid)')) + '</strong></div>' +
               '<div class="od-kv"><span>Remaining Balance</span><strong style="color:#FDE68A;">' + inr(pay.balance) + '</strong></div>' +
               (pay.utr ? '<div class="od-kv"><span>UPI UTR / Ref</span><strong style="color:#BAE6FD;">' + esc(pay.utr) + '</strong></div>' : '') +
               (pay.refundUpi ? '<div class="od-kv"><span>Customer Refund UPI</span><strong style="color:#FDE68A;">' + esc(pay.refundUpi) + '</strong></div>' : '') +
@@ -4998,8 +5039,8 @@ html.pv-app-mode .bottom-nav {
       var canDownloadReceipt = st === "Accepted" || st === "Proceeding" || st === "Done 👍";
       var waHelpUrl = buildInquiryWaUrl(ord);
       var mailHelpUrl = buildInquiryMailUrl(ord);
-      var payNowBtn = (ord.total > 0 && st !== "Cancelled" && pay.status === "pending")
-        ? '<button type="button" class="btn success full" data-pay-oid="' + esc(ord.orderId) + '" style="margin-top:4px;">Pay Minimum Advance (' + inr(pay.requiredAdvance) + ') &amp; Confirm on WhatsApp</button>'
+      var payNowBtn = (ord.total > 0 && st !== "Cancelled" && (pay.status === "pending" || pay.status === "rejected"))
+        ? '<button type="button" class="btn success full" data-pay-oid="' + esc(ord.orderId) + '" style="margin-top:4px;">Pay Advance Now (' + inr(pay.requiredAdvance) + ')</button>'
         : '';
 
       content.innerHTML =
@@ -5015,7 +5056,7 @@ html.pv-app-mode .bottom-nav {
           '<div class="od-kv"><span>Total Amount</span><strong style="color:#7DD3FC;font-size:16px;">' + (ord.total > 0 ? inr(ord.total) : "FREE Trial") + '</strong></div>' +
           (ord.total > 0
             ? '<div class="od-kv"><span>Payment Status</span><span class="pay-badge ' + pm.cls + '">' + esc(pm.label) + '</span></div>' +
-              '<div class="od-kv"><span>Advance Paid</span><strong style="color:#86EFAC;">' + inr(pay.paidAmount || 0) + '</strong></div>' +
+              '<div class="od-kv"><span>Advance Paid</span><strong style="color:' + (pay.paidAmount > 0 ? '#86EFAC' : (pay.status === 'submitted' ? '#FDE68A' : '#FCA5A5')) + ';">' + (pay.paidAmount > 0 ? inr(pay.paidAmount) : (pay.status === 'submitted' ? '₹0 (' + inr(pay.claimedAmount || pay.requiredAdvance) + ' Pending Check)' : '₹0 (Payment Not Done)')) + '</strong></div>' +
               '<div class="od-kv"><span>Balance on Delivery</span><strong style="color:#FDE68A;">' + inr(pay.balance) + '</strong></div>' +
               (pay.utr ? '<div class="od-kv"><span>UPI UTR / Ref</span><strong style="color:#BAE6FD;">' + esc(pay.utr) + '</strong></div>' : '') +
               (pay.refundUpi ? '<div class="od-kv"><span>Refund UPI ID</span><strong style="color:#FDE68A;">' + esc(pay.refundUpi) + '</strong></div>' : '') +
@@ -5456,8 +5497,10 @@ html.pv-app-mode .bottom-nav {
     renderCheckoutTeamChips();
 
     orderSnapshots[orderRecord.orderId] = { status: orderRecord.status, note: "" };
-    if (state.isAdmin) triggerNewOrderNotification(orderRecord);
-    else pvNotify("Order Saved (" + orderRecord.orderId + ")", isFreeTrial ? "Your Free Trial Edit request has been received." : "Complete the " + inr(advCalc.minAdvance) + " advance payment to confirm on WhatsApp.", "orders");
+    if (isFreeTrial) {
+      if (state.isAdmin) triggerNewOrderNotification(orderRecord);
+      else pvNotify("Order Saved (" + orderRecord.orderId + ")", "Your Free Trial Edit request has been received.", "orders");
+    }
 
     if (isFreeTrial) {
       // Free 30s Trial Edit: zero advance required -> go straight to WhatsApp & Success
@@ -5465,7 +5508,6 @@ html.pv-app-mode .bottom-nav {
       var freeWa = buildOrderWaUrl(orderRecord);
       state.lastOrderMessage = freeMsg;
       copyTextSilently(freeMsg);
-      openWhatsAppDirect(freeWa);
       showCheckoutSuccessView(orderRecord, syncMsg);
     } else {
       // Paid Order: DO NOT redirect to WhatsApp yet — open Advance Payment step first!
@@ -5503,7 +5545,7 @@ html.pv-app-mode .bottom-nav {
     if (!ord) return;
     var br = calcAdvanceBreakdown(ord.total, state.selectedPayPct || PAYMENT_CONFIG.advancePercent);
     var upi = encodeURIComponent(String(PAYMENT_CONFIG.upiId || "").trim());
-    var pn = encodeURIComponent(String(PAYMENT_CONFIG.payeeName || "Paradoverse").trim());
+    var pn = encodeURIComponent(String(PAYMENT_CONFIG.payeeName || "Paradoverse Team").trim());
     var am = encodeURIComponent(Number(br.advance || 0).toFixed(2));
     var tn = encodeURIComponent("Paradoverse Advance " + (ord.orderId || ""));
     var qs = "pa=" + upi + "&pn=" + pn + "&am=" + am + "&cu=INR&tn=" + tn;
@@ -5567,7 +5609,7 @@ html.pv-app-mode .bottom-nav {
 
     var upiId = String(PAYMENT_CONFIG.upiId || "").trim();
     var upiUrl = buildUpiUrl(ord.orderId, br.advance);
-    document.getElementById("payUpiIdText").textContent = upiId;
+    document.getElementById("payUpiIdText").textContent = String(PAYMENT_CONFIG.payeeName || "Paradoverse Team");
 
     var qrImg = document.getElementById("payQrImg");
     if (qrImg) {
@@ -5584,7 +5626,7 @@ html.pv-app-mode .bottom-nav {
     state.pendingPaymentOrder = orderRecord;
     state.selectedPayMethod = "UPI";
     document.getElementById("checkoutTitle").textContent = "Pay Advance";
-    document.getElementById("checkoutSub").textContent = "Choose UPI, Wallet, Card or Netbanking";
+    document.getElementById("checkoutSub").textContent = "Pay via UPI • Verified by Admin";
     document.getElementById("payUtrInput").value = (orderRecord.payment && orderRecord.payment.utr) ? orderRecord.payment.utr : "";
     document.getElementById("payErrorBox").className = "msg-box";
     var qrCol = document.getElementById("payQrCollapse");
@@ -5610,21 +5652,31 @@ html.pv-app-mode .bottom-nav {
 
     var isFree = Number(orderRecord.total || 0) <= 0;
     var pay = orderRecord.payment || parsePaymentMeta(orderRecord.notes || "", orderRecord.total).payment;
-    document.getElementById("checkoutTitle").textContent = isFree ? "Free Trial Requested!" : "Order & Advance Confirmed!";
-    document.getElementById("checkoutSub").textContent = "Saved to My Orders • Opening WhatsApp";
-    document.getElementById("sucHeading").textContent = isFree ? "Free Trial Requested!" : "Advance Confirmed!";
-    document.getElementById("sucSubText").textContent = "Saved to My Orders & Admin Panel. Order + payment details copied for WhatsApp.";
+    var isVerified = pay.status === "verified" || pay.status === "paid";
+    document.getElementById("checkoutTitle").textContent = isFree ? "Free Trial Requested!" : (isVerified ? "Advance Verified!" : "UTR Submitted • Pending Check");
+    document.getElementById("checkoutSub").textContent = isFree ? "Saved to My Orders" : "Tap below to send your order on WhatsApp";
+    document.getElementById("sucHeading").textContent = isFree ? "Free Trial Requested!" : (isVerified ? "Advance Verified!" : "UTR Pending Verification");
+    document.getElementById("sucSubText").textContent = isFree
+      ? "Saved to My Orders & Admin Panel. Tap Open WhatsApp below to send your footage."
+      : "Your 12-digit UTR has been recorded. Admin will verify receipt in UPI before approving payment.";
     document.getElementById("sucOrderId").textContent = orderRecord.orderId;
     document.getElementById("sucOrderTotal").textContent = isFree ? "FREE Trial" : inr(orderRecord.total);
     document.getElementById("sucAdvanceRow").hidden = isFree;
     document.getElementById("sucBalanceRow").hidden = isFree;
     document.getElementById("sucUtrRow").hidden = isFree || !pay.utr;
     if (!isFree) {
-      document.getElementById("sucOrderAdvance").textContent = inr(pay.paidAmount) + " (" + (pay.pct || PAYMENT_CONFIG.advancePercent) + "%)";
-      document.getElementById("sucOrderBalance").textContent = pay.balance > 0 ? inr(pay.balance) : "₹0 (Paid in Full)";
+      var shownClaim = Number(pay.claimedAmount || pay.requiredAdvance || 0);
+      document.getElementById("sucOrderAdvance").textContent = isVerified
+        ? (inr(pay.paidAmount) + " Verified ✓")
+        : ("₹0 Verified (" + inr(shownClaim) + " Pending Check)");
+      document.getElementById("sucOrderAdvance").style.color = isVerified ? "#86EFAC" : "#FDE68A";
+      document.getElementById("sucOrderBalance").textContent = isVerified
+        ? (pay.balance > 0 ? inr(pay.balance) : "₹0 (Paid in Full)")
+        : (inr(orderRecord.total) + " (Until UTR Verified)");
       document.getElementById("sucOrderUtr").textContent = pay.utr || "—";
     }
-    document.getElementById("sucSyncStatus").textContent = syncMsg || "Ordered • Advance Submitted";
+    document.getElementById("sucSyncStatus").textContent = syncMsg || (isFree ? "Ordered" : "Pending Admin UTR Verification");
+    document.getElementById("sucSyncStatus").style.color = (isFree || isVerified) ? "#86EFAC" : "#FDE68A";
     document.getElementById("sucWaLink").href = waOrderUrl;
     document.getElementById("sucIgLink").href = BUSINESS_IG_URL;
     document.getElementById("sucMailLink").href = mailOrderUrl;
@@ -5650,10 +5702,19 @@ html.pv-app-mode .bottom-nav {
     if (!ord) return;
     var utrEl = document.getElementById("payUtrInput");
     var errBox = document.getElementById("payErrorBox");
-    var rawUtr = String(utrEl.value || "").replace(/\s+/g, "");
-    var utr = rawUtr.indexOf("pay_") === 0 ? rawUtr : rawUtr.toUpperCase();
-    if (!utr || utr.length < 8 || !/^[A-Za-z0-9_-]+$/.test(utr)) {
-      errBox.textContent = "Please enter a valid UPI UTR / Transaction Reference ID (at least 8 letters/digits) after completing your UPI payment.";
+    var utrCheck = isValidUpiUtr(utrEl.value);
+    if (!utrCheck.ok) {
+      errBox.textContent = utrCheck.reason;
+      errBox.className = "msg-box show error";
+      utrEl.focus();
+      return;
+    }
+    var utr = utrCheck.utr;
+    var dupOrder = (state.orders || []).find(function (x) {
+      return x.orderId !== ord.orderId && x.payment && x.payment.utr === utr && x.payment.status !== "rejected";
+    });
+    if (dupOrder) {
+      errBox.textContent = "This 12-digit UTR was already used on order " + dupOrder.orderId + ". Please enter the new payment's UTR.";
       errBox.className = "msg-box show error";
       utrEl.focus();
       return;
@@ -5663,16 +5724,17 @@ html.pv-app-mode .bottom-nav {
     var br = calcAdvanceBreakdown(ord.total, state.selectedPayPct || PAYMENT_CONFIG.advancePercent);
     var payBtn = document.getElementById("confirmAdvanceBtn");
     payBtn.disabled = true;
-    payBtn.textContent = "Confirming & Opening WhatsApp...";
+    payBtn.textContent = "Submitting UTR...";
 
     var updatedPayment = {
       requiredAdvance: br.minAdvance,
-      paidAmount: br.advance,
-      balance: br.balance,
+      paidAmount: 0,
+      claimedAmount: br.advance,
+      balance: ord.total,
       pct: br.pct,
-      status: br.balance <= 0 ? "submitted" : "submitted",
+      status: "submitted",
       utr: utr,
-      method: (typeof methodOverride === "string" && methodOverride) ? methodOverride : (state.selectedPayMethod === "card" ? "Card/Netbanking" : "UPI"),
+      method: (typeof methodOverride === "string" && methodOverride) ? methodOverride : "UPI",
       paidAt: new Date().toISOString()
     };
 
@@ -5689,23 +5751,22 @@ html.pv-app-mode .bottom-nav {
     copyTextSilently(finalMsg);
 
     // Sync payment metadata to Appwrite Cloud
-    var syncLabel = "Advance Submitted • Saved";
+    var syncLabel = "Pending Admin UTR Check • Saved";
     if (target.cloudDocId) {
       try {
         await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + target.cloudDocId, "PATCH", {
           data: { notes: serializeOrderNotes(target.notes, target.payment) }
         });
-        syncLabel = "Advance Submitted • Cloud Synced";
+        syncLabel = "Pending Admin UTR Check • Cloud Synced";
       } catch (_) {}
     }
 
     payBtn.disabled = false;
-    payBtn.textContent = "Confirm Advance & Open WhatsApp";
+    payBtn.textContent = "Submit UTR for Verification";
     clearPaymentTimer();
     state.pendingPaymentOrder = null;
 
-    // NOW redirect to WhatsApp AFTER advance payment is confirmed!
-    openWhatsAppDirect(finalWaUrl);
+    // Show confirmation screen (direct WhatsApp button avoids browser popup-blockers)
     showCheckoutSuccessView(target, syncLabel);
   }
 
@@ -5715,22 +5776,61 @@ html.pv-app-mode .bottom-nav {
     var pay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
     if (newStatus === "verified") {
       pay.status = "verified";
-      if (!pay.paidAmount || pay.paidAmount < pay.requiredAdvance) {
-        pay.paidAmount = pay.requiredAdvance;
+      var targetPaid = Number(pay.claimedAmount || pay.paidAmount || pay.requiredAdvance || 0);
+      if (targetPaid < pay.requiredAdvance) targetPaid = pay.requiredAdvance;
+      if (targetPaid >= ord.total) {
+        pay.status = "paid";
+        pay.paidAmount = ord.total;
+        pay.balance = 0;
+        pay.pct = 100;
+      } else {
+        pay.paidAmount = targetPaid;
         pay.balance = Math.max(0, ord.total - pay.paidAmount);
       }
+    } else if (newStatus === "unverify") {
+      if (!window.confirm("Unverify payment for " + orderId + "? Paid amount will revert to ₹0.")) return;
+      pay.status = pay.utr ? "submitted" : "pending";
+      pay.claimedAmount = pay.utr ? (pay.claimedAmount || pay.paidAmount || pay.requiredAdvance) : 0;
+      pay.paidAmount = 0;
+      pay.balance = ord.total;
+      pay.refundStatus = "";
+    } else if (newStatus === "pending") {
+      if (!window.confirm("Reset " + orderId + " to Payment Not Done (₹0 Paid)?")) return;
+      pay.status = "pending";
+      pay.paidAmount = 0;
+      pay.claimedAmount = 0;
+      pay.balance = ord.total;
+      pay.utr = "";
+      pay.paidAt = "";
+      pay.refundStatus = "";
+    } else if (newStatus === "rejected") {
+      if (!window.confirm("Reject UTR and mark " + orderId + " as Payment Not Done?")) return;
+      pay.status = "rejected";
+      pay.paidAmount = 0;
+      pay.claimedAmount = 0;
+      pay.balance = ord.total;
+      pay.utr = "";
+      pay.paidAt = "";
+      pay.refundStatus = "";
     } else if (newStatus === "paid") {
+      if (!window.confirm("Mark " + orderId + " as 100% Full Paid (" + inr(ord.total) + ")?")) return;
       pay.status = "paid";
       pay.paidAmount = ord.total;
+      pay.claimedAmount = ord.total;
       pay.balance = 0;
       pay.pct = 100;
     } else if (newStatus === "refunded") {
+      if (!window.confirm("Mark refund completed for " + orderId + "?")) return;
       pay.refundStatus = "refunded";
+    } else if (newStatus === "undo_refund") {
+      if (!window.confirm("Undo refunded status for " + orderId + "?")) return;
+      pay.refundStatus = pay.paidAmount > 0 ? "pending" : "";
     }
     ord.payment = pay;
     safeWrite(SHARED_ORDERS_KEY, state.orders);
     renderCustomerOrders();
     renderAdminDashboard();
+    if (state.openDetailOrderId === orderId) renderOrderDetailModal(orderId, state.openDetailRole);
     if (ord.cloudDocId) {
       try {
         await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + ord.cloudDocId, "PATCH", {
@@ -6421,7 +6521,7 @@ html.pv-app-mode .bottom-nav {
       return;
     }
     var admDel = e.target.closest("[data-adm-del]");
-    if (admDel) { adminDeleteOrder(admDel.getAttribute("data-adm-del")); return; }
+    if (admDel) { var delId = admDel.getAttribute("data-adm-del"); if (window.confirm("Permanently delete order " + delId + "?")) adminDeleteOrder(delId); return; }
     var admCopy = e.target.closest("[data-adm-copy]");
     if (admCopy) {
       var ao = state.orders.find(function (x) { return x.orderId === admCopy.getAttribute("data-adm-copy"); });
@@ -6467,7 +6567,11 @@ html.pv-app-mode .bottom-nav {
   document.getElementById("floatViewCartBtn").addEventListener("click", function () { openOverlay("cartBackdrop"); });
   document.getElementById("closeCartBtn").addEventListener("click", closeAllOverlays);
   document.getElementById("closeCheckoutBtn").addEventListener("click", function () {
+    var wasPaying = Boolean(state.pendingPaymentOrder && !document.getElementById("checkoutPaymentView").hidden);
+    clearPaymentTimer();
+    state.pendingPaymentOrder = null;
     if (!triggerPostCheckoutLoginIfNeeded()) closeAllOverlays();
+    if (wasPaying) showToast("Payment Not Done — Order saved as Unpaid in My Orders.");
   });
   document.getElementById("closeAuthBtn").addEventListener("click", closeAllOverlays);
   document.getElementById("skipAuthBtn").addEventListener("click", closeAllOverlays);
@@ -6537,7 +6641,7 @@ html.pv-app-mode .bottom-nav {
     state.pendingPaymentOrder = null;
     closeAllOverlays();
     switchTab("orders");
-    showToast("You can pay the advance anytime from My Orders.");
+    showToast("Payment Not Done — You can pay the advance anytime from My Orders.");
   });
   document.getElementById("sucReceiptBtn").addEventListener("click", function () {
     if (state.lastOrderRecord) downloadProfessionalReceipt(state.lastOrderRecord);
