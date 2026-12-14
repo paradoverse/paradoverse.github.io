@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03060E">
-<link rel="icon" href="favicon.ico?v=13" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=13">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=13">
-<link rel="shortcut icon" href="favicon.ico?v=13">
-<link rel="apple-touch-icon" href="icon-192.png?v=13">
-<link rel="manifest" href="manifest.json?v=13">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
 <link rel="canonical" href="https://paradoverse.github.io/">
 <title>Paradoverse | Video Editing, VFX &amp; Social Media Promotion Agency</title>
 <meta name="description" content="Paradoverse is a digital media agency for Instagram Reels editing, YouTube video editing, VFX, motion graphics, and song &amp; movie promotion. Order directly with live tracking or try a Free 30s Trial Edit.">
@@ -2872,7 +2872,7 @@ body {
   }
 }
 
-/* === App-Only Native Polish (Installed PWA & Median App ONLY — Website Unchanged) === */
+/* === App-Only Native Polish (Installed PWA ONLY — Website Unchanged) === */
 html.pv-app-mode,
 html.pv-app-mode body {
   -webkit-user-select: none;
@@ -3043,7 +3043,7 @@ html.pv-app-mode .bottom-nav {
 <body>
 <!-- Synced Lightweight Splash (Matches Android System Splash 1:1 on App & Website) -->
 <div id="pvSplashOverlay" aria-hidden="true">
-  <img class="pv-splash-logo" src="icon-512.png?v=13" alt="ParadoVerse" width="144" height="144" decoding="sync" fetchpriority="high">
+  <img class="pv-splash-logo" src="icon-512.png" alt="ParadoVerse" width="144" height="144" decoding="sync" fetchpriority="high">
 </div>
 <script>
 (function () {
@@ -3075,7 +3075,6 @@ html.pv-app-mode .bottom-nav {
   // An ordinary Android WebView/browser tab is not proof of installation.
   var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
     || window.navigator.standalone === true
-    || /gonative|median/i.test(navigator.userAgent || "")
     || (window.location.search || "").indexOf("mode=app") !== -1;
 
   if (isStandalone) {
@@ -3178,7 +3177,6 @@ html.pv-app-mode .bottom-nav {
           <div class="hero-compact-right">
             <button type="button" class="btn sm" id="heroQuickCheckoutBtn">Start an Order</button>
             <button type="button" class="btn ghost sm" id="heroTrackOrdersBtn">Track Orders</button>
-            <a class="btn ghost sm" href="Paradoverse-v1.apk" download="Paradoverse-v1.apk">Get App</a>
             <a class="btn ghost sm" href="https://hostyoursite.github.io/" target="_blank" rel="noopener noreferrer">App Box ↗</a>
             <button type="button" class="btn success sm" id="pvInstallAppBtn" hidden>Install App</button>
           </div>
@@ -3192,7 +3190,7 @@ html.pv-app-mode .bottom-nav {
       </div>
     </div>
 
-    <!-- NATIVE APP MODE HOME (Shown ONLY in Installed App / Median APK — Hidden in Browser Website) -->
+    <!-- NATIVE APP MODE HOME (Shown ONLY in Installed PWA — Hidden in Browser Website) -->
     <div id="pvAppHome">
       <div class="app-greet-card">
         <div style="min-width:0;">
@@ -4472,8 +4470,8 @@ html.pv-app-mode .bottom-nav {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       var opts = {
         body: body,
-        icon: "icon-192.png?v=13",
-        badge: "icon-192.png?v=13",
+        icon: "icon-192.png",
+        badge: "icon-192.png",
         vibrate: [100, 50, 100],
         data: { tab: targetTab || "orders" }
       };
@@ -6891,7 +6889,7 @@ html.pv-app-mode .bottom-nav {
         if ("Notification" in window && Notification.permission === "granted" && navigator.serviceWorker && navigator.serviceWorker.ready) {
           navigator.serviceWorker.ready.then(function (reg) {
             if (reg && reg.showNotification) {
-              reg.showNotification("ParadoVerse Update Ready", { body: "Tap Update Now in the app to get the latest version.", icon: "icon-192.png?v=13", data: { tab: "shop" } });
+              reg.showNotification("ParadoVerse Update Ready", { body: "Tap Update Now in the app to get the latest version.", icon: "icon-192.png", data: { tab: "shop" } });
             }
           });
         }
@@ -7054,5 +7052,6 @@ html.pv-app-mode .bottom-nav {
   }
 })();
 </script>
+
 </body>
 </html>
