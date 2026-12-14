@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03060E">
-<meta name="pv-app-version" content="2026.12.15.15">
+<meta name="pv-app-version" content="2.2">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -2178,9 +2178,17 @@ body.pv-cart-open {
 body.pv-modal-open .bottom-nav,
 body.pv-modal-open .float-cart-bar,
 body.pv-cart-open .float-cart-bar {
+  display: none !important;
+  visibility: hidden !important;
   opacity: 0 !important;
   pointer-events: none !important;
   transform: translate3d(-50%, 130%, 0) !important;
+}
+#orderDetailBackdrop.open {
+  z-index: 410 !important;
+}
+#orderDetailBody {
+  padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)) !important;
 }
 body.pv-cart-open .bottom-nav {
   z-index: 380 !important;
@@ -2280,10 +2288,10 @@ body.pv-cart-open .bottom-nav {
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
 .hdr-mini-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 26px;
+  text-align: center;
   height: 28px;
   padding: 0 9px;
   border-radius: 999px;
@@ -2294,10 +2302,13 @@ body.pv-cart-open .bottom-nav {
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  max-width: 110px;
+  max-width: 118px;
   overflow: hidden;
   text-overflow: ellipsis;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.hdr-mini-btn.user-active {
+  text-align: left;
 }
 .hdr-mini-btn:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 .hdr-mini-btn.user-active {
@@ -2450,7 +2461,7 @@ body.pv-cart-open .bottom-nav {
   .brand-logo-ring { width: 32px; height: 32px; padding: 2px; } .brand-logo { width: 100%; height: 100%; border-radius: 50%; }
   .brand-name { font-size: 12.2px; letter-spacing: 0.05em; }
   .hdr-auth-group { gap: 2px; padding: 2px; }
-  .hdr-mini-btn { height: 26px; padding: 0 6px; font-size: 10.2px; max-width: 72px; }
+  .hdr-mini-btn { height: 26px; line-height: 24px; padding: 0 7px; font-size: 10.2px; max-width: 82px; }
   #openCartBtn { height: 30px; padding: 0 8px; font-size: 11px; gap: 4px; }
   #headerCartTotal { display: none; }
 }
@@ -2664,9 +2675,10 @@ body.pv-cart-open .bottom-nav {
   .hdr-auth-group { gap: 2px; padding: 2px; }
   .hdr-mini-btn {
     height: 24px;
-    padding: 0 5.5px;
-    font-size: 9.6px;
-    max-width: 58px;
+    line-height: 22px;
+    padding: 0 6.5px;
+    font-size: 9.8px;
+    max-width: 74px;
   }
   #openCartBtn {
     height: 28px;
@@ -3955,6 +3967,100 @@ html.pv-app-mode .p-card:active {
 .od-qr-chip:hover {
   background: rgba(56,189,248,0.2);
 }
+.od-check-box {
+  padding: 10px 11px;
+  border-radius: 16px;
+  border: 1px solid rgba(125,211,252,0.22);
+  background: rgba(7, 13, 28, 0.56);
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.od-check-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.od-check-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #93C5FD;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.od-check-state {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(148,163,184,0.14);
+  color: #CBD5E1;
+  border: 1px solid rgba(148,163,184,0.25);
+}
+.od-check-state.locked {
+  background: rgba(34,197,94,0.18);
+  color: #86EFAC;
+  border-color: rgba(34,197,94,0.45);
+}
+.od-check-state.locked-warn {
+  background: rgba(248,113,113,0.18);
+  color: #FCA5A5;
+  border-color: rgba(248,113,113,0.45);
+}
+.od-unlock-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(251,191,36,0.45);
+  background: rgba(245,158,11,0.14);
+  color: #FDE68A;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.od-unlock-btn:hover {
+  background: rgba(245,158,11,0.24);
+}
+.od-qr-chip.is-checked {
+  background: linear-gradient(135deg, rgba(34,197,94,0.28), rgba(16,185,129,0.22));
+  border-color: rgba(74,222,128,0.72);
+  color: #DCFCE7;
+  box-shadow: 0 0 0 1px rgba(74,222,128,0.25), 0 4px 12px rgba(16,185,129,0.22);
+  cursor: default;
+}
+.od-qr-chip.is-checked.is-warn {
+  background: linear-gradient(135deg, rgba(239,68,68,0.28), rgba(220,38,38,0.22));
+  border-color: rgba(248,113,113,0.75);
+  color: #FEE2E2;
+  box-shadow: 0 0 0 1px rgba(248,113,113,0.25), 0 4px 12px rgba(239,68,68,0.22);
+}
+.od-qr-chip.is-locked-out {
+  opacity: 0.36;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+  pointer-events: none;
+}
+.od-pay-lock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid rgba(134,239,172,0.5);
+  background: rgba(34,197,94,0.16);
+  color: #BBF7D0;
+}
+.od-pay-lock-pill.is-rejected {
+  border-color: rgba(248,113,113,0.55);
+  background: rgba(239,68,68,0.18);
+  color: #FECACA;
+}
 .od-utr-copy-btn {
   margin-left: 8px;
   padding: 2px 8px;
@@ -5058,7 +5164,7 @@ html.pv-app-mode .bottom-nav {
 <div class="backdrop left" id="menuBackdrop" aria-hidden="true">
   <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="panel-head">
-      <h3>PARADOVERSE</h3>
+      <h3 style="display:inline-flex;align-items:center;gap:8px;">PARADOVERSE <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(125,211,252,0.38);color:#BAE6FD;letter-spacing:0.03em;">v2.2</span></h3>
       <button type="button" class="close-x" id="closeMenuBtn" aria-label="Close menu">&times;</button>
     </div>
     <div class="panel-body">
@@ -5802,8 +5908,8 @@ html.pv-app-mode .bottom-nav {
     var t = Math.max(0, Number(total || 0));
     var def = calcAdvanceBreakdown(t, PAYMENT_CONFIG.advancePercent);
     var basePay = t <= 0
-      ? { requiredAdvance: 0, paidAmount: 0, balance: 0, pct: 0, status: "free", utr: "", method: "FREE", paidAt: "", refundStatus: "", refundUpi: "", refundId: "" }
-      : { requiredAdvance: def.minAdvance, paidAmount: 0, balance: t, pct: PAYMENT_CONFIG.advancePercent, status: "pending", utr: "", method: "UPI", paidAt: "", refundStatus: "", refundUpi: "", refundId: "" };
+      ? { requiredAdvance: 0, paidAmount: 0, balance: 0, pct: 0, status: "free", utr: "", method: "FREE", paidAt: "", refundStatus: "", refundUpi: "", refundId: "", adminCheck: "" }
+      : { requiredAdvance: def.minAdvance, paidAmount: 0, balance: t, pct: PAYMENT_CONFIG.advancePercent, status: "pending", utr: "", method: "UPI", paidAt: "", refundStatus: "", refundUpi: "", refundId: "", adminCheck: "" };
     var customerMessage = "";
     var customerMessageAt = "";
     var cm = txt.match(/\n?\[PV_CMSG:(\{[^\]]*\})\]/);
@@ -5840,7 +5946,8 @@ html.pv-app-mode .bottom-nav {
           paidAt: String(p.at || ""),
           refundStatus: String(p.rf || ""),
           refundUpi: String(p.ru || ""),
-          refundId: String(p.ri || "")
+          refundId: String(p.ri || ""),
+          adminCheck: String(p.ck || "")
         }
       };
     } catch (_) {
@@ -5855,7 +5962,7 @@ html.pv-app-mode .bottom-nav {
       .trim();
     var parts = [];
     if (base) parts.push(base);
-    if (payment && payment.status !== "free") {
+    if (payment && (payment.status !== "free" || payment.adminCheck)) {
       var compact = {
         r: Number(payment.requiredAdvance || 0),
         p: Number(payment.paidAmount || 0),
@@ -5869,6 +5976,7 @@ html.pv-app-mode .bottom-nav {
       if (payment.refundStatus) compact.rf = payment.refundStatus;
       if (payment.refundUpi) compact.ru = payment.refundUpi;
       if (payment.refundId) compact.ri = payment.refundId;
+      if (payment.adminCheck) compact.ck = String(payment.adminCheck);
       parts.push("[PV_PAY:" + JSON.stringify(compact) + "]");
     }
     var cMsg = String(customerMessage || "").trim();
@@ -7119,9 +7227,7 @@ html.pv-app-mode .bottom-nav {
     if (!grid) return;
     if (!filtered.length) {
       grid.innerHTML = '<div class="order-card" style="text-align:center;padding:34px;color:var(--text-2);">No orders match this filter. New customer orders will appear here.</div>';
-      return;
-    }
-
+    } else {
     grid.innerHTML = filtered.map(function (o) {
       var curSt = mapStatus(o.status);
       var stKey = statusCssKey(curSt);
@@ -7158,6 +7264,7 @@ html.pv-app-mode .bottom-nav {
         '</button>'
       );
     }).join("");
+    }
 
     if (typeof renderAdminAnalytics === "function") renderAdminAnalytics(all, filtered);
     if (typeof renderAdminKanban === "function") renderAdminKanban(filtered);
@@ -7223,20 +7330,23 @@ html.pv-app-mode .bottom-nav {
       var waClientLink = cleanPhone ? "https://wa.me/" + (cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone) : "";
       var payControls = "";
       if (ord.total > 0) {
-        if (pay.status !== "verified" && pay.status !== "paid") {
-          payControls += '<button type="button" class="btn ghost sm" data-adm-pay="verified" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(134,239,172,0.5);color:#BBF7D0;">Verify Advance ✓</button>';
-        }
-        if (pay.status !== "paid") {
+        var payLocked = pay.status === "verified" || pay.status === "paid" || pay.status === "rejected";
+        if (pay.status === "verified") {
+          payControls += '<span class="od-pay-lock-pill">☑ Advance Verified 🔒</span>';
           payControls += '<button type="button" class="btn ghost sm" data-adm-pay="paid" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(56,189,248,0.5);color:#BAE6FD;">Mark Full Paid</button>';
-        }
-        if (pay.status === "verified" || pay.status === "paid") {
-          payControls += '<button type="button" class="btn warn sm" data-adm-pay="unverify" data-oid="' + esc(ord.orderId) + '">Unverify Payment ↺</button>';
-        }
-        if (pay.status === "submitted" || (pay.utr && pay.status !== "verified" && pay.status !== "paid")) {
-          payControls += '<button type="button" class="btn danger sm" data-adm-pay="rejected" data-oid="' + esc(ord.orderId) + '">Reject UTR (Not Paid)</button>';
-        }
-        if (pay.status !== "pending") {
-          payControls += '<button type="button" class="btn ghost sm" data-adm-pay="pending" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(248,113,113,0.45);color:#FCA5A5;">Reset to Unpaid</button>';
+          payControls += '<button type="button" class="btn warn sm" data-adm-pay="unverify" data-oid="' + esc(ord.orderId) + '">Unlock / Uncheck ↺</button>';
+        } else if (pay.status === "paid") {
+          payControls += '<span class="od-pay-lock-pill">☑ 100% Full Paid 🔒</span>';
+          payControls += '<button type="button" class="btn warn sm" data-adm-pay="unverify" data-oid="' + esc(ord.orderId) + '">Unlock / Uncheck ↺</button>';
+        } else if (pay.status === "rejected") {
+          payControls += '<span class="od-pay-lock-pill is-rejected">✕ UTR Rejected / Mismatch 🔒</span>';
+          payControls += '<button type="button" class="btn warn sm" data-adm-pay="pending" data-oid="' + esc(ord.orderId) + '">Unlock / Uncheck ↺</button>';
+        } else {
+          payControls += '<button type="button" class="btn ghost sm" data-adm-pay="verified" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(134,239,172,0.5);color:#BBF7D0;">Verify Advance ✓</button>';
+          payControls += '<button type="button" class="btn ghost sm" data-adm-pay="paid" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(56,189,248,0.5);color:#BAE6FD;">Mark Full Paid</button>';
+          if (pay.status === "submitted" || pay.utr) {
+            payControls += '<button type="button" class="btn danger sm" data-adm-pay="rejected" data-oid="' + esc(ord.orderId) + '">Reject UTR (Not Paid)</button>';
+          }
         }
         if (pay.refundStatus === "refunded" || pay.refundStatus === "auto_refunded") {
           payControls += '<button type="button" class="btn warn sm" data-adm-pay="undo_refund" data-oid="' + esc(ord.orderId) + '">Undo Refund ↺</button>';
@@ -7270,13 +7380,34 @@ html.pv-app-mode .bottom-nav {
           '<div style="font-size:11.2px;color:var(--text-muted);">Tap any status option above to update live and notify the customer.</div>' +
           '<div class="od-divider"></div>' +
           '<div class="od-card-title">Send Message / Delivery Link to Customer</div>' +
-          '<div class="od-quick-replies">' +
-            '<button type="button" class="od-qr-chip" data-adm-qreply="verified" data-oid="' + esc(ord.orderId) + '">Advance Verified ✓</button>' +
-            '<button type="button" class="od-qr-chip" data-adm-qreply="editing" data-oid="' + esc(ord.orderId) + '">Editing Started 🎬</button>' +
-            '<button type="button" class="od-qr-chip" data-adm-qreply="preview" data-oid="' + esc(ord.orderId) + '">Preview Ready 👀</button>' +
-            '<button type="button" class="od-qr-chip" data-adm-qreply="delivery" data-oid="' + esc(ord.orderId) + '">Final Delivery 🚀</button>' +
-            '<button type="button" class="od-qr-chip" data-adm-qreply="utr" data-oid="' + esc(ord.orderId) + '">UTR Mismatch ⚠️</button>' +
-          '</div>' +
+          (function () {
+            var activeChk = String((pay && pay.adminCheck) || "");
+            var qrOpts = [
+              { k: "verified", label: "Advance Verified ✓", warn: false },
+              { k: "editing", label: "Editing Started 🎬", warn: false },
+              { k: "preview", label: "Preview Ready 👀", warn: false },
+              { k: "delivery", label: "Final Delivery 🚀", warn: false },
+              { k: "utr", label: "UTR Mismatch ⚠️", warn: true }
+            ];
+            var chipsHtml = qrOpts.map(function (opt) {
+              var isSel = activeChk === opt.k;
+              var isLockedOut = Boolean(activeChk && !isSel);
+              var cls = "od-qr-chip" + (isSel ? (" is-checked" + (opt.warn ? " is-warn" : "")) : "") + (isLockedOut ? " is-locked-out" : "");
+              var prefix = isSel ? "☑ " : "";
+              var suffix = isSel ? " 🔒" : "";
+              return '<button type="button" class="' + cls + '" data-adm-qreply="' + opt.k + '" data-oid="' + esc(ord.orderId) + '"' + (isLockedOut ? ' disabled aria-disabled="true"' : '') + '>' + prefix + opt.label + suffix + '</button>';
+            }).join("");
+            var stateCls = activeChk ? (activeChk === "utr" ? "od-check-state locked-warn" : "od-check-state locked") : "od-check-state";
+            var stateTxt = activeChk ? "1/1 Checked & Locked 🔒" : "Single-Select Check";
+            var unlockBtn = activeChk ? '<button type="button" class="od-unlock-btn" data-adm-unlock-check="' + esc(ord.orderId) + '">Unlock / Uncheck ↺</button>' : '';
+            return '<div class="od-check-box">' +
+              '<div class="od-check-head">' +
+                '<span class="od-check-label">Quick Update Check <span class="' + stateCls + '">' + stateTxt + '</span></span>' +
+                unlockBtn +
+              '</div>' +
+              '<div class="od-quick-replies" style="margin-bottom:0;">' + chipsHtml + '</div>' +
+            '</div>';
+          })() +
           '<div class="od-msg-row">' +
             '<input type="text" class="note-in" data-adm-note-oid="' + esc(ord.orderId) + '" value="' + esc(ord.adminNote || "") + '" placeholder="Write update or Google Drive delivery link...">' +
             '<button type="button" class="btn sm" data-adm-save-note="' + esc(ord.orderId) + '">Send Update</button>' +
@@ -7375,11 +7506,18 @@ html.pv-app-mode .bottom-nav {
 
   function handleRealtimeOrderEvent(events, payload) {
     if (!payload || !payload.orderId) return;
+    var rawNotes = String((payload && payload.notes) || "");
+    var delMap = safeRead("pv_deleted_orders_v1", {});
     var norm = normalizeDoc(payload);
-    var isDelete = events.some(function (ev) { return ev.indexOf(".delete") !== -1; });
+    var isSoftDel = rawNotes.indexOf("[PV_DEL:1]") !== -1 || String((payload && payload.status) || "") === "Deleted" || Boolean(delMap && delMap[norm.orderId]);
+    var isDelete = isSoftDel || events.some(function (ev) { return ev.indexOf(".delete") !== -1; });
     var isCreate = events.some(function (ev) { return ev.indexOf(".create") !== -1; });
 
     if (isDelete) {
+      if (state.openDetailOrderId === norm.orderId) {
+        state.openDetailOrderId = "";
+        closeAllOverlays();
+      }
       state.orders = (state.orders || []).filter(function (o) { return o.orderId !== norm.orderId; });
       safeWrite(SHARED_ORDERS_KEY, state.orders);
       renderCustomerOrders();
@@ -7388,6 +7526,7 @@ html.pv-app-mode .bottom-nav {
       refreshAppHomeHeader();
       return;
     }
+    if (activeOrderMutations[norm.orderId] || activeCustomerMsgSends[norm.orderId]) return;
 
     var existingIdx = (state.orders || []).findIndex(function (o) { return o.orderId === norm.orderId; });
     var activeEmail = ((state.user && state.user.email) || state.clientEmail || "").trim().toLowerCase();
@@ -7669,6 +7808,10 @@ html.pv-app-mode .bottom-nav {
     }
     state.pendingCancelOrderId = "";
     state.pendingAdminCancelId = "";
+    var cBd = document.getElementById("pvConfirmBackdrop");
+    if (cBd && cBd.classList.contains("open") && typeof closePvConfirm === "function") {
+      closePvConfirm(false);
+    }
     ["menuBackdrop", "cartBackdrop", "notifCenterBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "adminCancelBackdrop", "orderDetailBackdrop", "pvCmdBackdrop", "pvQuoteBackdrop"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
@@ -8290,8 +8433,10 @@ html.pv-app-mode .bottom-nav {
     var ord = state.orders.find(function (o) { return o.orderId === orderId; });
     if (!ord || Number(ord.total || 0) <= 0 || activeOrderMutations[orderId]) return;
     var pay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
-    if (newStatus === "unverify") {
-      if (!(await pvConfirm({ title: "Unverify Payment?", message: "Paid amount for " + orderId + " will revert to ₹0.", confirmText: "Unverify", tone: "warn", icon: "↺" }))) return;
+    if (newStatus === "verified") {
+      if (!(await pvConfirm({ title: "Confirm Advance Verified?", message: "Confirm advance payment received for " + orderId + "? This will lock the payment check until explicitly unlocked.", confirmText: "Verify & Lock", tone: "success", icon: "✅" }))) return;
+    } else if (newStatus === "unverify") {
+      if (!(await pvConfirm({ title: "Unlock & Uncheck Payment?", message: "Uncheck verified payment for " + orderId + "? Paid amount will revert to ₹0 and payment options will unlock.", confirmText: "Unlock Payment", tone: "warn", icon: "↺" }))) return;
     } else if (newStatus === "pending") {
       if (!(await pvConfirm({ title: "Reset to Unpaid?", message: "Reset " + orderId + " to Payment Not Done (₹0 Paid) and clear UTR?", confirmText: "Reset Unpaid", tone: "danger", icon: "⚠️" }))) return;
     } else if (newStatus === "rejected") {
@@ -8327,6 +8472,7 @@ html.pv-app-mode .bottom-nav {
         pay.refundStatus = "";
       } else if (newStatus === "pending") {
         pay.status = "pending";
+        if (pay.adminCheck === "utr") pay.adminCheck = "";
         pay.paidAmount = 0;
         pay.claimedAmount = 0;
         pay.balance = ord.total;
@@ -8383,7 +8529,8 @@ html.pv-app-mode .bottom-nav {
     if (isCloudSyncing && !showMsg) return;
     isCloudSyncing = true;
     try {
-      var localList = safeRead(SHARED_ORDERS_KEY, []).map(normalizeDoc);
+      var _delLocalMap = safeRead("pv_deleted_orders_v1", {});
+      var localList = safeRead(SHARED_ORDERS_KEY, []).map(normalizeDoc).filter(function (o) { return !(_delLocalMap && _delLocalMap[o.orderId]); });
       var map = {};
       localList.forEach(function (o) { map[o.orderId] = o; });
       var newlyArrived = [];
@@ -8412,8 +8559,13 @@ html.pv-app-mode .bottom-nav {
         }
         if (res && Array.isArray(res.documents)) {
           state.cloudOnline = true;
+          var delMap = safeRead("pv_deleted_orders_v1", {});
           res.documents.forEach(function (d) {
+            var rawN = String((d && d.notes) || "");
+            if (rawN.indexOf("[PV_DEL:1]") !== -1 || String((d && d.status) || "") === "Deleted") return;
             var norm = normalizeDoc(d);
+            if (delMap && delMap[norm.orderId]) return;
+            if (activeOrderMutations[norm.orderId] || activeCustomerMsgSends[norm.orderId]) return;
             var activeEmail = ((state.user && state.user.email) || state.clientEmail || "").trim().toLowerCase();
             var isRelevant = state.isAdmin || map[norm.orderId] || (activeEmail && (norm.clientEmail || "").trim().toLowerCase() === activeEmail);
             if (isRelevant) {
@@ -8537,7 +8689,14 @@ html.pv-app-mode .bottom-nav {
     if (ord.cloudDocId) return ord.cloudDocId;
     try {
       var docsPath = "/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents";
-      var res = await awFetch(docsPath, "GET");
+      var qExact = "?queries[]=" + encodeURIComponent(JSON.stringify({ method: "equal", attribute: "orderId", values: [ord.orderId] })) + "&queries[]=" + encodeURIComponent(JSON.stringify({ method: "limit", values: [5] }));
+      var qLimit = "?queries[]=" + encodeURIComponent(JSON.stringify({ method: "orderDesc", attribute: "$createdAt" })) + "&queries[]=" + encodeURIComponent(JSON.stringify({ method: "limit", values: [100] }));
+      var res = null;
+      try {
+        res = await awFetch(docsPath + qExact, "GET");
+      } catch (_) {
+        try { res = await awFetch(docsPath + qLimit, "GET"); } catch (__) { res = await awFetch(docsPath, "GET"); }
+      }
       if (res && Array.isArray(res.documents)) {
         var found = res.documents.find(function (d) { return d.orderId === ord.orderId; });
         if (found && found.$id) {
@@ -8551,6 +8710,7 @@ html.pv-app-mode .bottom-nav {
   }
 
   async function adminUpdateOrder(orderId, patch) {
+    if (typeof patch === "string") patch = { status: patch };
     var ord = state.orders.find(function (o) { return o.orderId === orderId; });
     if (!ord || activeOrderMutations[orderId]) return;
     activeOrderMutations[orderId] = true;
@@ -8624,17 +8784,41 @@ html.pv-app-mode .bottom-nav {
 
   async function adminDeleteOrder(orderId) {
     var ord = state.orders.find(function (o) { return o.orderId === orderId; });
-    if (!ord) return;
-    if (ord.cloudDocId) {
-      try { await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + ord.cloudDocId, "DELETE"); } catch (_) {}
+    var delMap = safeRead("pv_deleted_orders_v1", {});
+    delMap[orderId] = Date.now();
+    safeWrite("pv_deleted_orders_v1", delMap);
+
+    if (state.openDetailOrderId === orderId) {
+      state.openDetailOrderId = "";
+      closeAllOverlays();
     }
-    state.orders = state.orders.filter(function (o) { return o.orderId !== orderId; });
+    state.orders = (state.orders || []).filter(function (o) { return o.orderId !== orderId; });
     safeWrite(SHARED_ORDERS_KEY, state.orders);
     renderCustomerOrders();
     renderAdminDashboard();
     renderAccountView();
     refreshAppHomeHeader();
-    showToast("Deleted " + orderId);
+
+    var cloudRemoved = false;
+    if (ord) {
+      var docId = await ensureCloudDocId(ord);
+      if (docId) {
+        try {
+          await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + docId, "DELETE");
+          cloudRemoved = true;
+        } catch (_) {
+          // Fallback if Appwrite collection lacks client DELETE permission: mark soft-deleted in cloud
+          try {
+            var baseNotes = serializeOrderNotes(ord.notes, ord.payment, ord.customerMessage, ord.customerMessageAt);
+            await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + docId, "PATCH", {
+              data: { notes: (baseNotes ? baseNotes + "\n" : "") + "[PV_DEL:1]" }
+            });
+            cloudRemoved = true;
+          } catch (__) {}
+        }
+      }
+    }
+    showToast(cloudRemoved ? ("Permanently deleted " + orderId + " ✓") : ("Deleted " + orderId + " ✓"));
   }
 
   function openCancelOrderModal(orderId) {
@@ -8763,7 +8947,7 @@ html.pv-app-mode .bottom-nav {
     }
     updateAdmCancelPreview();
     var savedAdmCid = state.pendingAdminCancelId;
-    openOverlay("adminCancelBackdrop");
+    openOverlay("adminCancelBackdrop", true);
     state.pendingAdminCancelId = savedAdmCid;
     if (inp) setTimeout(function () { inp.focus(); }, 120);
   }
@@ -8781,6 +8965,7 @@ html.pv-app-mode .bottom-nav {
     if (mode === "reject_utr") {
       var pay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
       pay.status = "rejected";
+      pay.adminCheck = "utr";
       pay.paidAmount = 0;
       pay.claimedAmount = 0;
       pay.balance = ord.total;
@@ -8843,11 +9028,12 @@ html.pv-app-mode .bottom-nav {
       if (o.assignedDesk && o.assignedDesk !== "Any Available") specRows.push(["Assigned Desk", o.assignedDesk]);
       if (o.promoChannels) specRows.push(["Promo Pages", o.promoChannels]);
       if (o.footageLink) specRows.push(["Reference Link", o.footageLink]);
-      if (o.notes) specRows.push(["Creative Notes", o.notes]);
+      var cleanReceiptNotes = parsePaymentMeta(o.notes || "", o.total).cleanNotes.replace(/\[PV_DEL:1\]/g, "").trim();
+      if (cleanReceiptNotes) specRows.push(["Creative Notes", cleanReceiptNotes]);
 
       var itemsHeight = items.length * 56;
       var specsHeight = specRows.length ? (54 + specRows.length * 30 + 18) : 0;
-      var H = 560 + itemsHeight + specsHeight + 170;
+      var H = 560 + itemsHeight + specsHeight + 224;
 
       var canvas = document.createElement("canvas");
       var scale = 2;
@@ -9168,15 +9354,27 @@ html.pv-app-mode .bottom-nav {
       ctx.textAlign = "center";
       ctx.fillStyle = "#0F172A";
       ctx.font = "700 14px Inter, sans-serif";
-      ctx.fillText("Thank you for ordering with PARADOVERSE!", W / 2, y + 40);
+      ctx.fillText("Thank you for ordering with PARADOVERSE!", W / 2, y + 38);
 
       ctx.fillStyle = "#64748B";
       ctx.font = "500 12px Inter, sans-serif";
-      ctx.fillText("For support or revisions, message us on WhatsApp (+91 70790 50010), Instagram (@paradoverse.media), or paradoverse69@gmail.com", W / 2, y + 64);
+      ctx.fillText("For support or revisions, message us on WhatsApp (+91 70790 50010), Instagram (@paradoverse.media), or paradoverse69@gmail.com", W / 2, y + 62);
+
+      // Official UPI Payment ID Pill at Bottom of Receipt
+      var upiLine = "Official UPI ID: " + (PAYMENT_CONFIG.upiId || "rajm65324-2@okicici") + "  •  " + (PAYMENT_CONFIG.payeeName || "Paradoverse Team");
+      roundRect(W / 2 - 250, y + 76, 500, 34, 17);
+      ctx.fillStyle = "#EFF6FF";
+      ctx.fill();
+      ctx.strokeStyle = "#93C5FD";
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.fillStyle = "#0369A1";
+      ctx.font = "700 13px Inter, sans-serif";
+      ctx.fillText(upiLine, W / 2, y + 98);
 
       ctx.fillStyle = "#94A3B8";
       ctx.font = "500 11px Inter, sans-serif";
-      ctx.fillText("Generated electronically by Paradoverse In-App Store  •  https://paradoverse.github.io/", W / 2, y + 86);
+      ctx.fillText("Generated electronically by Paradoverse In-App Store  •  https://paradoverse.github.io/", W / 2, y + 132);
       ctx.textAlign = "left";
 
       // Download as PNG
@@ -9997,7 +10195,7 @@ html.pv-app-mode .bottom-nav {
         }
       });
       var sum7 = days.reduce(function (s, x) { return s + x.count; }, 0);
-      if ((el = document.getElementById("admVelocityMeta"))) el.textContent = sum7 + " orders (7d)";
+      if ((el = document.getElementById("admVelocityMeta"))) el.textContent = sum7 + (sum7 === 1 ? " order (7d)" : " orders (7d)");
       var maxC = Math.max(1, Math.max.apply(null, days.map(function (x) { return x.count; })));
       var W = 280, H = 96, padX = 16, padTop = 14, padBot = 22;
       var stepX = (W - padX * 2) / 6;
@@ -10051,10 +10249,12 @@ html.pv-app-mode .bottom-nav {
 
   function exportAdminOrdersCsv() {
     if (!state.isAdmin) { showToast("Admin access required."); return; }
-    var rows = lastAdminFilteredOrders.length ? lastAdminFilteredOrders : (state.orders || []);
-    if (!rows.length) { showToast("No orders to export."); return; }
+    var hasActiveFilter = (state.adminFilter && state.adminFilter !== "All") || Boolean(String(state.adminSearch || "").trim());
+    var rows = hasActiveFilter ? (lastAdminFilteredOrders || []) : (lastAdminFilteredOrders.length ? lastAdminFilteredOrders : (state.orders || []));
+    if (!rows.length) { showToast(hasActiveFilter ? "No orders match the current filter." : "No orders to export."); return; }
     function csvCell(v) {
-      var s = String(v == null ? "" : v).replace(/"/g, '""');
+      var s = String(v == null ? "" : v).replace(/\r?\n/g, " ").replace(/"/g, '""');
+      if (/^[=+\-@]/.test(s)) s = "'" + s;
       return '"' + s + '"';
     }
     var header = ["Order ID", "Created At", "Client", "Phone", "Email", "Status", "Total (INR)", "Verified Paid (INR)", "Balance Due (INR)", "Payment Status", "UTR", "Refund Status", "Desk", "Items"];
@@ -10338,12 +10538,66 @@ html.pv-app-mode .bottom-nav {
         showToast((String(u || "").indexOf("PV-") === 0 ? "Copied Order ID: " : "Copied UTR: ") + u);
         return;
       }
+      var unlockBtn = e.target.closest("[data-adm-unlock-check]");
+      if (unlockBtn && state.isAdmin) {
+        var uOid = unlockBtn.getAttribute("data-adm-unlock-check");
+        var uOrd = (state.orders || []).find(function (x) { return x.orderId === uOid; });
+        if (!uOrd) return;
+        var uPay = uOrd.payment || parsePaymentMeta(uOrd.notes || "", uOrd.total).payment;
+        var curKey = uPay.adminCheck || "";
+        if (!curKey) return;
+        var chkLabels = {
+          verified: "Advance Verified ✓",
+          editing: "Editing Started 🎬",
+          preview: "Preview Ready 👀",
+          delivery: "Final Delivery 🚀",
+          utr: "UTR Mismatch ⚠️"
+        };
+        pvConfirm({
+          title: "Unlock & Uncheck Option?",
+          message: "Uncheck '" + (chkLabels[curKey] || curKey) + "' on " + uOid + "? This will unlock all checklist options so you can select another one.",
+          confirmText: "Unlock / Uncheck",
+          tone: "warn",
+          icon: "🔓"
+        }).then(async function (ok) {
+          if (!ok) return;
+          uPay.adminCheck = "";
+          uOrd.payment = uPay;
+          safeWrite(SHARED_ORDERS_KEY, state.orders);
+          renderAdminDashboard();
+          if (state.openDetailOrderId === uOid) renderOrderDetailModal(uOid, state.openDetailRole);
+          var docId = await ensureCloudDocId(uOrd);
+          if (docId) {
+            try {
+              await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + docId, "PATCH", {
+                data: { notes: serializeOrderNotes(uOrd.notes, uOrd.payment, uOrd.customerMessage, uOrd.customerMessageAt) }
+              });
+            } catch (_) {}
+          }
+          pvTapFeedback("tap");
+          showToast("Checklist unlocked — you can pick another option");
+        });
+        return;
+      }
+
       var qr = e.target.closest("[data-adm-qreply]");
       if (qr && state.isAdmin) {
         var oid = qr.getAttribute("data-oid");
         var kind = qr.getAttribute("data-adm-qreply");
         var ord = (state.orders || []).find(function (x) { return x.orderId === oid; });
-        var pay = ord ? (ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment) : { balance: 0 };
+        if (!ord) return;
+        var pay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
+        if (pay.adminCheck) {
+          showToast("Option is locked 🔒 — tap 'Unlock / Uncheck ↺' to change.");
+          return;
+        }
+        var labels = {
+          verified: "Advance Verified ✓",
+          editing: "Editing Started 🎬",
+          preview: "Preview Ready 👀",
+          delivery: "Final Delivery 🚀",
+          utr: "UTR Mismatch ⚠️"
+        };
         var templates = {
           verified: "Advance payment verified! Your order " + oid + " is confirmed and queued for production.",
           editing: "Work has started on your project (" + oid + "). We will share the first preview soon!",
@@ -10351,12 +10605,45 @@ html.pv-app-mode .bottom-nav {
           delivery: "Final delivery is ready! Please clear the remaining balance (" + inr(pay.balance || 0) + ") and find your Drive link here: ",
           utr: "We could not match the submitted UTR in our UPI statement. Please double-check your 12-digit UTR or share a screenshot on WhatsApp."
         };
-        var input = odHost.querySelector('input[data-adm-note-oid="' + oid + '"]');
-        if (input) {
-          input.value = templates[kind] || "";
-          input.focus();
-          pvTapFeedback("tap");
-        }
+        var isUtr = kind === "utr";
+        pvConfirm({
+          title: isUtr ? "Confirm UTR Mismatch?" : ("Confirm '" + (labels[kind] || kind) + "'?"),
+          message: isUtr
+            ? ("Are you sure the UTR for " + oid + " is a mismatch? Once checked, this option will stay permanently locked (other options disabled) and notify the customer. You can unlock it later if needed.")
+            : ("Check & lock '" + (labels[kind] || kind) + "' for " + oid + "? Other checklist options will be locked against accidental clicks until you tap Unlock."),
+          confirmText: isUtr ? "Yes, Lock UTR Mismatch" : "Confirm & Lock ✓",
+          tone: isUtr ? "danger" : "success",
+          icon: isUtr ? "⚠️" : "🔒"
+        }).then(async function (ok) {
+          if (!ok) return;
+          pay.adminCheck = kind;
+          ord.payment = pay;
+          var msgText = templates[kind] || "";
+          if (kind !== "delivery") {
+            ord.adminNote = msgText;
+          }
+          var aSnaps = getRoleSnaps(true);
+          aSnaps[oid] = makeSnap(ord);
+          saveRoleSnaps(true, aSnaps);
+          safeWrite(SHARED_ORDERS_KEY, state.orders);
+          renderCustomerOrders();
+          renderAdminDashboard();
+          if (state.openDetailOrderId === oid) renderOrderDetailModal(oid, state.openDetailRole);
+          if (kind === "delivery") {
+            var input = odHost.querySelector('input[data-adm-note-oid="' + oid + '"]');
+            if (input) { input.value = msgText; input.focus(); }
+          }
+          var docId = await ensureCloudDocId(ord);
+          if (docId) {
+            try {
+              var patchBody = { notes: serializeOrderNotes(ord.notes, ord.payment, ord.customerMessage, ord.customerMessageAt) };
+              if (kind !== "delivery") patchBody.adminNote = msgText;
+              await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + docId, "PATCH", { data: patchBody });
+            } catch (_) {}
+          }
+          pvTapFeedback("success");
+          showToast(kind === "delivery" ? "Final Delivery locked 🔒 — paste Drive link & tap Send Update" : ((labels[kind] || "Update") + " locked & sent ✓"));
+        });
       }
     });
 
@@ -10884,7 +11171,7 @@ html.pv-app-mode .bottom-nav {
       var oid = adv.getAttribute("data-kb-adv");
       var nxt = adv.getAttribute("data-kb-next");
       pvTapFeedback("success");
-      adminUpdateOrder(oid, nxt);
+      adminUpdateOrder(oid, { status: nxt });
       return;
     }
     var card = e.target.closest("[data-kb-open]");
