@@ -4504,7 +4504,115 @@ html.pv-app-mode .p-card {
 html.pv-app-mode .bottom-nav {
   bottom: max(10px, env(safe-area-inset-bottom, 10px));
 }
+/* === Compact Manage Order Sheet (Fits High Display Scaling & Small Screens) === */
+#orderDetailBackdrop .panel-head {
+  padding: max(8px, env(safe-area-inset-top, 8px)) 12px 8px !important;
+  gap: 8px !important;
+}
+#closeOrderDetailBtn {
+  width: 30px !important;
+  height: 30px !important;
+  flex-shrink: 0;
+}
+#odHeaderTitle {
+  font-size: 13.5px !important;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#odHeaderSub {
+  font-size: 10.2px !important;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#odHeaderStatus {
+  padding: 3px 9px;
+  font-size: 10.5px;
+  flex-shrink: 0;
+}
 
+#orderDetailBody {
+  padding: 8px 10px max(28px, calc(env(safe-area-inset-bottom, 0px) + 20px)) !important;
+}
+#orderDetailBackdrop .od-shell {
+  gap: 8px;
+}
+#orderDetailBackdrop .od-card {
+  padding: 10px 11px;
+  border-radius: 16px;
+  gap: 7px;
+}
+#orderDetailBackdrop .od-card-title {
+  font-size: 10px;
+}
+
+/* Ordered / Accepted / Proceeding / Done / Cancelled Buttons — Compact Grid */
+#orderDetailBackdrop .st-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+}
+#orderDetailBackdrop .st-btn {
+  min-height: 28px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  font-size: 10.6px;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+/* Quick Check / Unlock Box — Compact */
+#orderDetailBackdrop .od-check-box {
+  padding: 7px 8px;
+  border-radius: 12px;
+  gap: 5px;
+  margin-bottom: 2px;
+}
+#orderDetailBackdrop .od-check-head {
+  gap: 5px;
+}
+#orderDetailBackdrop .od-check-label {
+  font-size: 9.8px;
+}
+#orderDetailBackdrop .od-check-state,
+#orderDetailBackdrop .od-unlock-btn {
+  font-size: 9.5px;
+  padding: 2px 7px;
+}
+#orderDetailBackdrop .od-quick-replies {
+  gap: 4px;
+  margin-bottom: 0;
+}
+#orderDetailBackdrop .od-qr-chip {
+  padding: 4px 8px;
+  font-size: 10.2px;
+}
+
+/* Message Input + Send Update in 1 Row */
+#orderDetailBackdrop .od-msg-row {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+#orderDetailBackdrop .od-msg-row .note-in {
+  flex: 1 1 auto;
+  height: 32px;
+  padding: 0 10px;
+  font-size: 11.5px;
+}
+#orderDetailBackdrop .od-msg-row .btn {
+  height: 32px;
+  padding: 0 10px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* Amount & Payment Rows — Tight Spacing */
+#orderDetailBackdrop .od-kv {
+  font-size: 12px;
+  gap: 6px;
+                              }
 </style>
 </head>
 <body>
