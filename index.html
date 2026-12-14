@@ -185,28 +185,34 @@ html { scroll-behavior: smooth; }
 
 .wrap { width: min(100% - 24px, 1160px); margin-inline: auto; }
 
-/* Live Admin Drop-Down Order Notification Banner */
+/* Live Real-Time Drop-Down Notification Banner (Admin & Customer) */
 .order-notif-drop {
   position: fixed;
-  top: 14px;
+  top: max(14px, env(safe-area-inset-top, 14px));
   left: 50%;
   z-index: 500;
-  width: min(calc(100vw - 24px), 460px);
+  width: min(calc(100vw - 24px), 470px);
   padding: 13px 16px;
-  border-radius: 26px;
+  border-radius: 24px;
   border: 1px solid rgba(134, 239, 172, 0.65);
-  background: linear-gradient(145deg, rgba(16, 42, 34, 0.96), rgba(9, 18, 32, 0.98));
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 18px 46px rgba(0, 0, 0, 0.7);
+  background: linear-gradient(145deg, rgba(16, 42, 34, 0.97), rgba(9, 18, 32, 0.99));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 18px 46px rgba(0, 0, 0, 0.72);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  transform: translate3d(-50%, -140%, 0);
+  transform: translate3d(-50%, -150%, 0);
   opacity: 0;
   pointer-events: none;
   transition: transform 0.36s var(--ease), opacity 0.25s ease;
+}
+.order-notif-drop.notif-danger {
+  border-color: rgba(248, 113, 113, 0.72);
+  background: linear-gradient(145deg, rgba(58, 18, 24, 0.97), rgba(15, 11, 24, 0.99));
+}
+.order-notif-drop.notif-info {
+  border-color: rgba(125, 211, 252, 0.68);
+  background: linear-gradient(145deg, rgba(14, 35, 62, 0.97), rgba(9, 16, 32, 0.99));
 }
 .order-notif-drop.show {
   transform: translate3d(-50%, 0, 0);
@@ -214,16 +220,36 @@ html { scroll-behavior: smooth; }
   pointer-events: auto;
 }
 .notif-bell {
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   flex-shrink: 0;
   background: linear-gradient(135deg, #22C55E, #10B981);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 18px rgba(34, 197, 94, 0.55);
+  font-size: 18px;
+  line-height: 1;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.48);
 }
+.order-notif-drop.notif-danger .notif-bell {
+  background: linear-gradient(135deg, #EF4444, #DC2626);
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.5);
+}
+.order-notif-drop.notif-info .notif-bell {
+  background: linear-gradient(135deg, #0A84FF, #38BDF8);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.5);
+}
+#adminNotifSub {
+  font-size: 12.2px;
+  color: #D1FAE5;
+  white-space: pre-line;
+  line-height: 1.4;
+  margin-top: 2px;
+  word-break: break-word;
+}
+.order-notif-drop.notif-danger #adminNotifSub { color: #FECACA; }
+.order-notif-drop.notif-info #adminNotifSub { color: #BAE6FD; }
 
 /* Sleek Glass Header */
 header.app-header {
@@ -3106,15 +3132,13 @@ html.pv-app-mode .bottom-nav {
 <div class="pv-bg" aria-hidden="true"></div>
 <div class="pv-offline-bar" id="pvOfflineBar" role="status" aria-live="polite">Offline — Showing cached app</div>
 
-<!-- Live Admin Drop-Down Notification -->
+<!-- Live Real-Time Drop-Down Notification -->
 <div class="order-notif-drop" id="adminOrderNotif" role="alert" aria-live="assertive">
-  <div style="display:flex;align-items:center;gap:11px;min-width:0;">
-    <div class="notif-bell">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-    </div>
-    <div style="min-width:0;">
-      <div id="adminNotifTitle" style="font-family:Outfit,sans-serif;font-weight:700;font-size:14.5px;color:#fff;">You have a new order!</div>
-      <div id="adminNotifSub" style="font-size:12px;color:#D1FAE5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">New customer order received</div>
+  <div style="display:flex;align-items:flex-start;gap:11px;min-width:0;flex:1;">
+    <div class="notif-bell" id="adminNotifIcon" aria-hidden="true">🔔</div>
+    <div style="min-width:0;flex:1;">
+      <div id="adminNotifTitle" style="font-family:Outfit,sans-serif;font-weight:700;font-size:14.2px;color:#fff;line-height:1.25;">You have a new order!</div>
+      <div id="adminNotifSub">New customer order received</div>
     </div>
   </div>
   <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
@@ -4067,6 +4091,28 @@ html.pv-app-mode .bottom-nav {
   </div>
 </div>
 
+<!-- Admin Cancel / Reject Order Modal (Sends Formatted Notification to Customer) -->
+<div class="backdrop center" id="adminCancelBackdrop" aria-hidden="true">
+  <div class="modal-panel cancel-modal-panel" role="dialog" aria-modal="true" aria-label="Cancel or Reject Order">
+    <div class="panel-head">
+      <h3 id="admCancelModalTitle">Cancel / Reject Order</h3>
+      <button type="button" class="close-x" id="closeAdmCancelBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="panel-body">
+      <p style="font-size:12.6px;color:var(--text-2);">Order <strong id="admCancelOrderIdLabel" style="color:#7DD3FC;">PV-000000</strong> — the customer will receive a real-time notification with your message below.</p>
+      <label class="f-field">
+        Rejection / Cancellation Reason (Shown to Customer)
+        <textarea id="admCancelReasonInput" placeholder="e.g. Footage link could not be accessed, or slot unavailable..." rows="3"></textarea>
+      </label>
+      <div style="padding:10px 12px;border-radius:14px;background:rgba(255,69,58,0.12);border:1px solid rgba(248,113,113,0.35);font-size:11.8px;color:#FECACA;white-space:pre-line;line-height:1.45;" id="admCancelPreviewBox">Sorry for the inconvenience 😔</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+        <button type="button" class="btn ghost" id="admCancelKeepBtn">Back</button>
+        <button type="button" class="btn danger" id="admCancelConfirmBtn">Confirm &amp; Notify</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- In-App Update Available Prompt -->
 <!-- App Notification Permission Prompt -->
 <div id="pvNotifPermBar" class="pv-notif-perm-bar" role="dialog" aria-label="Enable Notifications" hidden>
@@ -4437,12 +4483,26 @@ html.pv-app-mode .bottom-nav {
     return Boolean(state.user && state.user.email);
   }
 
-  /* Pleasant Web Audio Notification Chime */
+  /* Shared Web Audio Chime (Unlocked on First Tap for Reliable Real-Time Alerts) */
+  var sharedAudioCtx = null;
+  function unlockNotifAudio() {
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume().catch(function () {});
+    } catch (_) {}
+  }
+  document.addEventListener("pointerdown", unlockNotifAudio, { once: true, passive: true });
+  document.addEventListener("keydown", unlockNotifAudio, { once: true, passive: true });
+
   function playNotifChime() {
     try {
       var AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
-      var ctx = new AudioCtx();
+      if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+      if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume().catch(function () {});
+      var ctx = sharedAudioCtx;
       var now = ctx.currentTime;
       [660, 880].forEach(function (freq, idx) {
         var osc = ctx.createOscillator();
@@ -4459,13 +4519,74 @@ html.pv-app-mode .bottom-nav {
     } catch (_) {}
   }
 
-  /* Universal Drop-Down + Native OS Notification (Customer & Admin) */
+  /* Clean Title-Case Customer Name Formatter (e.g. "purushottam" -> "Purushottam") */
+  function formatCustomerName(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return "";
+    if (s.indexOf("@") !== -1) {
+      s = s.split("@")[0].replace(/[._-]+/g, " ").replace(/\d+$/g, "").trim();
+    }
+    return s.replace(/\s+/g, " ").split(" ").filter(Boolean).map(function (w) {
+      return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    }).join(" ");
+  }
+
+  /* Formatted Cancellation / Rejection Notification for Customers */
+  function buildCustomerCancelNotification(orderObj, isUtrReject) {
+    var reason = String((orderObj && orderObj.adminNote) || "").trim();
+    var lines = ["Sorry for the inconvenience 😔"];
+    if (isUtrReject) {
+      lines.push("Your payment UTR for order " + (orderObj.orderId || "") + " was rejected.");
+    } else {
+      lines.push("Your order " + (orderObj.orderId || "") + " has been cancelled.");
+    }
+    if (reason) {
+      lines.push("Reason: " + reason);
+    }
+    return {
+      title: isUtrReject ? "Payment Rejected 😔" : "Order Cancelled 😔",
+      body: lines.join("\n")
+    };
+  }
+
+  /* Universal Drop-Down + Capacitor LocalNotifications + Web OS Notification */
+  var WELCOME_NOTIF_KEY = "pv_welcome_notified_v2";
   var orderSnapshots = {};
   initialOrders.forEach(function (o) {
-    if (o.orderId) orderSnapshots[o.orderId] = { status: mapStatus(o.status), note: o.adminNote || "" };
+    if (o.orderId) {
+      var p = o.payment || parsePaymentMeta(o.notes || "", o.total || 0).payment;
+      orderSnapshots[o.orderId] = {
+        status: mapStatus(o.status),
+        note: o.adminNote || "",
+        payStatus: (p && p.status) || "pending"
+      };
+    }
   });
 
+  function getCapacitorLocalNotifs() {
+    try {
+      return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications) || null;
+    } catch (_) { return null; }
+  }
+
   function sendOsNotification(title, body, targetTab) {
+    // 1. Native Android Notification via Capacitor LocalNotifications (when running inside APK)
+    var capNotifs = getCapacitorLocalNotifs();
+    if (capNotifs && typeof capNotifs.schedule === "function") {
+      try {
+        capNotifs.schedule({
+          notifications: [{
+            id: Math.floor(100000 + Math.random() * 899999),
+            title: title || "Paradoverse",
+            body: body || "",
+            schedule: { at: new Date(Date.now() + 150) },
+            extra: { tab: targetTab || "orders" }
+          }]
+        }).catch(function () {});
+        return;
+      } catch (_) {}
+    }
+    // 2. Web Notification API / Service Worker Notification (PWA & Browser)
     try {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       var opts = {
@@ -4491,28 +4612,69 @@ html.pv-app-mode .bottom-nav {
     } catch (_) {}
   }
 
-  function pvNotify(title, body, targetTab) {
+  function pvNotify(title, body, targetTab, tone, iconEmoji) {
     playNotifChime();
     var bar = document.getElementById("adminOrderNotif");
     var titleEl = document.getElementById("adminNotifTitle");
     var subEl = document.getElementById("adminNotifSub");
+    var iconEl = document.getElementById("adminNotifIcon");
     var viewBtn = document.getElementById("adminNotifViewBtn");
-    if (titleEl) titleEl.textContent = title || "ParadoVerse Update";
+    if (titleEl) titleEl.textContent = title || "Paradoverse Update";
     if (subEl) subEl.textContent = body || "";
-    if (viewBtn) viewBtn.setAttribute("data-notif-tab", targetTab || "orders");
+    if (iconEl) {
+      iconEl.textContent = iconEmoji || (tone === "danger" ? "😔" : (tone === "info" ? "✨" : "🔔"));
+    }
+    if (viewBtn) {
+      viewBtn.setAttribute("data-notif-tab", targetTab || "orders");
+      viewBtn.className = "btn sm " + (tone === "danger" ? "danger" : (tone === "info" ? "" : "success"));
+    }
     if (bar) {
+      bar.classList.remove("notif-danger", "notif-info", "notif-success");
+      if (tone === "danger") bar.classList.add("notif-danger");
+      else if (tone === "info") bar.classList.add("notif-info");
+      else bar.classList.add("notif-success");
       bar.classList.add("show");
       clearTimeout(state.notifTimer);
-      state.notifTimer = setTimeout(function () { bar.classList.remove("show"); }, 7000);
+      state.notifTimer = setTimeout(function () { bar.classList.remove("show"); }, tone === "danger" ? 9500 : 7500);
     }
     sendOsNotification(title, body, targetTab);
   }
   window.pvNotify = pvNotify;
 
+  function triggerWelcomeNotificationIfNeeded(explicitName) {
+    if (state.isAdmin) return;
+    var rawName = explicitName || state.clientName || (state.user && (state.user.name || state.user.email)) || "";
+    var formatted = formatCustomerName(rawName);
+    var prev = "";
+    try { prev = localStorage.getItem(WELCOME_NOTIF_KEY) || ""; } catch (_) {}
+    if (formatted) {
+      var tag = "named:" + formatted.toLowerCase();
+      if (prev === tag) return;
+      try { localStorage.setItem(WELCOME_NOTIF_KEY, tag); } catch (_) {}
+      pvNotify(
+        "Hi " + formatted + ", Welcome to Paradoverse! 🎉",
+        "Welcome to Paradoverse! Explore Reels editing, VFX & promotion — or try a Free 30s Trial Edit. ✨",
+        "shop",
+        "success",
+        "👋"
+      );
+    } else if (!prev) {
+      try { localStorage.setItem(WELCOME_NOTIF_KEY, "guest"); } catch (_) {}
+      pvNotify(
+        "Welcome to Paradoverse! 🎉",
+        "Thanks for downloading Paradoverse! Sign in or set your name in My Account for live order alerts. ✨",
+        "shop",
+        "success",
+        "🎉"
+      );
+    }
+  }
+
   function triggerNewOrderNotification(orderObj) {
     if (!state.isAdmin) return;
-    var summary = (orderObj.clientName || "Customer") + " • " + (orderObj.total > 0 ? inr(orderObj.total) : "FREE Trial") + " (" + (orderObj.orderId || "") + ")";
-    pvNotify("New Order Received!", summary, "admin");
+    var custName = formatCustomerName(orderObj.clientName) || "Customer";
+    var summary = custName + " • " + (orderObj.total > 0 ? inr(orderObj.total) : "FREE Trial") + " (" + (orderObj.orderId || "") + ")";
+    pvNotify("New Order Received! 🔔", summary, "admin", "success", "🛒");
   }
 
   function updateNotifButtonsUI() {
@@ -4524,8 +4686,19 @@ html.pv-app-mode .bottom-nav {
   }
 
   function requestAppNotificationPermission() {
+    unlockNotifAudio();
+    var capNotifs = getCapacitorLocalNotifs();
+    if (capNotifs && typeof capNotifs.requestPermissions === "function") {
+      capNotifs.requestPermissions().then(function (res) {
+        var bar = document.getElementById("pvNotifPermBar");
+        if (bar) { bar.classList.remove("show"); setTimeout(function () { bar.hidden = true; }, 320); }
+        if (res && res.display === "granted") {
+          pvNotify("Paradoverse Alerts Enabled 🔔", "You will receive real-time order, status & delivery alerts.", state.isAdmin ? "admin" : "orders", "success", "🔔");
+        }
+      }).catch(function () {});
+    }
     if (!("Notification" in window)) {
-      showToast("In-app alerts are active");
+      showToast("In-app real-time alerts are active");
       return;
     }
     if (Notification.permission === "granted") {
@@ -4538,12 +4711,12 @@ html.pv-app-mode .bottom-nav {
       var bar = document.getElementById("pvNotifPermBar");
       if (bar) { bar.classList.remove("show"); setTimeout(function () { bar.hidden = true; }, 320); }
       if (perm === "granted") {
-        pvNotify("ParadoVerse Alerts Enabled", "You will receive live order status, delivery & update alerts.", state.isAdmin ? "admin" : "orders");
+        pvNotify("Paradoverse Alerts Enabled 🔔", "You will receive real-time order, status & delivery alerts.", state.isAdmin ? "admin" : "orders", "success", "🔔");
       } else {
-        showToast("In-app alerts remain active");
+        showToast("In-app real-time alerts remain active");
       }
     }).catch(function () {
-      showToast("In-app alerts remain active");
+      showToast("In-app real-time alerts remain active");
     });
   }
 
@@ -4774,7 +4947,8 @@ html.pv-app-mode .bottom-nav {
   function refreshAppHomeHeader() {
     var hi = document.getElementById("appGreetName");
     if (hi) {
-      var nm = state.isAdmin ? "Manas" : (state.clientName ? state.clientName.split(" ")[0] : (state.user && state.user.email ? emailPrefix(state.user.email) : "Creator"));
+      var rawNm = state.isAdmin ? "Manas" : (state.clientName || (state.user && (state.user.name || state.user.email)) || "Creator");
+      var nm = formatCustomerName(rawNm).split(" ")[0] || "Creator";
       hi.textContent = "Hey, " + nm + " 👋";
     }
     var lbl = document.getElementById("appActiveOrdersLabel");
@@ -5079,9 +5253,122 @@ html.pv-app-mode .bottom-nav {
     }
   }
 
+  /* Real-Time Appwrite WebSocket Subscription (Instant <1s Notifications for Admin & Customer) */
+  var rtSocket = null;
+  var rtReconnectTimer = null;
+  var rtBackoffMs = 3000;
+
+  function handleRealtimeOrderEvent(events, payload) {
+    if (!payload || !payload.orderId) return;
+    var norm = normalizeDoc(payload);
+    var isDelete = events.some(function (ev) { return ev.indexOf(".delete") !== -1; });
+    var isCreate = events.some(function (ev) { return ev.indexOf(".create") !== -1; });
+
+    if (isDelete) {
+      state.orders = (state.orders || []).filter(function (o) { return o.orderId !== norm.orderId; });
+      safeWrite(SHARED_ORDERS_KEY, state.orders);
+      renderCustomerOrders();
+      renderAdminDashboard();
+      renderAccountView();
+      refreshAppHomeHeader();
+      return;
+    }
+
+    var existingIdx = (state.orders || []).findIndex(function (o) { return o.orderId === norm.orderId; });
+    var isRelevant = state.isAdmin || existingIdx !== -1 || (state.user && (norm.clientEmail || "").toLowerCase() === (state.user.email || "").toLowerCase());
+    if (!isRelevant) return;
+
+    var prevSnap = orderSnapshots[norm.orderId];
+    var newPay = norm.payment || parsePaymentMeta(norm.notes || "", norm.total).payment;
+    var newPayStatus = (newPay && newPay.status) || "pending";
+
+    if (existingIdx !== -1) state.orders[existingIdx] = norm;
+    else state.orders.unshift(norm);
+    state.orders.sort(function (a, b) { return Date.parse(b.createdAt || 0) - Date.parse(a.createdAt || 0); });
+    safeWrite(SHARED_ORDERS_KEY, state.orders);
+    state.cloudOnline = true;
+    renderCustomerOrders();
+    renderAdminDashboard();
+    renderAccountView();
+    refreshAppHomeHeader();
+
+    // Notify Admin on new order, customer cancellation, or UTR submission
+    if (state.isAdmin) {
+      if ((isCreate || !seenOrderIds[norm.orderId]) && !prevSnap) {
+        seenOrderIds[norm.orderId] = true;
+        orderSnapshots[norm.orderId] = { status: norm.status, note: norm.adminNote || "", payStatus: newPayStatus };
+        triggerNewOrderNotification(norm);
+        return;
+      }
+      if (prevSnap && prevSnap.status !== norm.status && norm.status === "Cancelled") {
+        var refTxt = "";
+        if (newPay && newPay.paidAmount > 0) {
+          refTxt = " • Refund " + inr(newPay.paidAmount) + " Pending" + (newPay.refundUpi ? " (" + newPay.refundUpi + ")" : "");
+        }
+        pvNotify("Order Cancelled by Customer 😔", norm.orderId + " (" + (formatCustomerName(norm.clientName) || "Customer") + ") cancelled" + refTxt, "admin", "danger", "😔");
+      } else if (prevSnap && prevSnap.payStatus !== "submitted" && newPayStatus === "submitted") {
+        pvNotify("UPI UTR Submitted 💳", norm.orderId + " (" + (formatCustomerName(norm.clientName) || "Customer") + ") submitted UTR: " + (newPay.utr || ""), "admin", "info", "💳");
+      }
+    } else if (prevSnap) {
+      // Notify Customer on Admin cancellation, UTR rejection, status update, or note
+      if (prevSnap.status !== norm.status && norm.status === "Cancelled") {
+        var cMsg = buildCustomerCancelNotification(norm, false);
+        pvNotify(cMsg.title, cMsg.body, "orders", "danger", "😔");
+      } else if (prevSnap.payStatus !== "rejected" && newPayStatus === "rejected") {
+        var rMsg = buildCustomerCancelNotification(norm, true);
+        pvNotify(rMsg.title, rMsg.body, "orders", "danger", "😔");
+      } else if (prevSnap.status !== norm.status) {
+        var stTone = norm.status.indexOf("Done") === 0 ? "success" : "info";
+        var stEmoji = norm.status.indexOf("Done") === 0 ? "🎉" : "✅";
+        pvNotify("Order Status: " + norm.status, "Your order " + norm.orderId + " is now " + norm.status + "." + (norm.adminNote ? "\nNote: " + norm.adminNote : ""), "orders", stTone, stEmoji);
+      } else if ((norm.adminNote || "") && prevSnap.note !== (norm.adminNote || "")) {
+        pvNotify("New Update on " + norm.orderId + " 💬", norm.adminNote, "orders", "info", "💬");
+      }
+    }
+
+    seenOrderIds[norm.orderId] = true;
+    orderSnapshots[norm.orderId] = { status: norm.status, note: norm.adminNote || "", payStatus: newPayStatus };
+  }
+
+  function connectAppwriteRealtime() {
+    if (typeof WebSocket === "undefined") return;
+    if (rtSocket && (rtSocket.readyState === WebSocket.OPEN || rtSocket.readyState === WebSocket.CONNECTING)) return;
+    clearTimeout(rtReconnectTimer);
+    try {
+      var wsBase = APPWRITE.endpoint.replace(/^http/i, "ws");
+      var channel = "databases." + APPWRITE.databaseId + ".collections." + APPWRITE.collectionId + ".documents";
+      var wsUrl = wsBase + "/realtime?project=" + encodeURIComponent(APPWRITE.projectId) + "&channels[]=" + encodeURIComponent(channel);
+      rtSocket = new WebSocket(wsUrl);
+      rtSocket.onopen = function () {
+        rtBackoffMs = 3000;
+        state.cloudOnline = true;
+      };
+      rtSocket.onmessage = function (evt) {
+        try {
+          var msg = JSON.parse(evt.data);
+          if (msg && msg.type === "event" && msg.data && msg.data.payload) {
+            handleRealtimeOrderEvent(Array.isArray(msg.data.events) ? msg.data.events : [], msg.data.payload);
+          }
+        } catch (_) {}
+      };
+      rtSocket.onerror = function () {
+        try { if (rtSocket) rtSocket.close(); } catch (_) {}
+      };
+      rtSocket.onclose = function () {
+        rtSocket = null;
+        clearTimeout(rtReconnectTimer);
+        rtReconnectTimer = setTimeout(function () {
+          rtBackoffMs = Math.min(30000, rtBackoffMs * 2);
+          if (navigator.onLine !== false) connectAppwriteRealtime();
+        }, rtBackoffMs);
+      };
+    } catch (_) {}
+  }
+
   function startLiveOrderPolling() {
+    connectAppwriteRealtime();
     if (state.pollTimer) clearInterval(state.pollTimer);
-    var intervalMs = state.isAdmin ? 10000 : 20000;
+    var intervalMs = state.isAdmin ? 8000 : 15000;
     state.pollTimer = setInterval(function () {
       if (document.visibilityState === "visible" && (state.isAdmin || (state.orders && state.orders.length > 0) || isLoggedInWithEmail())) {
         syncOrdersFromCloud(false, true);
@@ -5242,7 +5529,7 @@ html.pv-app-mode .bottom-nav {
 
   function closeAllOverlays() {
     state.trialMode = false;
-    ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "orderDetailBackdrop"].forEach(function (id) {
+    ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "adminCancelBackdrop", "orderDetailBackdrop"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
     });
@@ -5494,10 +5781,12 @@ html.pv-app-mode .bottom-nav {
     submitBtn.disabled = false;
     renderCheckoutTeamChips();
 
-    orderSnapshots[orderRecord.orderId] = { status: orderRecord.status, note: "" };
+    orderSnapshots[orderRecord.orderId] = { status: orderRecord.status, note: "", payStatus: (orderRecord.payment && orderRecord.payment.status) || "pending" };
     if (isFreeTrial) {
       if (state.isAdmin) triggerNewOrderNotification(orderRecord);
-      else pvNotify("Order Saved (" + orderRecord.orderId + ")", "Your Free Trial Edit request has been received.", "orders");
+      else pvNotify("Order Saved (" + orderRecord.orderId + ") 🎉", "Your Free Trial Edit request has been received.", "orders", "success", "🎉");
+    } else if (!state.isAdmin && state.clientName) {
+      triggerWelcomeNotificationIfNeeded(state.clientName);
     }
 
     if (isFreeTrial) {
@@ -5847,20 +6136,33 @@ html.pv-app-mode .bottom-nav {
     localList.forEach(function (o) { map[o.orderId] = o; });
     var newlyArrived = [];
 
+    var changedForUser = [];
     try {
-      var res = await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents", "GET");
+      var docsPath = "/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents";
+      var qStr = "?queries[]=" + encodeURIComponent(JSON.stringify({ method: "orderDesc", attribute: "$createdAt" })) + "&queries[]=" + encodeURIComponent(JSON.stringify({ method: "limit", values: [100] }));
+      var res = null;
+      try {
+        res = await awFetch(docsPath + qStr, "GET");
+      } catch (_) {
+        res = await awFetch(docsPath, "GET");
+      }
       if (res && Array.isArray(res.documents)) {
         state.cloudOnline = true;
-        var changedForUser = [];
         res.documents.forEach(function (d) {
           var norm = normalizeDoc(d);
           var prevSnap = orderSnapshots[norm.orderId];
+          var normPay = norm.payment || parsePaymentMeta(norm.notes || "", norm.total).payment;
+          var normPayStatus = (normPay && normPay.status) || "pending";
           var isRelevant = state.isAdmin || map[norm.orderId] || (state.user && (norm.clientEmail || "").toLowerCase() === (state.user.email || "").toLowerCase());
           if (state.isAdmin && notifyIfNew && !seenOrderIds[norm.orderId]) {
             newlyArrived.push(norm);
           } else if (notifyIfNew && isRelevant && prevSnap) {
             if (prevSnap.status !== norm.status) {
               changedForUser.push({ type: "status", order: norm });
+            } else if (state.isAdmin && prevSnap.payStatus !== "submitted" && normPayStatus === "submitted") {
+              changedForUser.push({ type: "utr_submitted", order: norm });
+            } else if (!state.isAdmin && prevSnap.payStatus !== "rejected" && normPayStatus === "rejected") {
+              changedForUser.push({ type: "utr_rejected", order: norm });
             } else if ((norm.adminNote || "") && prevSnap.note !== (norm.adminNote || "")) {
               changedForUser.push({ type: "note", order: norm });
             }
@@ -5868,7 +6170,7 @@ html.pv-app-mode .bottom-nav {
           seenOrderIds[norm.orderId] = true;
           if (isRelevant) {
             map[norm.orderId] = norm;
-            orderSnapshots[norm.orderId] = { status: norm.status, note: norm.adminNote || "" };
+            orderSnapshots[norm.orderId] = { status: norm.status, note: norm.adminNote || "", payStatus: normPayStatus };
           }
         });
       }
@@ -5885,7 +6187,7 @@ html.pv-app-mode .bottom-nav {
 
     if (newlyArrived.length > 0 && state.isAdmin) {
       triggerNewOrderNotification(newlyArrived[0]);
-    } else if (typeof changedForUser !== "undefined" && changedForUser.length > 0) {
+    } else if (changedForUser.length > 0) {
       var chg = changedForUser[0];
       if (chg.type === "status") {
         if (state.isAdmin && chg.order.status === "Cancelled") {
@@ -5895,13 +6197,23 @@ html.pv-app-mode .bottom-nav {
             if (cPay.refundStatus === "auto_refunded") refTxt = " • Auto-Refunded " + inr(cPay.paidAmount) + " ✓";
             else if (cPay.refundStatus === "pending") refTxt = " • Refund " + inr(cPay.paidAmount) + " Pending" + (cPay.refundUpi ? " (" + cPay.refundUpi + ")" : "");
           }
-          try { if (typeof playAlertTone === "function") playAlertTone(); } catch (_) {}
-          pvNotify("Order Cancelled by Customer", chg.order.orderId + " (" + chg.order.clientName + ") cancelled" + refTxt, "admin");
+          pvNotify("Order Cancelled by Customer 😔", chg.order.orderId + " (" + (formatCustomerName(chg.order.clientName) || "Customer") + ") cancelled" + refTxt, "admin", "danger", "😔");
+        } else if (!state.isAdmin && chg.order.status === "Cancelled") {
+          var cFmt = buildCustomerCancelNotification(chg.order, false);
+          pvNotify(cFmt.title, cFmt.body, "orders", "danger", "😔");
         } else if (!state.isAdmin) {
-          pvNotify("Order Status: " + chg.order.status, "Your order " + chg.order.orderId + " is now " + chg.order.status + ".", "orders");
+          var tone = chg.order.status.indexOf("Done") === 0 ? "success" : "info";
+          var emj = chg.order.status.indexOf("Done") === 0 ? "🎉" : "✅";
+          pvNotify("Order Status: " + chg.order.status, "Your order " + chg.order.orderId + " is now " + chg.order.status + "." + (chg.order.adminNote ? "\nNote: " + chg.order.adminNote : ""), "orders", tone, emj);
         }
+      } else if (chg.type === "utr_submitted" && state.isAdmin) {
+        var sPay = chg.order.payment || parsePaymentMeta(chg.order.notes || "", chg.order.total).payment;
+        pvNotify("UPI UTR Submitted 💳", chg.order.orderId + " (" + (formatCustomerName(chg.order.clientName) || "Customer") + ") submitted UTR: " + (sPay.utr || ""), "admin", "info", "💳");
+      } else if (chg.type === "utr_rejected" && !state.isAdmin) {
+        var rFmt = buildCustomerCancelNotification(chg.order, true);
+        pvNotify(rFmt.title, rFmt.body, "orders", "danger", "😔");
       } else if (chg.type === "note" && !state.isAdmin) {
-        pvNotify("New Update on " + chg.order.orderId, chg.order.adminNote, "orders");
+        pvNotify("New Update on " + chg.order.orderId + " 💬", chg.order.adminNote, "orders", "info", "💬");
       }
     } else if (showMsg) {
       showToast(state.cloudOnline ? "Synced live from Appwrite Cloud" : "Showing saved orders");
@@ -6043,8 +6355,83 @@ html.pv-app-mode .bottom-nav {
         return;
       } catch (_) {}
     }
-    orderSnapshots[orderId] = { status: "Cancelled", note: ord.adminNote || "" };
-    pvNotify("Order Cancelled", "Order " + orderId + " has been cancelled.", "orders");
+    var cPay2 = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
+    orderSnapshots[orderId] = { status: "Cancelled", note: ord.adminNote || "", payStatus: (cPay2 && cPay2.status) || "pending" };
+    var selfCancel = buildCustomerCancelNotification(ord, false);
+    pvNotify(selfCancel.title, selfCancel.body, "orders", "danger", "😔");
+  }
+
+  function updateAdmCancelPreview() {
+    var box = document.getElementById("admCancelPreviewBox");
+    var inp = document.getElementById("admCancelReasonInput");
+    if (!box) return;
+    var mockOrd = { orderId: state.pendingAdminCancelId || "PV-000000", adminNote: inp ? inp.value.trim() : "" };
+    var fmt = buildCustomerCancelNotification(mockOrd, state.pendingAdminCancelMode === "reject_utr");
+    box.textContent = fmt.title + "\n" + fmt.body;
+  }
+
+  function openAdminCancelModal(orderId, mode) {
+    var ord = state.orders.find(function (o) { return o.orderId === orderId; });
+    if (!ord) return;
+    state.pendingAdminCancelId = orderId;
+    state.pendingAdminCancelMode = mode || "cancel";
+    var titleEl = document.getElementById("admCancelModalTitle");
+    if (titleEl) titleEl.textContent = mode === "reject_utr" ? "Reject UTR & Notify Customer" : "Cancel Order & Notify Customer";
+    document.getElementById("admCancelOrderIdLabel").textContent = orderId;
+    var inp = document.getElementById("admCancelReasonInput");
+    if (inp) {
+      inp.value = ord.adminNote || "";
+      inp.placeholder = mode === "reject_utr"
+        ? "e.g. UTR not found in our UPI statement, please re-check..."
+        : "e.g. Footage link inaccessible, or project requirements unavailable...";
+    }
+    updateAdmCancelPreview();
+    openOverlay("adminCancelBackdrop");
+    if (inp) setTimeout(function () { inp.focus(); }, 120);
+  }
+
+  async function confirmAdminCancelReject() {
+    var orderId = state.pendingAdminCancelId;
+    var mode = state.pendingAdminCancelMode || "cancel";
+    if (!orderId) return;
+    var ord = state.orders.find(function (o) { return o.orderId === orderId; });
+    if (!ord) { closeAllOverlays(); return; }
+    var reason = (document.getElementById("admCancelReasonInput").value || "").trim();
+    closeAllOverlays();
+    state.pendingAdminCancelId = "";
+
+    if (mode === "reject_utr") {
+      var pay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
+      pay.status = "rejected";
+      pay.paidAmount = 0;
+      pay.claimedAmount = 0;
+      pay.balance = ord.total;
+      pay.utr = "";
+      pay.paidAt = "";
+      pay.refundStatus = "";
+      ord.payment = pay;
+      if (reason) ord.adminNote = reason;
+      orderSnapshots[orderId] = { status: mapStatus(ord.status), note: ord.adminNote || "", payStatus: "rejected" };
+      safeWrite(SHARED_ORDERS_KEY, state.orders);
+      renderCustomerOrders();
+      renderAdminDashboard();
+      if (ord.cloudDocId) {
+        try {
+          await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + ord.cloudDocId, "PATCH", {
+            data: { adminNote: ord.adminNote || "", notes: serializeOrderNotes(ord.notes, ord.payment) }
+          });
+          showToast("UTR rejected & customer notified (" + orderId + ")");
+          return;
+        } catch (_) {}
+      }
+      showToast("UTR rejected (" + orderId + ")");
+    } else {
+      var patchData = { status: "Cancelled" };
+      if (reason) patchData.adminNote = reason;
+      var curPay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
+      orderSnapshots[orderId] = { status: "Cancelled", note: reason || ord.adminNote || "", payStatus: (curPay && curPay.status) || "pending" };
+      await adminUpdateOrder(orderId, patchData);
+    }
   }
 
 
@@ -6478,10 +6865,28 @@ html.pv-app-mode .bottom-nav {
     if (stChip) { var sv = stChip.getAttribute("data-style"); var si = state.styles.indexOf(sv); if (si === -1) state.styles.push(sv); else state.styles.splice(si, 1); stChip.classList.toggle("active", si === -1); return; }
 
     var admSt = e.target.closest("[data-adm-st]");
-    if (admSt) { adminUpdateOrder(admSt.getAttribute("data-oid"), { status: admSt.getAttribute("data-adm-st") }); return; }
+    if (admSt) {
+      var newSt = admSt.getAttribute("data-adm-st");
+      var targetOid = admSt.getAttribute("data-oid");
+      if (newSt === "Cancelled") {
+        openAdminCancelModal(targetOid, "cancel");
+      } else {
+        adminUpdateOrder(targetOid, { status: newSt });
+      }
+      return;
+    }
 
     var admPay = e.target.closest("[data-adm-pay]");
-    if (admPay) { adminUpdatePaymentStatus(admPay.getAttribute("data-oid"), admPay.getAttribute("data-adm-pay")); return; }
+    if (admPay) {
+      var pAct = admPay.getAttribute("data-adm-pay");
+      var pOid = admPay.getAttribute("data-oid");
+      if (pAct === "rejected") {
+        openAdminCancelModal(pOid, "reject_utr");
+      } else {
+        adminUpdatePaymentStatus(pOid, pAct);
+      }
+      return;
+    }
 
     var payOidBtn = e.target.closest("[data-pay-oid]");
     if (payOidBtn) {
@@ -6604,8 +7009,12 @@ html.pv-app-mode .bottom-nav {
   document.getElementById("appStoryBundlesBtn").addEventListener("click", function () { switchTab("bundles"); });
   document.getElementById("keepOrderBtn").addEventListener("click", closeAllOverlays);
   document.getElementById("confirmCancelOrderBtn").addEventListener("click", confirmCustomerCancelOrder);
+  document.getElementById("closeAdmCancelBtn").addEventListener("click", closeAllOverlays);
+  document.getElementById("admCancelKeepBtn").addEventListener("click", closeAllOverlays);
+  document.getElementById("admCancelConfirmBtn").addEventListener("click", confirmAdminCancelReject);
+  document.getElementById("admCancelReasonInput").addEventListener("input", updateAdmCancelPreview);
 
-  ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "orderDetailBackdrop"].forEach(function (id) {
+  ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "adminCancelBackdrop", "orderDetailBackdrop"].forEach(function (id) {
     document.getElementById(id).addEventListener("click", function (e) {
       if (e.target.id === id) {
         if (id === "checkoutBackdrop" && triggerPostCheckoutLoginIfNeeded()) return;
@@ -6704,12 +7113,14 @@ html.pv-app-mode .bottom-nav {
   document.getElementById("accLogoutBtn").addEventListener("click", performSignOut);
   document.getElementById("accProfileForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    state.clientName = document.getElementById("accEditName").value.trim();
+    state.clientName = formatCustomerName(document.getElementById("accEditName").value.trim());
     state.clientPhone = document.getElementById("accEditPhone").value.trim();
     state.clientEmail = document.getElementById("accEditEmail").value.trim();
     saveClientState();
     renderAccountView();
+    refreshAppHomeHeader();
     showToast("Account details saved");
+    if (state.clientName) triggerWelcomeNotificationIfNeeded(state.clientName);
   });
 
   var otpInputs = Array.prototype.slice.call(document.querySelectorAll(".otp-digit"));
@@ -6773,11 +7184,13 @@ html.pv-app-mode .bottom-nav {
       renderAuthUI();
       closeAllOverlays();
       if (state.isAdmin) {
-        showToast("Admin verified! Live alerts active");
+        showToast("Admin verified! Real-time order alerts active");
         switchTab("admin");
+        startLiveOrderPolling();
       } else {
         showToast("Signed in as " + state.user.email);
         syncOrdersFromCloud(false, false);
+        triggerWelcomeNotificationIfNeeded(state.clientName || state.user.name || state.user.email);
       }
     } catch (err) {
       m2.textContent = err.message || "Invalid or expired OTP."; m2.className = "msg-box show error";
@@ -6814,9 +7227,26 @@ html.pv-app-mode .bottom-nav {
       }
     });
   }
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") {
+      connectAppwriteRealtime();
+      if (state.isAdmin || (state.orders && state.orders.length > 0) || isLoggedInWithEmail()) {
+        syncOrdersFromCloud(false, true);
+      }
+    }
+  });
+  window.addEventListener("online", function () {
+    connectAppwriteRealtime();
+    if (state.isAdmin || (state.orders && state.orders.length > 0) || isLoggedInWithEmail()) {
+      syncOrdersFromCloud(false, true);
+    }
+  });
+  setTimeout(function () {
+    triggerWelcomeNotificationIfNeeded();
+  }, 1200);
   setTimeout(function () {
     try {
-      if (document.documentElement.classList.contains("pv-app-mode") && "Notification" in window && Notification.permission === "default" && localStorage.getItem("pv_notif_dismissed") !== "1") {
+      if ("Notification" in window && Notification.permission === "default" && localStorage.getItem("pv_notif_dismissed") !== "1") {
         var bar = document.getElementById("pvNotifPermBar");
         if (bar) {
           bar.hidden = false;
