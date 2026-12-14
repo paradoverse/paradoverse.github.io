@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03060E">
-<link rel="icon" href="favicon.ico?v=11" sizes="any">
-<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=11">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=11">
-<link rel="shortcut icon" href="favicon.ico?v=11">
-<link rel="apple-touch-icon" href="icon-192.png?v=11">
-<link rel="manifest" href="manifest.json?v=11">
+<link rel="icon" href="favicon.ico?v=13" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png?v=13">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=13">
+<link rel="shortcut icon" href="favicon.ico?v=13">
+<link rel="apple-touch-icon" href="icon-192.png?v=13">
+<link rel="manifest" href="manifest.json?v=13">
 <link rel="canonical" href="https://paradoverse.github.io/">
 <title>Paradoverse | Video Editing, VFX &amp; Social Media Promotion Agency</title>
 <meta name="description" content="Paradoverse is a digital media agency for Instagram Reels editing, YouTube video editing, VFX, motion graphics, and song &amp; movie promotion. Order directly with live tracking or try a Free 30s Trial Edit.">
@@ -1738,6 +1738,307 @@ body {
   .pay-stat strong { font-size: 14px; }
 }
 
+/* === v13: Dual Experience — Website Mode vs Native App Mode === */
+#pvAppHome { display: none; }
+html.pv-app-mode #pvWebHero { display: none !important; }
+html.pv-app-mode #pvAppHome { display: grid; gap: 12px; margin-bottom: 14px; }
+html.pv-app-mode .trial-strip { display: none !important; }
+
+.web-trust-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.web-trust-item {
+  display: grid;
+  gap: 1px;
+}
+.web-trust-item strong {
+  font-family: Outfit, sans-serif;
+  font-size: 14px;
+  color: #7DD3FC;
+}
+.web-trust-item span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+@media (max-width: 640px) {
+  .web-trust-bar { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+}
+
+/* Native App Home Dashboard */
+.app-greet-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 15px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(13, 22, 42, 0.92));
+  border: 1px solid rgba(125, 211, 252, 0.34);
+}
+.app-greet-hi {
+  font-family: Outfit, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+.app-greet-sub {
+  font-size: 11.6px;
+  color: #BAE6FD;
+  margin-top: 2px;
+}
+.app-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  color: #E0F2FE;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.app-active-pill:active { transform: scale(0.96); }
+
+.app-story-rail {
+  display: flex;
+  gap: 11px;
+  overflow-x: auto;
+  padding: 2px 2px 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.app-story-rail::-webkit-scrollbar { display: none; }
+.app-story-item {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  color: #E2E8F0;
+  cursor: pointer;
+  flex-shrink: 0;
+  width: 62px;
+}
+.app-story-item:active .app-story-ring { transform: scale(0.92); }
+.app-story-ring {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(125, 211, 252, 0.36);
+  background: rgba(15, 23, 42, 0.86);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  transition: transform 0.14s ease, border-color 0.14s ease;
+}
+.app-story-item.active .app-story-ring {
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+}
+.app-story-lbl {
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #CBD5E1;
+  white-space: nowrap;
+}
+
+.app-banner-rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+.app-banner-rail::-webkit-scrollbar { display: none; }
+.app-banner-slide {
+  scroll-snap-align: start;
+  flex: 0 0 84%;
+  max-width: 310px;
+  padding: 13px 15px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  color: #fff;
+}
+.app-banner-slide:active { transform: scale(0.98); }
+.app-banner-slide.b-trial { background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(11, 19, 36, 0.92)); border-color: rgba(134, 239, 172, 0.4); }
+.app-banner-slide.b-vfx { background: linear-gradient(135deg, rgba(139, 92, 246, 0.26), rgba(11, 19, 36, 0.92)); border-color: rgba(196, 181, 253, 0.4); }
+.app-banner-slide.b-promo { background: linear-gradient(135deg, rgba(245, 158, 11, 0.24), rgba(11, 19, 36, 0.92)); border-color: rgba(253, 230, 138, 0.4); }
+
+/* === v13: Flipkart-Style Compact Order Rows & Full-Screen Order Detail Modal === */
+.fk-order-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 13px 15px;
+  border-radius: 22px;
+  background: rgba(13, 22, 42, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #F8FAFC;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.26);
+}
+.fk-order-row:hover {
+  border-color: rgba(125, 211, 252, 0.42);
+  background: rgba(17, 29, 54, 0.92);
+}
+.fk-order-row:active {
+  transform: scale(0.985);
+}
+.fk-order-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.fk-order-mid {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+.fk-order-title {
+  font-family: Outfit, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fk-order-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 11.8px;
+  color: var(--text-2);
+}
+.fk-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.fk-dot-Ordered { background: #F59E0B; }
+.fk-dot-Accepted { background: #38BDF8; }
+.fk-dot-Proceeding { background: #C084FC; }
+.fk-dot-Done { background: #4ADE80; }
+.fk-dot-Cancelled { background: #F87171; }
+.fk-order-sub {
+  font-size: 11.2px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fk-mini-flag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.fk-flag-warn { background: rgba(245, 158, 11, 0.18); color: #FDE68A; border: 1px solid rgba(245, 158, 11, 0.4); }
+.fk-flag-ok { background: rgba(48, 209, 88, 0.16); color: #BBF7D0; border: 1px solid rgba(134, 239, 172, 0.4); }
+.fk-order-chev {
+  font-size: 20px;
+  font-weight: 700;
+  color: #7DD3FC;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* Order Detail Full-Screen Sheet */
+#orderDetailBackdrop {
+  padding: 0 !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  background: rgba(3, 6, 14, 0.96);
+}
+#orderDetailBackdrop .modal-panel {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-radius: 0;
+  border: 0;
+  background: linear-gradient(180deg, #070D1D 0%, #03060E 100%);
+}
+#orderDetailBody {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 14px 112px;
+  display: flex;
+  justify-content: center;
+}
+.od-shell {
+  width: 100%;
+  max-width: 620px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.od-card {
+  padding: 14px 15px;
+  border-radius: 22px;
+  background: rgba(13, 22, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  display: grid;
+  gap: 10px;
+}
+.od-card-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #7DD3FC;
+}
+.od-kv {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.od-kv strong {
+  color: #fff;
+  text-align: right;
+}
+.od-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
 @media (max-width: 760px) {
   #checkoutBackdrop .panel-head { padding: 8px 14px; min-height: 46px; }
   #checkoutFormView {
@@ -2741,7 +3042,7 @@ html.pv-app-mode .bottom-nav {
 <body>
 <!-- Synced Lightweight Splash (Matches Android System Splash 1:1 on App & Website) -->
 <div id="pvSplashOverlay" aria-hidden="true">
-  <img class="pv-splash-logo" src="icon-512.png?v=11" alt="ParadoVerse" width="144" height="144" decoding="sync" fetchpriority="high">
+  <img class="pv-splash-logo" src="icon-512.png?v=13" alt="ParadoVerse" width="144" height="144" decoding="sync" fetchpriority="high">
 </div>
 <script>
 (function () {
@@ -2772,7 +3073,9 @@ html.pv-app-mode .bottom-nav {
   // Only treat a real browser-installed standalone window as the app.
   // An ordinary Android WebView/browser tab is not proof of installation.
   var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
-    || window.navigator.standalone === true;
+    || window.navigator.standalone === true
+    || /gonative|median/i.test(navigator.userAgent || "")
+    || (window.location.search || "").indexOf("mode=app") !== -1;
 
   if (isStandalone) {
     document.documentElement.classList.add("pv-app-mode");
@@ -2862,18 +3165,112 @@ html.pv-app-mode .bottom-nav {
 
   <!-- TAB 1: SHOP -->
   <section class="app-view active" id="view-shop" data-view="shop">
-    <div class="hero-compact">
-      <div class="hero-compact-left">
-        <div class="live-tag"><span class="pulse-dot"></span> Studio Live &bull; Instant In-App Ordering</div>
-        <h1>We create beyond limits.</h1>
-        <p>Pick video editing, VFX, or promotion services, place your order in-app with direct WhatsApp confirmation, and track live in My Orders (cancellable before Proceeding).</p>
+    <!-- WEBSITE MODE HERO (Shown in Browser / Desktop — Hidden in App Mode) -->
+    <div class="hero-compact" id="pvWebHero">
+      <div style="width:100%;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <div class="hero-compact-left">
+            <div class="live-tag"><span class="pulse-dot"></span> PARADOVERSE STUDIO &bull; VIDEO EDITING, VFX &amp; PROMOTION</div>
+            <h1>We turn raw footage into viral impact.</h1>
+            <p>India's creator-first digital media studio. Pick your editing, VFX, or social promotion package, pay a small 30% UPI advance, and track delivery live.</p>
+          </div>
+          <div class="hero-compact-right">
+            <button type="button" class="btn sm" id="heroQuickCheckoutBtn">Start an Order</button>
+            <button type="button" class="btn ghost sm" id="heroTrackOrdersBtn">Track Orders</button>
+            <a class="btn ghost sm" href="download.html">Get App</a>
+            <a class="btn ghost sm" href="https://hostyoursite.github.io/" target="_blank" rel="noopener noreferrer">App Box ↗</a>
+            <button type="button" class="btn success sm" id="pvInstallAppBtn" hidden>Install App</button>
+          </div>
+        </div>
+        <div class="web-trust-bar">
+          <div class="web-trust-item"><strong>24–48h</strong><span>Fast Reel Delivery</span></div>
+          <div class="web-trust-item"><strong>30% Min.</strong><span>Reasonable Advance</span></div>
+          <div class="web-trust-item"><strong>Free 30s</strong><span>Trial Edit Available</span></div>
+          <div class="web-trust-item"><strong>9+ Pages</strong><span>IG &amp; YT Promo Network</span></div>
+        </div>
       </div>
-      <div class="hero-compact-right">
-        <button type="button" class="btn sm" id="heroQuickCheckoutBtn">Checkout Now</button>
-        <button type="button" class="btn ghost sm" id="heroTrackOrdersBtn">Track Orders</button>
-        <a class="btn ghost sm" href="https://hostyoursite.github.io/" target="_blank" rel="noopener noreferrer">App Box ↗</a>
-        <button type="button" class="btn success sm" id="pvInstallAppBtn" hidden>Install App</button>
-        
+    </div>
+
+    <!-- NATIVE APP MODE HOME (Shown ONLY in Installed App / Median APK — Hidden in Browser Website) -->
+    <div id="pvAppHome">
+      <div class="app-greet-card">
+        <div style="min-width:0;">
+          <div class="app-greet-hi" id="appGreetName">Hey, Creator &#128075;</div>
+          <div class="app-greet-sub">Studio Open &bull; 24–48h Express Delivery</div>
+        </div>
+        <button type="button" class="app-active-pill" id="appQuickOrdersBtn">
+          <span class="pulse-dot" style="width:7px;height:7px;"></span>
+          <span id="appActiveOrdersLabel">My Orders</span>
+          <span>&rsaquo;</span>
+        </button>
+      </div>
+
+      <!-- Horizontal Quick-Category Story Rail -->
+      <div class="app-story-rail" aria-label="Quick Categories">
+        <button type="button" class="app-story-item active" data-app-cat="all">
+          <span class="app-story-ring" style="background:linear-gradient(135deg,rgba(14,165,233,0.3),rgba(15,23,42,0.9));">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          </span>
+          <span class="app-story-lbl">All</span>
+        </button>
+        <button type="button" class="app-story-item" data-app-cat="editing">
+          <span class="app-story-ring" style="background:linear-gradient(135deg,rgba(56,189,248,0.28),rgba(15,23,42,0.9));">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          </span>
+          <span class="app-story-lbl">Editing</span>
+        </button>
+        <button type="button" class="app-story-item" data-app-cat="vfx">
+          <span class="app-story-ring" style="background:linear-gradient(135deg,rgba(168,85,247,0.3),rgba(15,23,42,0.9));">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C084FC" stroke-width="2"><path d="M12 3l1.9 5.8L20 10l-5.2 3.4L16.5 20 12 16.5 7.5 20l1.7-6.6L4 10l6.1-1.2z"/></svg>
+          </span>
+          <span class="app-story-lbl">VFX</span>
+        </button>
+        <button type="button" class="app-story-item" data-app-cat="promo">
+          <span class="app-story-ring" style="background:linear-gradient(135deg,rgba(245,158,11,0.3),rgba(15,23,42,0.9));">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg>
+          </span>
+          <span class="app-story-lbl">Promo</span>
+        </button>
+        <button type="button" class="app-story-item" id="appStoryTrialBtn">
+          <span class="app-story-ring" style="background:linear-gradient(135deg,rgba(34,197,94,0.3),rgba(15,23,42,0.9));">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>
+          </span>
+          <span class="app-story-lbl">Free Trial</span>
+        </button>
+        <button type="button" class="app-story-item" id="appStoryBundlesBtn">
+          <span class="app-story-ring" style="background:linear-gradient(135deg,rgba(244,63,94,0.28),rgba(15,23,42,0.9));">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FB7185" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </span>
+          <span class="app-story-lbl">Bundles</span>
+        </button>
+      </div>
+
+      <!-- Swipeable App Spotlight Cards -->
+      <div class="app-banner-rail">
+        <button type="button" class="app-banner-slide b-trial" id="appBannerTrialBtn">
+          <div>
+            <div style="font-size:10.5px;font-weight:700;color:#86EFAC;text-transform:uppercase;letter-spacing:0.06em;">₹0 Advance</div>
+            <div style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;margin-top:2px;">Free 30s Trial Edit</div>
+            <div style="font-size:11.2px;color:#CBD5E1;margin-top:2px;">Test our editing quality first</div>
+          </div>
+          <span style="font-size:20px;color:#86EFAC;font-weight:700;">&rsaquo;</span>
+        </button>
+        <button type="button" class="app-banner-slide b-vfx" data-app-quick-order="plan-provfx">
+          <div>
+            <div style="font-size:10.5px;font-weight:700;color:#DDD6FE;text-transform:uppercase;letter-spacing:0.06em;">Most Popular</div>
+            <div style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;margin-top:2px;">Pro VFX &amp; Creator Pack</div>
+            <div style="font-size:11.2px;color:#CBD5E1;margin-top:2px;">Start with ₹750 advance</div>
+          </div>
+          <span style="font-size:20px;color:#DDD6FE;font-weight:700;">&rsaquo;</span>
+        </button>
+        <button type="button" class="app-banner-slide b-promo" data-app-quick-order="plan-wave">
+          <div>
+            <div style="font-size:10.5px;font-weight:700;color:#FDE68A;text-transform:uppercase;letter-spacing:0.06em;">9+ IG &amp; YT Pages</div>
+            <div style="font-family:Outfit,sans-serif;font-size:15px;font-weight:800;margin-top:2px;">Promotion Wave Bundle</div>
+            <div style="font-size:11.2px;color:#CBD5E1;margin-top:2px;">Boost your song or reel</div>
+          </div>
+          <span style="font-size:20px;color:#FDE68A;font-weight:700;">&rsaquo;</span>
+        </button>
       </div>
     </div>
 
@@ -3522,193 +3919,6 @@ html.pv-app-mode .bottom-nav {
           <button type="button" class="btn success full" id="confirmAdvanceBtn">Confirm Advance &amp; Open WhatsApp</button>
         </div>
 
-        <!-- SECTION 2: Wallets -->
-        <div class="pay-section">
-          <div class="pay-sec-head">
-            <span class="pay-sec-title">Wallets</span>
-            <span class="pay-gateway-tag" data-gw-badge>Razorpay Ready</span>
-          </div>
-          <div class="pay-group-card">
-            <button type="button" class="pay-row" data-gw-method="wallet" data-gw-label="Freecharge">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle">
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <circle cx="20" cy="20" r="20" fill="#ffffff"/>
-                    <path d="M12 13 L29 13 L24 20 L28 20 L16 30 L19 21 L12 21 Z" fill="#E65100"/>
-                  </svg>
-                </div>
-                <div class="pay-row-text"><span class="pay-row-name">Freecharge</span></div>
-              </div>
-              <span class="pay-row-chev">&rsaquo;</span>
-            </button>
-            <button type="button" class="pay-row" data-gw-method="wallet" data-gw-label="Mobikwik">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle" style="background:#0052CC;border-color:#2563EB;">
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <circle cx="20" cy="20" r="20" fill="#0052CC"/>
-                    <text x="20" y="25.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="900" fill="#ffffff">M</text>
-                  </svg>
-                </div>
-                <div class="pay-row-text"><span class="pay-row-name">Mobikwik</span></div>
-              </div>
-              <span class="pay-row-chev">&rsaquo;</span>
-            </button>
-            <button type="button" class="pay-row" data-gw-method="wallet" data-gw-label="Amazon Pay">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle">
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <circle cx="20" cy="20" r="20" fill="#ffffff"/>
-                    <text x="20" y="22" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="11" font-weight="900" fill="#1E293B">a pay</text>
-                    <path d="M11 26 Q20 31 29 25" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
-                </div>
-                <div class="pay-row-text"><span class="pay-row-name">Amazon Pay</span></div>
-              </div>
-              <span class="pay-row-chev">&rsaquo;</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- SECTION 3: Debit Card -->
-        <div class="pay-section">
-          <div class="pay-sec-head">
-            <span class="pay-sec-title">Debit Card</span>
-            <span class="pay-gateway-tag" data-gw-badge>Visa &bull; RuPay &bull; Mastercard</span>
-          </div>
-          <div class="pay-group-card">
-            <button type="button" class="pay-row" data-gw-method="card" data-gw-label="Debit Card">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle" style="background:#EFF6FF;">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
-                    <rect x="2" y="5" width="20" height="14" rx="2.5"/>
-                    <line x1="2" y1="10" x2="22" y2="10"/>
-                    <line x1="6" y1="15" x2="10" y2="15"/>
-                  </svg>
-                </div>
-                <div class="pay-row-text">
-                  <span class="pay-row-name">Add New Debit Card</span>
-                  <span class="pay-row-sub">Visa, Mastercard, RuPay</span>
-                </div>
-              </div>
-              <span class="pay-row-add">ADD</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- SECTION 4: Credit Card -->
-        <div class="pay-section">
-          <div class="pay-sec-head">
-            <span class="pay-sec-title">Credit Card</span>
-            <span class="pay-gateway-tag" data-gw-badge>Secured via Razorpay</span>
-          </div>
-          <div class="pay-group-card">
-            <button type="button" class="pay-row" data-gw-method="card" data-gw-label="Credit Card">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle" style="background:#FEF3C7;">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
-                    <rect x="2" y="5" width="20" height="14" rx="2.5"/>
-                    <line x1="2" y1="10" x2="22" y2="10"/>
-                    <circle cx="17" cy="15" r="1.5" fill="#D97706"/>
-                  </svg>
-                </div>
-                <div class="pay-row-text">
-                  <span class="pay-row-name">Add New Credit Card</span>
-                  <span class="pay-row-sub">Visa, Mastercard, RuPay, Amex</span>
-                </div>
-              </div>
-              <span class="pay-row-add">ADD</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- SECTION 5: Net banking -->
-        <div class="pay-section">
-          <div class="pay-sec-head">
-            <span class="pay-sec-title">Net banking</span>
-            <span class="pay-gateway-tag" data-gw-badge>All Major Indian Banks</span>
-          </div>
-          <div class="pay-group-card">
-            <button type="button" class="pay-row" data-gw-method="netbanking" data-gw-label="AXIS Bank">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle" style="background:#97144D;border-color:#BE185D;">
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <circle cx="20" cy="20" r="20" fill="#97144D"/>
-                    <polygon points="20,9 11,28 16,28 20,19 24,28 29,28" fill="#ffffff"/>
-                  </svg>
-                </div>
-                <div class="pay-row-text"><span class="pay-row-name">AXIS</span></div>
-              </div>
-              <span class="pay-row-chev">&rsaquo;</span>
-            </button>
-            <button type="button" class="pay-row" data-gw-method="netbanking" data-gw-label="HDFC Bank">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle">
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <circle cx="20" cy="20" r="20" fill="#ffffff"/>
-                    <rect x="9" y="9" width="22" height="22" fill="#ED232A"/>
-                    <rect x="13" y="13" width="14" height="14" fill="#ffffff"/>
-                    <rect x="16" y="16" width="8" height="8" fill="#004C8F"/>
-                    <rect x="18" y="8" width="4" height="24" fill="#ffffff" opacity="0.9"/>
-                    <rect x="8" y="18" width="24" height="4" fill="#ffffff" opacity="0.9"/>
-                    <rect x="16" y="16" width="8" height="8" fill="#004C8F"/>
-                  </svg>
-                </div>
-                <div class="pay-row-text"><span class="pay-row-name">HDFC</span></div>
-              </div>
-              <span class="pay-row-chev">&rsaquo;</span>
-            </button>
-            <button type="button" class="pay-row" data-gw-method="netbanking" data-gw-label="SBI">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle" style="background:#280071;border-color:#2563EB;">
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <circle cx="20" cy="20" r="20" fill="#1A73E8"/>
-                    <circle cx="20" cy="18" r="5" fill="#ffffff"/>
-                    <rect x="18.2" y="21" width="3.6" height="18" fill="#ffffff"/>
-                  </svg>
-                </div>
-                <div class="pay-row-text"><span class="pay-row-name">SBI</span></div>
-              </div>
-              <span class="pay-row-chev">&rsaquo;</span>
-            </button>
-            <button type="button" class="pay-row" data-gw-method="netbanking" data-gw-label="ICICI Bank">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle">
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <circle cx="20" cy="20" r="20" fill="#ffffff"/>
-                    <circle cx="20" cy="20" r="14" fill="#F37E20"/>
-                    <text x="20" y="26" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="19" font-weight="900" fill="#ffffff">i</text>
-                  </svg>
-                </div>
-                <div class="pay-row-text"><span class="pay-row-name">ICICI</span></div>
-              </div>
-              <span class="pay-row-chev">&rsaquo;</span>
-            </button>
-            <button type="button" class="pay-row" data-gw-method="netbanking" data-gw-label="KOTAK Bank">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle" style="background:#003874;border-color:#1D4ED8;">
-                  <svg viewBox="0 0 40 40" aria-hidden="true">
-                    <circle cx="20" cy="20" r="20" fill="#003874"/>
-                    <circle cx="15" cy="20" r="5.5" fill="none" stroke="#ffffff" stroke-width="2.6"/>
-                    <circle cx="25" cy="20" r="5.5" fill="none" stroke="#ffffff" stroke-width="2.6"/>
-                    <rect x="18.8" y="10" width="2.4" height="20" fill="#ED1C24"/>
-                  </svg>
-                </div>
-                <div class="pay-row-text"><span class="pay-row-name">KOTAK</span></div>
-              </div>
-              <span class="pay-row-chev">&rsaquo;</span>
-            </button>
-            <button type="button" class="pay-row" data-gw-method="netbanking" data-gw-label="More Banks">
-              <div class="pay-row-left">
-                <div class="pay-logo-circle" style="background:rgba(56,189,248,0.12);border-color:rgba(125,211,252,0.5);">
-                  <span style="font-size:22px;font-weight:700;color:#7DD3FC;line-height:1;">+</span>
-                </div>
-                <div class="pay-row-text"><span class="pay-row-name">More Banks</span></div>
-              </div>
-              <span class="pay-row-chev">&rsaquo;</span>
-            </button>
-          </div>
-        </div>
-
         <button type="button" class="divider-link" id="payLaterBtn" style="margin-top:4px;">Pay Later from My Orders</button>
       </div>
     </div>
@@ -3813,6 +4023,25 @@ html.pv-app-mode .bottom-nav {
 </div>
 
 
+<!-- Flipkart-Style Full-Screen Order Details Sheet (Customer & Admin) -->
+<div class="backdrop center" id="orderDetailBackdrop" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-label="Order Details">
+    <div class="panel-head" style="justify-content:flex-start;gap:12px;">
+      <button type="button" class="icon-btn" id="closeOrderDetailBtn" aria-label="Back to orders" style="width:36px;height:36px;">
+        <svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div style="min-width:0;flex:1;">
+        <h3 id="odHeaderTitle" style="font-size:15.5px;">Order Details</h3>
+        <div id="odHeaderSub" style="font-size:11.2px;color:var(--text-muted);">PV-000000</div>
+      </div>
+      <span class="status-pill status-Ordered" id="odHeaderStatus">Ordered</span>
+    </div>
+    <div class="panel-body" id="orderDetailBody">
+      <div class="od-shell" id="odContent"></div>
+    </div>
+  </div>
+</div>
+
 <!-- Cancel Order Confirmation Modal -->
 <div class="backdrop center" id="cancelOrderBackdrop" aria-hidden="true">
   <div class="modal-panel cancel-modal-panel" role="dialog" aria-modal="true" aria-label="Cancel Order">
@@ -3821,7 +4050,12 @@ html.pv-app-mode .bottom-nav {
       <button type="button" class="close-x" id="closeCancelModalBtn" aria-label="Close">&times;</button>
     </div>
     <div class="panel-body">
-      <p style="font-size:13.2px;color:var(--text-2);">Are you sure you want to cancel order <strong id="cancelOrderIdLabel" style="color:#7DD3FC;">PV-000000</strong>? Its status will immediately update to <strong>Cancelled</strong> in My Orders and the Admin Panel.</p>
+      <p style="font-size:13.2px;color:var(--text-2);">Are you sure you want to cancel order <strong id="cancelOrderIdLabel" style="color:#7DD3FC;">PV-000000</strong>? Its status will immediately update to <strong>Cancelled</strong> and notify the Paradoverse Admin.</p>
+      <div id="cancelRefundNotice" hidden style="padding:10px 12px;border-radius:14px;background:rgba(34,197,94,0.12);border:1px solid rgba(134,239,172,0.38);font-size:12px;color:#BBF7D0;line-height:1.4;"></div>
+      <label class="f-field" id="cancelRefundUpiWrap" hidden>
+        Your UPI ID for Advance Refund *
+        <input type="text" id="cancelRefundUpiInput" placeholder="e.g. yourname@okaxis or 9876543210@ybl">
+      </label>
       <label class="f-field">
         Reason (Optional)
         <input type="text" id="cancelReasonInput" placeholder="e.g. Changed plan, ordered by mistake...">
@@ -3873,9 +4107,7 @@ html.pv-app-mode .bottom-nav {
     upiId: "7079050010@axl",        // Live Direct UPI ID (0% fee)
     payeeName: "Paradoverse",
     advancePercent: 30,              // Reasonable 30% minimum advance
-    minAdvanceInr: 150,              // Minimum ₹150 advance for any paid order
-    razorpayKeyId: "",               // Paste your Razorpay Key ID (e.g. "rzp_live_XXXXXXXX") after KYC approval for in-app Card/Netbanking popup
-    razorpayPaymentLink: ""          // OR paste a Razorpay Payment Page URL (e.g. "https://rzp.io/l/paradoverse")
+    minAdvanceInr: 150               // Minimum ₹150 advance for any paid order
   };
 
   var APPWRITE = {
@@ -3944,8 +4176,8 @@ html.pv-app-mode .bottom-nav {
     var t = Math.max(0, Number(total || 0));
     var def = calcAdvanceBreakdown(t, PAYMENT_CONFIG.advancePercent);
     var basePay = t <= 0
-      ? { requiredAdvance: 0, paidAmount: 0, balance: 0, pct: 0, status: "free", utr: "", method: "FREE", paidAt: "" }
-      : { requiredAdvance: def.minAdvance, paidAmount: 0, balance: t, pct: PAYMENT_CONFIG.advancePercent, status: "pending", utr: "", method: "UPI", paidAt: "" };
+      ? { requiredAdvance: 0, paidAmount: 0, balance: 0, pct: 0, status: "free", utr: "", method: "FREE", paidAt: "", refundStatus: "", refundUpi: "", refundId: "" }
+      : { requiredAdvance: def.minAdvance, paidAmount: 0, balance: t, pct: PAYMENT_CONFIG.advancePercent, status: "pending", utr: "", method: "UPI", paidAt: "", refundStatus: "", refundUpi: "", refundId: "" };
     var m = txt.match(/\n?\[PV_PAY:(\{[^\]]*\})\]/);
     if (!m) return { cleanNotes: txt.trim(), payment: basePay };
     var clean = txt.replace(m[0], "").trim();
@@ -3964,7 +4196,10 @@ html.pv-app-mode .bottom-nav {
           status: st,
           utr: String(p.u || ""),
           method: String(p.m || "UPI"),
-          paidAt: String(p.at || "")
+          paidAt: String(p.at || ""),
+          refundStatus: String(p.rf || ""),
+          refundUpi: String(p.ru || ""),
+          refundId: String(p.ri || "")
         }
       };
     } catch (_) {
@@ -3984,6 +4219,9 @@ html.pv-app-mode .bottom-nav {
       m: payment.method || "UPI"
     };
     if (payment.paidAt) compact.at = payment.paidAt;
+    if (payment.refundStatus) compact.rf = payment.refundStatus;
+    if (payment.refundUpi) compact.ru = payment.refundUpi;
+    if (payment.refundId) compact.ri = payment.refundId;
     var tag = "[PV_PAY:" + JSON.stringify(compact) + "]";
     return base ? (base + "\n" + tag) : tag;
   }
@@ -4000,6 +4238,9 @@ html.pv-app-mode .bottom-nav {
     if (Number(total || 0) <= 0 || !pay || pay.status === "free") {
       return { cls: "pay-free", label: "Free Trial (₹0)" };
     }
+    if (pay.refundStatus === "auto_refunded") return { cls: "pay-verified", label: "Auto-Refunded ✓ (" + inr(pay.paidAmount) + ")" };
+    if (pay.refundStatus === "refunded") return { cls: "pay-verified", label: "Refunded ✓ (" + inr(pay.paidAmount) + ")" };
+    if (pay.refundStatus === "pending") return { cls: "pay-pending", label: "Refund Pending (" + inr(pay.paidAmount) + ")" };
     if (pay.status === "paid") return { cls: "pay-paid", label: "Paid in Full ✓" };
     if (pay.status === "verified") return { cls: "pay-verified", label: "Advance Verified ✓ (" + inr(pay.paidAmount) + ")" };
     if (pay.status === "submitted") return { cls: "pay-submitted", label: "Advance Submitted (" + inr(pay.paidAmount) + ")" };
@@ -4206,8 +4447,8 @@ html.pv-app-mode .bottom-nav {
       if (!("Notification" in window) || Notification.permission !== "granted") return;
       var opts = {
         body: body,
-        icon: "icon-192.png?v=11",
-        badge: "icon-192.png?v=11",
+        icon: "icon-192.png?v=13",
+        badge: "icon-192.png?v=13",
         vibrate: [100, 50, 100],
         data: { tab: targetTab || "orders" }
       };
@@ -4493,74 +4734,89 @@ html.pv-app-mode .bottom-nav {
     }).join("") + '</div>';
   }
 
+  function orderCategoryThumb(items) {
+    var first = (items && items[0] && items[0].name) ? items[0].name.toLowerCase() : "";
+    if (first.indexOf("trial") !== -1) {
+      return { bg: "linear-gradient(135deg,rgba(34,197,94,0.28),rgba(15,23,42,0.9))", svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>' };
+    }
+    if (first.indexOf("vfx") !== -1 || first.indexOf("motion") !== -1) {
+      return { bg: "linear-gradient(135deg,rgba(168,85,247,0.3),rgba(15,23,42,0.9))", svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C084FC" stroke-width="2"><path d="M12 3l1.9 5.8L20 10l-5.2 3.4L16.5 20 12 16.5 7.5 20l1.7-6.6L4 10l6.1-1.2z"/></svg>' };
+    }
+    if (first.indexOf("promo") !== -1 || first.indexOf("campaign") !== -1 || first.indexOf("wave") !== -1) {
+      return { bg: "linear-gradient(135deg,rgba(245,158,11,0.3),rgba(15,23,42,0.9))", svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a5 5 0 0 1 0 6"/></svg>' };
+    }
+    return { bg: "linear-gradient(135deg,rgba(14,165,233,0.3),rgba(15,23,42,0.9))", svg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>' };
+  }
+
+  function refreshAppHomeHeader() {
+    var hi = document.getElementById("appGreetName");
+    if (hi) {
+      var nm = state.isAdmin ? "Manas" : (state.clientName ? state.clientName.split(" ")[0] : (state.user && state.user.email ? emailPrefix(state.user.email) : "Creator"));
+      hi.textContent = "Hey, " + nm + " 👋";
+    }
+    var lbl = document.getElementById("appActiveOrdersLabel");
+    if (lbl) {
+      var activeCount = (state.orders || []).filter(function (o) {
+        var s = mapStatus(o.status);
+        return s === "Ordered" || s === "Accepted" || s === "Proceeding";
+      }).length;
+      lbl.textContent = activeCount > 0 ? (activeCount + " Active") : "My Orders";
+    }
+  }
+
   function renderCustomerOrders() {
     var list = state.orders || [];
     document.getElementById("topOrdersBadge").textContent = String(list.length);
     var bOrd = document.getElementById("bottomOrdersBadge");
     if (bOrd) { bOrd.textContent = String(list.length); bOrd.hidden = list.length === 0; }
+    refreshAppHomeHeader();
+
     var container = document.getElementById("ordersContainer");
     if (!container) return;
 
     if (list.length === 0) {
-      container.innerHTML = '<div class="order-card" style="text-align:center;padding:34px 18px;"><strong style="font-size:16px;">No orders placed yet</strong><div style="font-size:13px;color:var(--text-2);">Place your first order from the Shop tab and track it live from Ordered to Done 👍.</div><div><button type="button" class="btn sm" id="emptyGoShopBtn" data-tab="shop">Browse Services</button></div></div>';
+      container.innerHTML = '<div class="order-card" style="text-align:center;padding:34px 18px;"><strong style="font-size:16px;">No orders placed yet</strong><div style="font-size:13px;color:var(--text-2);">Place your first order from the Shop tab and tap any order to track it live.</div><div><button type="button" class="btn sm" id="emptyGoShopBtn" data-tab="shop">Browse Services</button></div></div>';
       return;
     }
 
-    container.innerHTML = list.map(function (ord, idx) {
+    container.innerHTML = list.map(function (ord) {
       var st = mapStatus(ord.status);
-      var canCancel = st === "Ordered" || st === "Accepted";
-      var canDownloadReceipt = st === "Accepted" || st === "Proceeding" || st === "Done 👍";
-      var receiptHintHtml = st === "Ordered"
-        ? '<span class="receipt-lock-note">Receipt available only after order is Accepted</span>'
-        : (st === "Cancelled" ? '<span class="receipt-lock-note" style="color:#FCA5A5;">Receipt unavailable for cancelled orders</span>' : '');
-      var cancelAreaHtml = canCancel
-        ? '<button type="button" class="btn danger sm" data-cancel-oid="' + esc(ord.orderId) + '">Cancel Order</button>'
-        : (st === "Proceeding" ? '<span class="cancel-lock-note">Cannot cancel during Proceeding</span>' : '');
-      var itemsStr = (ord.items || []).map(function (i) { return esc(i.name) + (i.qty > 1 ? " × " + i.qty : ""); }).join(" • ");
+      var stKey = statusCssKey(st);
+      var items = ord.items || [];
+      var primaryTitle = items.length ? items[0].name : "Custom Order";
+      if (items.length > 1) primaryTitle += " +" + (items.length - 1) + " more";
       var dateStr = ord.createdAt ? new Date(ord.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
-      var waHelpUrl = buildInquiryWaUrl(ord);
-      var mailHelpUrl = buildInquiryMailUrl(ord);
+      var thumb = orderCategoryThumb(items);
+      var pay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
+      var flagHtml = "";
+      if (ord.total > 0 && st !== "Cancelled" && pay.status === "pending") {
+        flagHtml = '<span class="fk-mini-flag fk-flag-warn">Pay Advance</span>';
+      } else if (st === "Cancelled" && pay.refundStatus === "pending") {
+        flagHtml = '<span class="fk-mini-flag fk-flag-warn">Refund Pending</span>';
+      } else if (pay.refundStatus === "refunded") {
+        flagHtml = '<span class="fk-mini-flag fk-flag-ok">Refunded ✓</span>';
+      }
       return (
-        '<div class="order-card">' +
-          '<div class="order-head"><div><div class="order-id">' + esc(ord.orderId) + '</div><div class="order-date">' + esc(dateStr) + ' &bull; ' + esc(ord.format || "") + ' &bull; ' + esc(ord.priority || "") + '</div></div><span class="status-pill status-' + esc(statusCssKey(st)) + '">' + esc(st) + '</span></div>' +
-          renderTracker(st) +
-          '<div class="order-items-box"><span>' + itemsStr + '</span><strong style="color:#7DD3FC;">' + (ord.total > 0 ? inr(ord.total) : "FREE Trial") + '</strong></div>' +
-          (function () {
-            if (ord.total <= 0) return '';
-            var pay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
-            var pm = paymentStatusMeta(pay, ord.total);
-            var isPending = pay.status === "pending" && st !== "Cancelled";
-            var extraInfo = pay.paidAmount > 0
-              ? '<span style="color:var(--text-2);font-size:11.4px;">Balance: <strong>' + inr(pay.balance) + '</strong>' + (pay.utr ? ' &bull; UTR: ' + esc(pay.utr) : '') + '</span>'
-              : '<span style="color:var(--text-2);font-size:11.4px;">Pay 30% advance to confirm &amp; send on WhatsApp</span>';
-            return '<div class="order-pay-strip">' +
-              '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">' +
-                '<span class="pay-badge ' + pm.cls + '">' + esc(pm.label) + '</span>' +
-                extraInfo +
-              '</div>' +
-              (isPending ? '<button type="button" class="btn success sm" data-pay-oid="' + esc(ord.orderId) + '">Pay Advance (' + inr(pay.requiredAdvance) + ')</button>' : '') +
-            '</div>';
-          })() +
-          (ord.adminNote ? '<div class="order-admin-note"><strong>Team Update:</strong> ' + esc(ord.adminNote) + '</div>' : '') +
-          '<div class="order-contact-strip">' +
-            '<span class="order-contact-title">For more information, contact us:</span>' +
-            '<div class="order-contact-btns">' +
-              '<a class="btn wa sm" href="' + esc(waHelpUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>' +
-              '<a class="btn ig sm" href="' + esc(BUSINESS_IG_URL) + '" target="_blank" rel="noopener noreferrer">Instagram</a>' +
-              '<a class="btn mail sm" href="' + esc(mailHelpUrl) + '" target="_blank" rel="noopener noreferrer">Email</a>' +
+        '<button type="button" class="fk-order-row" data-open-detail="' + esc(ord.orderId) + '" data-detail-role="customer">' +
+          '<div class="fk-order-thumb" style="background:' + thumb.bg + ';">' + thumb.svg + '</div>' +
+          '<div class="fk-order-mid">' +
+            '<div class="fk-order-title">' + esc(primaryTitle) + '</div>' +
+            '<div class="fk-order-meta">' +
+              '<span class="fk-status-dot fk-dot-' + esc(stKey) + '"></span>' +
+              '<strong>' + esc(st) + '</strong>' +
+              '<span>&bull; ' + esc(dateStr) + '</span>' +
+              flagHtml +
             '</div>' +
+            '<div class="fk-order-sub">' + esc(ord.orderId) + ' &bull; Tap for amount &amp; full details</div>' +
           '</div>' +
-          '<div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:space-between;align-items:center;">' +
-            '<div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">' +
-              '<button type="button" class="btn ghost sm" data-reorder-idx="' + idx + '">Reorder</button>' +
-              '<button type="button" class="btn ghost sm" data-receipt-idx="' + idx + '"' + (canDownloadReceipt ? '' : ' disabled title="Available after order is accepted"') + '>Download Receipt</button>' +
-              receiptHintHtml +
-            '</div>' +
-            cancelAreaHtml +
-          '</div>' +
-        '</div>'
+          '<span class="fk-order-chev">&rsaquo;</span>' +
+        '</button>'
       );
     }).join("");
+
+    if (state.openDetailOrderId && state.openDetailRole === "customer") {
+      renderOrderDetailModal(state.openDetailOrderId, "customer");
+    }
   }
 
   function renderAdminDashboard() {
@@ -4594,57 +4850,194 @@ html.pv-app-mode .bottom-nav {
     var grid = document.getElementById("adminOrdersGrid");
     if (!grid) return;
     if (!filtered.length) {
-      grid.innerHTML = '<div class="order-card" style="text-align:center;padding:34px;color:var(--text-2);">No orders match this filter. New customer orders placed from the Shop tab will appear here.</div>';
+      grid.innerHTML = '<div class="order-card" style="text-align:center;padding:34px;color:var(--text-2);">No orders match this filter. New customer orders will appear here.</div>';
       return;
     }
 
     grid.innerHTML = filtered.map(function (o) {
       var curSt = mapStatus(o.status);
+      var stKey = statusCssKey(curSt);
+      var items = o.items || [];
+      var primaryTitle = items.length ? items[0].name : "Custom Order";
+      if (items.length > 1) primaryTitle += " +" + (items.length - 1) + " more";
       var dateStr = o.createdAt ? new Date(o.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
-      var itemsHtml = (o.items || []).map(function (i) { return esc(i.name) + " × " + i.qty + " (" + inr(i.price * i.qty) + ")"; }).join("<br>");
-      var stButtons = STATUSES.map(function (st) {
-        var cls = curSt === st ? ("active-" + statusCssKey(st)) : "";
-        return '<button type="button" class="st-btn ' + cls + '" data-adm-st="' + esc(st) + '" data-oid="' + esc(o.orderId) + '">' + esc(st) + '</button>';
-      }).join("");
-      var cleanPhone = (o.clientContact && o.clientContact !== "Not provided") ? o.clientContact.replace(/[^\d]/g, "") : "";
-      var waLink = cleanPhone ? "https://wa.me/" + (cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone) : "";
+      var thumb = orderCategoryThumb(items);
+      var pay = o.payment || parsePaymentMeta(o.notes || "", o.total).payment;
+      var flagHtml = "";
+      if (curSt === "Cancelled" && pay.refundStatus === "pending") {
+        flagHtml = '<span class="fk-mini-flag fk-flag-warn">Refund Pending</span>';
+      } else if (o.total > 0 && curSt !== "Cancelled" && pay.status === "submitted") {
+        flagHtml = '<span class="fk-mini-flag fk-flag-ok">Verify UTR</span>';
+      } else if (o.total > 0 && curSt !== "Cancelled" && pay.status === "pending") {
+        flagHtml = '<span class="fk-mini-flag fk-flag-warn">Advance Unpaid</span>';
+      }
 
       return (
-        '<article class="order-card">' +
-          '<div class="order-head"><div><div class="order-id">' + esc(o.orderId) + '</div><div class="order-date">' + esc(dateStr) + ' &bull; Desk: ' + esc(o.assignedDesk || "Any") + '</div></div><strong style="font-family:Outfit,sans-serif;font-size:18px;">' + (o.total > 0 ? inr(o.total) : "FREE Trial") + '</strong></div>' +
-          '<div class="admin-details-grid">' +
-            '<div class="d-box"><strong>Customer</strong><div>' + esc(o.clientName) + '<br>' + esc(o.clientContact) + (o.clientEmail ? '<br>' + esc(o.clientEmail) : '') + '</div></div>' +
-            '<div class="d-box"><strong>Services</strong><div>' + (itemsHtml || "Custom") + '</div></div>' +
-            '<div class="d-box"><strong>Project Specs</strong><div>' + esc(o.format) + ' &bull; ' + esc(o.duration) + ' &bull; ' + esc(o.priority) + (o.styles ? '<br>' + esc(o.styles) : '') + (o.promoChannels ? '<br>Pages: ' + esc(o.promoChannels) : '') + (o.footageLink ? '<br><a href="' + esc(o.footageLink) + '" target="_blank" rel="noopener noreferrer" style="color:#7DD3FC;text-decoration:underline;">Open Footage Link ↗</a>' : '') + (o.notes ? '<br>Notes: ' + esc(o.notes) : '') + '</div></div>' +
-            (function () {
-              var pay = o.payment || parsePaymentMeta(o.notes || "", o.total).payment;
-              var pm = paymentStatusMeta(pay, o.total);
-              var payLines = '<span class="pay-badge ' + pm.cls + '">' + esc(pm.label) + '</span>';
-              if (o.total > 0) {
-                payLines += '<br>Advance: ' + inr(pay.paidAmount || 0) + ' / Min ' + inr(pay.requiredAdvance);
-                payLines += '<br>Balance: ' + inr(pay.balance);
-                if (pay.utr) payLines += '<br>UTR: <strong style="color:#BAE6FD;">' + esc(pay.utr) + '</strong>';
-              }
-              return '<div class="d-box"><strong>Payment</strong><div>' + payLines + '</div></div>';
-            })() +
-          '</div>' +
-          '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;"><span style="font-size:11.5px;color:var(--text-muted);">Status:</span>' + stButtons +
-            (o.total > 0 ? ' <button type="button" class="st-btn" data-adm-pay="verified" data-oid="' + esc(o.orderId) + '" style="border-color:rgba(134,239,172,0.5);color:#BBF7D0;">Verify Advance ✓</button><button type="button" class="st-btn" data-adm-pay="paid" data-oid="' + esc(o.orderId) + '" style="border-color:rgba(56,189,248,0.5);color:#BAE6FD;">Mark Full Paid</button>' : '') +
-          '</div>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">' +
-            '<input type="text" class="note-in" data-adm-note-oid="' + esc(o.orderId) + '" value="' + esc(o.adminNote || "") + '" placeholder="Send status note or final Google Drive delivery link to customer...">' +
-            '<button type="button" class="btn sm" data-adm-save-note="' + esc(o.orderId) + '">Send Update</button>' +
-          '</div>' +
-          '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.08);">' +
-            '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-              (waLink ? '<a class="btn ghost sm" href="' + esc(waLink) + '" target="_blank" rel="noopener noreferrer">WhatsApp Client</a>' : '') +
-              '<button type="button" class="btn ghost sm" data-adm-copy="' + esc(o.orderId) + '">Copy Info</button>' +
+        '<button type="button" class="fk-order-row" data-open-detail="' + esc(o.orderId) + '" data-detail-role="admin">' +
+          '<div class="fk-order-thumb" style="background:' + thumb.bg + ';">' + thumb.svg + '</div>' +
+          '<div class="fk-order-mid">' +
+            '<div class="fk-order-title">' + esc(o.clientName) + ' &bull; ' + esc(primaryTitle) + '</div>' +
+            '<div class="fk-order-meta">' +
+              '<span class="fk-status-dot fk-dot-' + esc(stKey) + '"></span>' +
+              '<strong>' + esc(curSt) + '</strong>' +
+              '<span>&bull; ' + esc(dateStr) + '</span>' +
+              flagHtml +
             '</div>' +
-            '<button type="button" class="btn danger sm" data-adm-del="' + esc(o.orderId) + '">Delete</button>' +
+            '<div class="fk-order-sub">' + esc(o.orderId) + ' &bull; Desk: ' + esc(o.assignedDesk || "Any") + ' &bull; Tap to manage</div>' +
           '</div>' +
-        '</article>'
+          '<span class="fk-order-chev">&rsaquo;</span>' +
+        '</button>'
       );
     }).join("");
+
+    if (state.openDetailOrderId && state.openDetailRole === "admin") {
+      renderOrderDetailModal(state.openDetailOrderId, "admin");
+    }
+  }
+
+  function openOrderDetailModal(orderId, role) {
+    state.openDetailOrderId = orderId;
+    state.openDetailRole = role === "admin" ? "admin" : "customer";
+    renderOrderDetailModal(orderId, state.openDetailRole);
+    var body = document.getElementById("orderDetailBody");
+    if (body) body.scrollTop = 0;
+    openOverlay("orderDetailBackdrop");
+  }
+
+  function renderOrderDetailModal(orderId, role) {
+    var ordIdx = (state.orders || []).findIndex(function (x) { return x.orderId === orderId; });
+    if (ordIdx === -1) { closeAllOverlays(); state.openDetailOrderId = ""; return; }
+    var ord = state.orders[ordIdx];
+    var st = mapStatus(ord.status);
+    var stKey = statusCssKey(st);
+    var dateStr = ord.createdAt ? new Date(ord.createdAt).toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+    var pay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
+    var pm = paymentStatusMeta(pay, ord.total);
+
+    document.getElementById("odHeaderTitle").textContent = role === "admin" ? ("Manage Order • " + ord.clientName) : "Order Details";
+    document.getElementById("odHeaderSub").textContent = ord.orderId + " • " + dateStr;
+    var stPill = document.getElementById("odHeaderStatus");
+    stPill.className = "status-pill status-" + stKey;
+    stPill.textContent = st;
+
+    var itemsRows = (ord.items || []).map(function (i) {
+      return '<div class="od-kv"><span>' + esc(i.name) + (i.qty > 1 ? " × " + i.qty : "") + '</span><strong>' + (i.price > 0 ? inr(i.price * i.qty) : "FREE") + '</strong></div>';
+    }).join("");
+
+    var specsHtml =
+      '<div class="od-card">' +
+        '<div class="od-card-title">Project Specifications</div>' +
+        '<div class="od-kv"><span>Format</span><strong>' + esc(ord.format || "—") + '</strong></div>' +
+        '<div class="od-kv"><span>Duration</span><strong>' + esc(ord.duration || "—") + '</strong></div>' +
+        '<div class="od-kv"><span>Delivery Speed</span><strong>' + esc(ord.priority || "—") + '</strong></div>' +
+        '<div class="od-kv"><span>Assigned Desk</span><strong>' + esc(ord.assignedDesk || "Any Available") + '</strong></div>' +
+        (ord.styles ? '<div class="od-kv"><span>Style</span><strong>' + esc(ord.styles) + '</strong></div>' : '') +
+        (ord.promoChannels ? '<div class="od-kv"><span>Promo Pages</span><strong>' + esc(ord.promoChannels) + '</strong></div>' : '') +
+        (ord.footageLink ? '<div class="od-kv"><span>Footage Link</span><a href="' + esc(ord.footageLink) + '" target="_blank" rel="noopener noreferrer" style="color:#7DD3FC;font-weight:700;">Open Link ↗</a></div>' : '') +
+        (ord.notes ? '<div class="od-kv"><span>Notes</span><strong>' + esc(ord.notes) + '</strong></div>' : '') +
+      '</div>';
+
+    var content = document.getElementById("odContent");
+    if (role === "admin") {
+      var stButtons = STATUSES.map(function (sOpt) {
+        var cls = st === sOpt ? ("active-" + statusCssKey(sOpt)) : "";
+        return '<button type="button" class="st-btn ' + cls + '" data-adm-st="' + esc(sOpt) + '" data-oid="' + esc(ord.orderId) + '">' + esc(sOpt) + '</button>';
+      }).join("");
+      var cleanPhone = (ord.clientContact && ord.clientContact !== "Not provided") ? ord.clientContact.replace(/[^\d]/g, "") : "";
+      var waClientLink = cleanPhone ? "https://wa.me/" + (cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone) : "";
+      var payControls = "";
+      if (ord.total > 0) {
+        payControls += '<button type="button" class="btn ghost sm" data-adm-pay="verified" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(134,239,172,0.5);color:#BBF7D0;">Verify Advance ✓</button>';
+        payControls += '<button type="button" class="btn ghost sm" data-adm-pay="paid" data-oid="' + esc(ord.orderId) + '" style="border-color:rgba(56,189,248,0.5);color:#BAE6FD;">Mark Full Paid</button>';
+        if (st === "Cancelled" && pay.paidAmount > 0 && pay.refundStatus !== "refunded") {
+          if (pay.refundUpi) {
+            var refUpiUrl = "upi://pay?pa=" + encodeURIComponent(pay.refundUpi) + "&pn=" + encodeURIComponent(ord.clientName || "Customer") + "&am=" + encodeURIComponent(Number(pay.paidAmount).toFixed(2)) + "&cu=INR&tn=" + encodeURIComponent("Paradoverse Refund " + ord.orderId);
+            payControls += '<a class="btn warn sm" href="' + esc(refUpiUrl) + '" style="text-decoration:none;">Pay Refund ' + inr(pay.paidAmount) + ' via UPI</a>';
+          }
+          payControls += '<button type="button" class="btn success sm" data-adm-pay="refunded" data-oid="' + esc(ord.orderId) + '">Mark Refunded ✓</button>';
+        }
+      }
+
+      content.innerHTML =
+        '<div class="od-card">' +
+          '<div class="od-card-title">Customer Details</div>' +
+          '<div class="od-kv"><span>Name</span><strong>' + esc(ord.clientName) + '</strong></div>' +
+          '<div class="od-kv"><span>Phone</span><strong>' + esc(ord.clientContact || "Not provided") + '</strong></div>' +
+          '<div class="od-kv"><span>Email</span><strong>' + esc(ord.clientEmail || "Guest") + '</strong></div>' +
+          (waClientLink ? '<a class="btn wa sm" href="' + esc(waClientLink) + '" target="_blank" rel="noopener noreferrer" style="width:fit-content;">WhatsApp Client</a>' : '') +
+        '</div>' +
+        '<div class="od-card">' +
+          '<div class="od-card-title">Update Order Status</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + stButtons + '</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-top:4px;">' +
+            '<input type="text" class="note-in" data-adm-note-oid="' + esc(ord.orderId) + '" value="' + esc(ord.adminNote || "") + '" placeholder="Send status update or Google Drive delivery link...">' +
+            '<button type="button" class="btn sm" data-adm-save-note="' + esc(ord.orderId) + '">Send Update</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="od-card">' +
+          '<div class="od-card-title">Amount &amp; Payment</div>' +
+          itemsRows +
+          '<div class="od-divider"></div>' +
+          '<div class="od-kv"><span>Total Amount</span><strong style="color:#7DD3FC;font-size:16px;">' + (ord.total > 0 ? inr(ord.total) : "FREE Trial") + '</strong></div>' +
+          (ord.total > 0
+            ? '<div class="od-kv"><span>Payment Status</span><span class="pay-badge ' + pm.cls + '">' + esc(pm.label) + '</span></div>' +
+              '<div class="od-kv"><span>Advance Paid</span><strong style="color:#86EFAC;">' + inr(pay.paidAmount || 0) + ' (Min ' + inr(pay.requiredAdvance) + ')</strong></div>' +
+              '<div class="od-kv"><span>Remaining Balance</span><strong style="color:#FDE68A;">' + inr(pay.balance) + '</strong></div>' +
+              (pay.utr ? '<div class="od-kv"><span>UPI UTR / Ref</span><strong style="color:#BAE6FD;">' + esc(pay.utr) + '</strong></div>' : '') +
+              (pay.refundUpi ? '<div class="od-kv"><span>Customer Refund UPI</span><strong style="color:#FDE68A;">' + esc(pay.refundUpi) + '</strong></div>' : '') +
+              '<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;">' + payControls + '</div>'
+            : '') +
+        '</div>' +
+        specsHtml +
+        '<div class="od-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">' +
+          '<button type="button" class="btn ghost sm" data-adm-copy="' + esc(ord.orderId) + '">Copy Full Order Info</button>' +
+          '<button type="button" class="btn danger sm" data-adm-del="' + esc(ord.orderId) + '">Delete Order</button>' +
+        '</div>';
+    } else {
+      var canCancel = st === "Ordered" || st === "Accepted";
+      var canDownloadReceipt = st === "Accepted" || st === "Proceeding" || st === "Done 👍";
+      var waHelpUrl = buildInquiryWaUrl(ord);
+      var mailHelpUrl = buildInquiryMailUrl(ord);
+      var payNowBtn = (ord.total > 0 && st !== "Cancelled" && pay.status === "pending")
+        ? '<button type="button" class="btn success full" data-pay-oid="' + esc(ord.orderId) + '" style="margin-top:4px;">Pay Minimum Advance (' + inr(pay.requiredAdvance) + ') &amp; Confirm on WhatsApp</button>'
+        : '';
+
+      content.innerHTML =
+        '<div class="od-card">' +
+          '<div class="od-card-title">Live Order Status</div>' +
+          renderTracker(st) +
+          (ord.adminNote ? '<div class="order-admin-note"><strong>Team Update:</strong> ' + esc(ord.adminNote) + '</div>' : '') +
+        '</div>' +
+        '<div class="od-card">' +
+          '<div class="od-card-title">Price &amp; Payment Breakdown</div>' +
+          itemsRows +
+          '<div class="od-divider"></div>' +
+          '<div class="od-kv"><span>Total Amount</span><strong style="color:#7DD3FC;font-size:16px;">' + (ord.total > 0 ? inr(ord.total) : "FREE Trial") + '</strong></div>' +
+          (ord.total > 0
+            ? '<div class="od-kv"><span>Payment Status</span><span class="pay-badge ' + pm.cls + '">' + esc(pm.label) + '</span></div>' +
+              '<div class="od-kv"><span>Advance Paid</span><strong style="color:#86EFAC;">' + inr(pay.paidAmount || 0) + '</strong></div>' +
+              '<div class="od-kv"><span>Balance on Delivery</span><strong style="color:#FDE68A;">' + inr(pay.balance) + '</strong></div>' +
+              (pay.utr ? '<div class="od-kv"><span>UPI UTR / Ref</span><strong style="color:#BAE6FD;">' + esc(pay.utr) + '</strong></div>' : '') +
+              (pay.refundUpi ? '<div class="od-kv"><span>Refund UPI ID</span><strong style="color:#FDE68A;">' + esc(pay.refundUpi) + '</strong></div>' : '') +
+              payNowBtn
+            : '') +
+        '</div>' +
+        specsHtml +
+        '<div class="od-card">' +
+          '<div class="od-card-title">Actions &amp; Support</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
+            '<button type="button" class="btn ghost sm" data-receipt-idx="' + ordIdx + '"' + (canDownloadReceipt ? '' : ' disabled title="Available after Accepted"') + '>Download Receipt</button>' +
+            '<button type="button" class="btn ghost sm" data-reorder-idx="' + ordIdx + '">Reorder</button>' +
+            (canCancel ? '<button type="button" class="btn danger sm" data-cancel-oid="' + esc(ord.orderId) + '">Cancel Order</button>' : (st === "Proceeding" ? '<span class="cancel-lock-note">Cannot cancel during Proceeding</span>' : '')) +
+          '</div>' +
+          '<div class="od-divider"></div>' +
+          '<div class="order-contact-btns">' +
+            '<a class="btn wa sm" href="' + esc(waHelpUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp Support</a>' +
+            '<a class="btn ig sm" href="' + esc(BUSINESS_IG_URL) + '" target="_blank" rel="noopener noreferrer">Instagram</a>' +
+            '<a class="btn mail sm" href="' + esc(mailHelpUrl) + '" target="_blank" rel="noopener noreferrer">Email</a>' +
+          '</div>' +
+        '</div>';
+    }
   }
 
   function startLiveOrderPolling() {
@@ -4803,13 +5196,14 @@ html.pv-app-mode .bottom-nav {
     renderCustomerOrders();
     renderAdminDashboard();
     renderAccountView();
+    refreshAppHomeHeader();
     renderAuthUI();
     if (window.pvRefreshStack) window.pvRefreshStack();
   }
 
   function closeAllOverlays() {
     state.trialMode = false;
-    ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop"].forEach(function (id) {
+    ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "orderDetailBackdrop"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
     });
@@ -5183,71 +5577,6 @@ html.pv-app-mode .bottom-nav {
       };
     }
 
-    var hasGw = Boolean(String(PAYMENT_CONFIG.razorpayKeyId || "").trim() || String(PAYMENT_CONFIG.razorpayPaymentLink || "").trim());
-    document.querySelectorAll("[data-gw-badge]").forEach(function (el) {
-      el.style.color = hasGw ? "#86EFAC" : "var(--text-muted)";
-    });
-  }
-
-  function loadRazorpaySdk(cb) {
-    if (window.Razorpay) { cb(true); return; }
-    var s = document.createElement("script");
-    s.src = "https://checkout.razorpay.com/v1/checkout.js";
-    s.onload = function () { cb(Boolean(window.Razorpay)); };
-    s.onerror = function () { cb(false); };
-    document.head.appendChild(s);
-  }
-
-  function launchCardGatewayCheckout(methodType, methodLabel) {
-    var ord = state.pendingPaymentOrder;
-    if (!ord) return;
-    var br = calcAdvanceBreakdown(ord.total, state.selectedPayPct || PAYMENT_CONFIG.advancePercent);
-    var keyId = String(PAYMENT_CONFIG.razorpayKeyId || "").trim();
-    var payLink = String(PAYMENT_CONFIG.razorpayPaymentLink || "").trim();
-    state.selectedPayMethod = methodLabel || methodType || "Card/Netbanking";
-
-    if (keyId) {
-      showToast("Opening Razorpay (" + (methodLabel || "Secure Checkout") + ")...");
-      loadRazorpaySdk(function (ok) {
-        if (!ok) {
-          showToast("Could not load Razorpay. Please use UPI above.");
-          return;
-        }
-        var rzp = new window.Razorpay({
-          key: keyId,
-          amount: Math.round(br.advance * 100),
-          currency: "INR",
-          name: PAYMENT_CONFIG.payeeName || "Paradoverse",
-          description: "Advance Payment • Order " + ord.orderId,
-          prefill: {
-            name: ord.clientName || "",
-            email: (ord.clientEmail && ord.clientEmail !== "Guest") ? ord.clientEmail : "",
-            contact: (ord.clientContact && ord.clientContact !== "Not provided") ? ord.clientContact : ""
-          },
-          notes: { order_id: ord.orderId, advance_pct: String(br.pct) + "%", preferred_method: methodLabel || methodType || "" },
-          theme: { color: "#0EA5E9" },
-          handler: function (response) {
-            var pid = (response && response.razorpay_payment_id) ? response.razorpay_payment_id : "";
-            if (pid) {
-              document.getElementById("payUtrInput").value = pid;
-              confirmAdvancePayment(methodLabel || "Razorpay");
-            }
-          }
-        });
-        rzp.open();
-      });
-      return;
-    }
-
-    if (payLink) {
-      window.open(payLink, "_blank", "noopener,noreferrer");
-      showToast("Complete " + inr(br.advance) + " on Razorpay, then paste Payment ID above.");
-      return;
-    }
-
-    showToast((methodLabel || "Card / Netbanking") + " activates soon — use UPI above for instant 0% fee!");
-    var upiSec = document.getElementById("paySectionUpi");
-    if (upiSec && upiSec.scrollIntoView) upiSec.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function openPaymentStepForOrder(orderRecord) {
@@ -5395,6 +5724,8 @@ html.pv-app-mode .bottom-nav {
       pay.paidAmount = ord.total;
       pay.balance = 0;
       pay.pct = 100;
+    } else if (newStatus === "refunded") {
+      pay.refundStatus = "refunded";
     }
     ord.payment = pay;
     safeWrite(SHARED_ORDERS_KEY, state.orders);
@@ -5452,6 +5783,7 @@ html.pv-app-mode .bottom-nav {
     renderCustomerOrders();
     renderAdminDashboard();
     renderAccountView();
+    refreshAppHomeHeader();
 
     if (newlyArrived.length > 0 && state.isAdmin) {
       triggerNewOrderNotification(newlyArrived[0]);
@@ -5459,7 +5791,14 @@ html.pv-app-mode .bottom-nav {
       var chg = changedForUser[0];
       if (chg.type === "status") {
         if (state.isAdmin && chg.order.status === "Cancelled") {
-          pvNotify("Order Cancelled by Customer", chg.order.orderId + " (" + chg.order.clientName + ") was cancelled.", "admin");
+          var cPay = chg.order.payment || parsePaymentMeta(chg.order.notes || "", chg.order.total).payment;
+          var refTxt = "";
+          if (cPay && cPay.paidAmount > 0) {
+            if (cPay.refundStatus === "auto_refunded") refTxt = " • Auto-Refunded " + inr(cPay.paidAmount) + " ✓";
+            else if (cPay.refundStatus === "pending") refTxt = " • Refund " + inr(cPay.paidAmount) + " Pending" + (cPay.refundUpi ? " (" + cPay.refundUpi + ")" : "");
+          }
+          try { if (typeof playAlertTone === "function") playAlertTone(); } catch (_) {}
+          pvNotify("Order Cancelled by Customer", chg.order.orderId + " (" + chg.order.clientName + ") cancelled" + refTxt, "admin");
         } else if (!state.isAdmin) {
           pvNotify("Order Status: " + chg.order.status, "Your order " + chg.order.orderId + " is now " + chg.order.status + ".", "orders");
         }
@@ -5492,6 +5831,7 @@ html.pv-app-mode .bottom-nav {
     renderCustomerOrders();
     renderAdminDashboard();
     renderAccountView();
+    refreshAppHomeHeader();
     if (ord.cloudDocId) {
       try {
         await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + ord.cloudDocId, "PATCH", { data: patch });
@@ -5513,6 +5853,7 @@ html.pv-app-mode .bottom-nav {
     renderCustomerOrders();
     renderAdminDashboard();
     renderAccountView();
+    refreshAppHomeHeader();
     showToast("Deleted " + orderId);
   }
 
@@ -5527,6 +5868,24 @@ html.pv-app-mode .bottom-nav {
     state.pendingCancelOrderId = orderId;
     document.getElementById("cancelOrderIdLabel").textContent = orderId;
     document.getElementById("cancelReasonInput").value = "";
+
+    var pay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
+    var noticeEl = document.getElementById("cancelRefundNotice");
+    var upiWrap = document.getElementById("cancelRefundUpiWrap");
+    var upiInput = document.getElementById("cancelRefundUpiInput");
+    if (upiInput) upiInput.value = (pay && pay.refundUpi) ? pay.refundUpi : "";
+
+    if (ord.total > 0 && pay && pay.paidAmount > 0) {
+      if (noticeEl) {
+        noticeEl.hidden = false;
+        noticeEl.innerHTML = "<strong>Refund Alert:</strong> Admin will be notified immediately to refund your <strong>" + inr(pay.paidAmount) + "</strong> advance to your UPI ID.";
+      }
+      if (upiWrap) upiWrap.hidden = false;
+    } else {
+      if (noticeEl) noticeEl.hidden = true;
+      if (upiWrap) upiWrap.hidden = true;
+    }
+
     openOverlay("cancelOrderBackdrop");
   }
 
@@ -5544,7 +5903,22 @@ html.pv-app-mode .bottom-nav {
     }
 
     var reason = document.getElementById("cancelReasonInput").value.trim();
+    var refundUpiEl = document.getElementById("cancelRefundUpiInput");
+    var refundUpi = refundUpiEl ? refundUpiEl.value.trim() : "";
+    var pay = ord.payment || parsePaymentMeta(ord.notes || "", ord.total).payment;
+    var cancelBtn = document.getElementById("confirmCancelOrderBtn");
+
+    if (ord.total > 0 && pay && pay.paidAmount > 0) {
+      pay.refundStatus = "pending";
+      if (refundUpi) pay.refundUpi = refundUpi;
+      ord.payment = pay;
+    }
+
     var cancelNote = reason ? ("Cancelled by customer: " + reason) : "Cancelled by customer";
+    if (pay && pay.paidAmount > 0) {
+      if (pay.refundStatus === "auto_refunded") cancelNote += " [Auto-Refunded " + inr(pay.paidAmount) + "]";
+      else cancelNote += " [Refund " + inr(pay.paidAmount) + " Pending" + (pay.refundUpi ? " -> " + pay.refundUpi : "") + "]";
+    }
     ord.status = "Cancelled";
     ord.adminNote = ord.adminNote ? (ord.adminNote + " | " + cancelNote) : cancelNote;
 
@@ -5552,19 +5926,27 @@ html.pv-app-mode .bottom-nav {
     renderCustomerOrders();
     renderAdminDashboard();
     renderAccountView();
+    refreshAppHomeHeader();
     closeAllOverlays();
     state.pendingCancelOrderId = "";
 
     if (ord.cloudDocId) {
       try {
         await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + ord.cloudDocId, "PATCH", {
-          data: { status: "Cancelled", adminNote: ord.adminNote }
+          data: {
+            status: "Cancelled",
+            adminNote: ord.adminNote,
+            notes: serializeOrderNotes(ord.notes, ord.payment)
+          }
         });
-        showToast("Order " + orderId + " cancelled (Synced)");
+        showToast(pay && pay.refundStatus === "auto_refunded"
+          ? ("Order " + orderId + " cancelled & " + inr(pay.paidAmount) + " auto-refunded!")
+          : ("Order " + orderId + " cancelled (Admin notified)"));
         return;
       } catch (_) {}
     }
-    orderSnapshots[orderId] = { status: "Cancelled", note: ord.adminNote || "" }; pvNotify("Order Cancelled", "Order " + orderId + " has been cancelled.", "orders");
+    orderSnapshots[orderId] = { status: "Cancelled", note: ord.adminNote || "" };
+    pvNotify("Order Cancelled", "Order " + orderId + " has been cancelled.", "orders");
   }
 
 
@@ -6016,8 +6398,21 @@ html.pv-app-mode .bottom-nav {
     var upiAppBtn = e.target.closest("[data-upi-app]");
     if (upiAppBtn) { launchUpiApp(upiAppBtn.getAttribute("data-upi-app")); return; }
 
-    var gwBtn = e.target.closest("[data-gw-method]");
-    if (gwBtn) { launchCardGatewayCheckout(gwBtn.getAttribute("data-gw-method"), gwBtn.getAttribute("data-gw-label")); return; }
+    var odBtn = e.target.closest("[data-open-detail]");
+    if (odBtn) { openOrderDetailModal(odBtn.getAttribute("data-open-detail"), odBtn.getAttribute("data-detail-role")); return; }
+
+    var appCat = e.target.closest("[data-app-cat]");
+    if (appCat) {
+      var catVal = appCat.getAttribute("data-app-cat");
+      state.filter = catVal;
+      document.querySelectorAll("[data-app-cat]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-app-cat") === catVal); });
+      document.querySelectorAll("[data-filter]").forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-filter") === catVal); });
+      renderCatalog();
+      return;
+    }
+
+    var appQuickOrd = e.target.closest("[data-app-quick-order]");
+    if (appQuickOrd) { addToCart(appQuickOrd.getAttribute("data-app-quick-order"), true); return; }
     var admNoteBtn = e.target.closest("[data-adm-save-note]");
     if (admNoteBtn) {
       var oid = admNoteBtn.getAttribute("data-adm-save-note");
@@ -6100,10 +6495,15 @@ html.pv-app-mode .bottom-nav {
   }
 
   document.getElementById("closeCancelModalBtn").addEventListener("click", closeAllOverlays);
+  document.getElementById("closeOrderDetailBtn").addEventListener("click", function () { state.openDetailOrderId = ""; closeAllOverlays(); });
+  document.getElementById("appQuickOrdersBtn").addEventListener("click", function () { switchTab("orders"); });
+  document.getElementById("appStoryTrialBtn").addEventListener("click", function () { openCheckoutModal(true); });
+  document.getElementById("appBannerTrialBtn").addEventListener("click", function () { openCheckoutModal(true); });
+  document.getElementById("appStoryBundlesBtn").addEventListener("click", function () { switchTab("bundles"); });
   document.getElementById("keepOrderBtn").addEventListener("click", closeAllOverlays);
   document.getElementById("confirmCancelOrderBtn").addEventListener("click", confirmCustomerCancelOrder);
 
-  ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop"].forEach(function (id) {
+  ["menuBackdrop", "cartBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "orderDetailBackdrop"].forEach(function (id) {
     document.getElementById(id).addEventListener("click", function (e) {
       if (e.target.id === id) {
         if (id === "checkoutBackdrop" && triggerPostCheckoutLoginIfNeeded()) return;
@@ -6387,7 +6787,7 @@ html.pv-app-mode .bottom-nav {
         if ("Notification" in window && Notification.permission === "granted" && navigator.serviceWorker && navigator.serviceWorker.ready) {
           navigator.serviceWorker.ready.then(function (reg) {
             if (reg && reg.showNotification) {
-              reg.showNotification("ParadoVerse Update Ready", { body: "Tap Update Now in the app to get the latest version.", icon: "icon-192.png?v=11", data: { tab: "shop" } });
+              reg.showNotification("ParadoVerse Update Ready", { body: "Tap Update Now in the app to get the latest version.", icon: "icon-192.png?v=13", data: { tab: "shop" } });
             }
           });
         }
