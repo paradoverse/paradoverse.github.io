@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03060E">
-<meta name="pv-app-version" content="2.3">
+<meta name="pv-app-version" content="2.5">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -4478,6 +4478,8 @@ html.pv-app-mode .pv-vfx-lab {
 }
 .pv-offline-bar.show {
   transform: translate3d(-50%, 0, 0);
+  pointer-events: auto;
+  cursor: pointer;
 }
 .footer-seo-links {
   display: flex;
@@ -4875,6 +4877,407 @@ body.pv-cart-open .pv-scroll-top-btn {
   }
 }
 
+
+/* === v2.4: Flagship Studio Creativity — Live Edit Lab, Hook Generator, Web Showcase & App Live Order Island === */
+
+/* 1. App Mode Dynamic Island Live Order Bar */
+.pv-live-order-island {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 20px;
+  border: 1px solid rgba(48, 209, 88, 0.45);
+  background: linear-gradient(135deg, rgba(16, 46, 36, 0.92), rgba(9, 17, 34, 0.96));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.pv-live-order-island:active { transform: scale(0.985); }
+.pv-lo-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  margin-top: 6px;
+}
+.pv-lo-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #30D158, #38BDF8);
+  transition: width 0.4s var(--ease);
+}
+
+/* 2. Live Edit & Beat-Sync Retention Simulator (Website & App) */
+.pv-edit-lab {
+  margin: 14px 0 16px;
+  border-radius: 24px;
+  border: 1px solid rgba(168, 85, 247, 0.32);
+  background:
+    radial-gradient(60% 90% at 90% 10%, rgba(168, 85, 247, 0.16), transparent 65%),
+    radial-gradient(50% 80% at 10% 95%, rgba(14, 165, 233, 0.16), transparent 65%),
+    linear-gradient(155deg, rgba(14, 21, 42, 0.94), rgba(7, 12, 24, 0.97));
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  padding: 15px 16px;
+  display: grid;
+  gap: 12px;
+}
+.pv-el-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pv-el-viewport {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 176px;
+  padding: 18px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: radial-gradient(circle at 50% 40%, #152548 0%, #070D1D 72%, #03060E 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+.pv-el-viewport.is-beat {
+  box-shadow: inset 0 0 42px rgba(56, 189, 248, 0.28);
+}
+.pv-el-caption {
+  font-family: Outfit, sans-serif;
+  font-size: clamp(20px, 3.6vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: #fff;
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.72);
+  transition: transform 0.12s var(--ease), color 0.12s ease;
+}
+.pv-el-caption .hl {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #0A84FF, #A855F7);
+  color: #fff;
+  transform: scale(1.06) rotate(-1.5deg);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.45);
+}
+.pv-el-viewport.is-beat .pv-el-caption {
+  transform: scale(1.05);
+}
+.pv-el-wave {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  width: min(100%, 300px);
+}
+.pv-el-bar {
+  width: 5px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #38BDF8, #818CF8);
+  height: 8px;
+  transition: height 0.11s ease;
+}
+.pv-el-timeline {
+  position: relative;
+  height: 28px;
+  border-radius: 10px;
+  background: rgba(3, 6, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  gap: 4px;
+}
+.pv-el-clip {
+  height: 16px;
+  border-radius: 5px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.pv-el-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #38BDF8;
+  box-shadow: 0 0 10px #38BDF8;
+  left: 0%;
+  pointer-events: none;
+}
+.pv-el-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.pv-el-stat {
+  padding: 8px 10px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  text-align: center;
+}
+.pv-el-stat span { display: block; font-size: 10px; color: var(--text-muted); }
+.pv-el-stat strong { font-family: Outfit, sans-serif; font-size: 14px; color: #7DD3FC; }
+
+/* 3. Website-Only Flagship Studio Showcase & Process Pipeline */
+html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
+.pv-web-showcase {
+  margin: 18px 0 14px;
+  display: grid;
+  gap: 14px;
+}
+.pv-marquee-strip {
+  overflow: hidden;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  background: linear-gradient(90deg, rgba(14, 24, 48, 0.9), rgba(18, 22, 48, 0.9));
+  padding: 9px 0;
+}
+.pv-marquee-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  animation: pvMarqueeScroll 26s linear infinite;
+  font-size: 12px;
+  font-weight: 700;
+  color: #BAE6FD;
+  padding-left: 20px;
+}
+.pv-marquee-strip:hover .pv-marquee-track { animation-play-state: paused; }
+@keyframes pvMarqueeScroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.pv-pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+.pv-pipe-step {
+  padding: 16px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 22px rgba(0, 0, 0, 0.3);
+  display: grid;
+  gap: 6px;
+}
+.pv-pipe-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.32), rgba(168, 85, 247, 0.32));
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  color: #fff;
+  font-family: Outfit, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pv-pipe-step h4 { font-family: Outfit, sans-serif; font-size: 14.5px; color: #fff; }
+.pv-pipe-step p { font-size: 12px; color: var(--text-2); line-height: 1.42; }
+@media (max-width: 840px) {
+  .pv-pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .pv-pipeline-grid { grid-template-columns: 1fr; }
+}
+
+/* 4. Viral Hook & Script Lab Modal */
+#pvHookLabBackdrop { z-index: 415 !important; }
+.pv-hook-card {
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  background: rgba(255, 255, 255, 0.045);
+  display: grid;
+  gap: 8px;
+}
+.pv-hook-text {
+  font-family: Outfit, sans-serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.35;
+}
+.pv-hook-meta {
+  font-size: 11.2px;
+  color: #BAE6FD;
+}
+
+
+/* === v2.5: 60fps Director Canvas, Tactile FX Pads & Full Offline Studio Shield === */
+.pv-el-canvas-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 270px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: #040712;
+  box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.7);
+}
+.pv-el-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.pv-el-hud-tl, .pv-el-hud-tr, .pv-el-hud-bl {
+  position: absolute;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+  background: rgba(5, 10, 24, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+.pv-el-hud-tl { top: 9px; left: 9px; color: #BAE6FD; border-color: rgba(125, 211, 252, 0.38); }
+.pv-el-hud-tr { top: 9px; right: 9px; color: #86EFAC; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.pv-el-hud-bl { bottom: 9px; left: 9px; color: #E9D5FF; border-color: rgba(192, 132, 252, 0.35); }
+.pv-fx-pads {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+.pv-fx-pad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(14, 24, 48, 0.85));
+  color: #F1F5F9;
+  font-size: 11.4px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.pv-fx-pad:active, .pv-fx-pad.fired {
+  transform: scale(0.94);
+  border-color: #38BDF8;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.36), rgba(168, 85, 247, 0.32));
+}
+@media (max-width: 520px) {
+  .pv-fx-pads { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pv-el-canvas-wrap { aspect-ratio: 16 / 10; max-height: 210px; }
+}
+
+/* Full-Screen Native Offline Shield Overlay (Triggers automatically when Data is OFF) */
+.pv-offline-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 9950;
+  background:
+    radial-gradient(65% 48% at 18% 8%, rgba(14, 165, 233, 0.26), transparent 65%),
+    radial-gradient(55% 44% at 86% 88%, rgba(168, 85, 247, 0.22), transparent 65%),
+    linear-gradient(180deg, #060B18 0%, #03060E 100%);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: max(18px, env(safe-area-inset-top, 18px)) 16px max(28px, env(safe-area-inset-bottom, 28px));
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 0.26s var(--ease), transform 0.26s var(--ease);
+}
+.pv-offline-shield.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+.pv-off-shell {
+  width: 100%;
+  max-width: 440px;
+  display: grid;
+  gap: 13px;
+  margin: auto 0;
+}
+.pv-off-radar {
+  position: relative;
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.25), rgba(11, 19, 36, 0.9));
+  border: 1.5px solid rgba(125, 211, 252, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 28px rgba(14, 165, 233, 0.3);
+}
+.pv-off-radar::before, .pv-off-radar::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  animation: pvOffPulse 2.4s ease-out infinite;
+}
+.pv-off-radar::after { animation-delay: 1.2s; }
+@keyframes pvOffPulse {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+.pv-off-card {
+  padding: 15px 16px;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(155deg, rgba(16, 27, 52, 0.86), rgba(7, 13, 28, 0.94));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 10px 28px rgba(0, 0, 0, 0.42);
+  display: grid;
+  gap: 10px;
+}
+.pv-off-game-canvas {
+  width: 100%;
+  height: 158px;
+  border-radius: 16px;
+  background: #040814;
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  display: block;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.pv-off-order-mini {
+  padding: 9px 11px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
 </style>
 </head>
 <body>
@@ -4910,15 +5313,25 @@ body.pv-cart-open .pv-scroll-top-btn {
 
   // Detect Installed PWA, Android TWA/APK (Median/GoNative/Capacitor/WebView), or ?mode=app
   var ua = navigator.userAgent || "";
+  var stickyApp = false;
+  try { stickyApp = localStorage.getItem("pv_sticky_native_app_v1") === "1"; } catch (_) {}
+  var isNativeBridge = Boolean(
+    window.gonative || window.median || window.Median ||
+    (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) ||
+    (document.referrer || "").indexOf("android-app://") === 0 ||
+    /gonative|median|; wv\)/i.test(ua)
+  );
+  if (isNativeBridge) {
+    try { localStorage.setItem("pv_sticky_native_app_v1", "1"); } catch (_) {}
+  }
   var isStandalone = (window.matchMedia && (
       window.matchMedia("(display-mode: standalone)").matches ||
       window.matchMedia("(display-mode: fullscreen)").matches ||
       window.matchMedia("(display-mode: minimal-ui)").matches
     ))
     || window.navigator.standalone === true
-    || (document.referrer || "").indexOf("android-app://") === 0
-    || Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform())
-    || /gonative|median|; wv\)/i.test(ua)
+    || isNativeBridge
+    || (stickyApp && (navigator.maxTouchPoints || 0) > 0 && Math.min(window.screen.width || 9999, window.screen.height || 9999) <= 600)
     || (window.location.search || "").indexOf("mode=app") !== -1;
 
   // Anti-Desktop-Site Shield: even if Chrome Desktop Site is ON, keep App Mode strictly mobile 1:1
@@ -4988,7 +5401,50 @@ body.pv-cart-open .pv-scroll-top-btn {
 </script>
 
 <div class="pv-bg" aria-hidden="true"></div>
-<div class="pv-offline-bar" id="pvOfflineBar" role="status" aria-live="polite">Offline — Showing cached app</div>
+<div class="pv-offline-bar" id="pvOfflineBar" role="status" aria-live="polite">Offline — Showing cached app &bull; Tap for Offline Studio</div>
+<!-- Full-Screen Native Offline Studio Shield (Auto-Triggers When Data is OFF) -->
+<div class="pv-offline-shield" id="pvOfflineShield" hidden role="dialog" aria-modal="true" aria-label="No Internet Connection">
+  <div class="pv-off-shell">
+    <div style="text-align:center;display:grid;gap:6px;padding-top:6px;">
+      <div class="pv-off-radar" aria-hidden="true">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="2" y1="2" x2="22" y2="22"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"/><path d="M5 13a10 10 0 0 1 5.24-2.76"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+      </div>
+      <div style="font-size:10.5px;font-weight:800;letter-spacing:0.14em;color:#FCA5A5;text-transform:uppercase;">DATA OFF &bull; OFFLINE STUDIO MODE</div>
+      <h2 style="font-family:Outfit,sans-serif;font-size:23px;font-weight:800;color:#fff;line-height:1.15;">No Internet Connection</h2>
+      <p style="font-size:12.4px;color:var(--text-2);line-height:1.42;">Turn on Mobile Data or Wi-Fi for live order sync. You can still inspect saved orders, test LUTs, or play Beat-Drop below.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button type="button" class="btn sm" id="pvOffRetryBtn">Retry Connection ↻</button>
+      <button type="button" class="btn ghost sm" id="pvOffBrowseBtn">Use Cached App &rarr;</button>
+    </div>
+
+    <!-- Offline Beat-Drop Studio Timing Game -->
+    <div class="pv-off-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <div style="font-size:10px;font-weight:800;letter-spacing:0.1em;color:#C084FC;text-transform:uppercase;">OFFLINE STUDIO MINI-GAME</div>
+          <strong style="font-family:Outfit,sans-serif;font-size:14.5px;color:#fff;">Beat-Drop Sync Challenge</strong>
+        </div>
+        <div style="text-align:right;font-size:11.2px;color:#BAE6FD;">
+          Score: <strong id="pvOffGameScore" style="color:#fff;">0</strong> &bull; Best: <strong id="pvOffGameBest" style="color:#86EFAC;">0</strong>
+        </div>
+      </div>
+      <canvas class="pv-off-game-canvas" id="pvOffGameCanvas"></canvas>
+      <div style="font-size:11px;color:var(--text-muted);text-align:center;" id="pvOffGameHint">Tap the canvas when the shrinking cyan ring hits the white target ring!</div>
+    </div>
+
+    <!-- Offline Saved Orders Vault -->
+    <div class="pv-off-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <strong style="font-family:Outfit,sans-serif;font-size:14px;color:#fff;">Your Saved Orders (Offline Vault)</strong>
+        <span style="font-size:10.5px;color:#86EFAC;font-weight:700;" id="pvOffOrdersCount">0 Saved</span>
+      </div>
+      <div id="pvOffOrdersList" style="display:grid;gap:6px;"></div>
+    </div>
+  </div>
+</div>
+
 <div class="pv-ptr-indicator" id="pvPtrIndicator" aria-hidden="true">
   <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
 </div>
@@ -5076,6 +5532,7 @@ body.pv-cart-open .pv-scroll-top-btn {
             <button type="button" class="btn sm" id="heroQuickCheckoutBtn">Start an Order</button>
             <button type="button" class="btn ghost sm" id="heroTrackOrdersBtn">Track Orders</button>
             <button type="button" class="btn warn sm" id="heroSmartQuoteBtn">Smart Quote ✨</button>
+            <button type="button" class="btn ghost sm" id="heroHookLabBtn">Viral Hooks ⚡</button>
             <a class="btn ghost sm" href="https://hostyoursite.github.io/" target="_blank" rel="noopener noreferrer">App Box ↗</a>
             <button type="button" class="btn success sm" id="pvInstallAppBtn" hidden>Install App</button>
           </div>
@@ -5091,6 +5548,19 @@ body.pv-cart-open .pv-scroll-top-btn {
 
     <!-- NATIVE APP MODE HOME (Shown ONLY in Installed PWA — Hidden in Browser Website) -->
     <div id="pvAppHome">
+      <!-- Dynamic Island Live Active Order Tracker (App Mode) -->
+      <button type="button" class="pv-live-order-island" id="pvAppLiveOrderBar" hidden>
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="pulse-dot" style="width:7px;height:7px;"></span>
+            <strong id="pvLiveOrdTitle" style="font-family:Outfit,sans-serif;font-size:13.2px;color:#fff;">Active Order</strong>
+          </div>
+          <div id="pvLiveOrdSub" style="font-size:11px;color:#BBF7D0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;">Tap to track live progress</div>
+          <div class="pv-lo-track"><div class="pv-lo-fill" id="pvLiveOrdFill" style="width:30%;"></div></div>
+        </div>
+        <span style="font-size:18px;font-weight:800;color:#86EFAC;flex-shrink:0;">&rsaquo;</span>
+      </button>
+
       <div class="app-greet-card">
         <div style="min-width:0;">
           <div class="app-greet-hi" id="appGreetName">Hey, Creator &#128075;</div>
@@ -5146,6 +5616,12 @@ body.pv-cart-open .pv-scroll-top-btn {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FDE68A" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="16" y2="16"/></svg>
           </span>
           <span class="app-story-lbl">Quote</span>
+        </button>
+        <button type="button" class="app-story-item" id="appStoryHookBtn">
+          <span class="app-story-ring" style="background:linear-gradient(135deg,rgba(56,189,248,0.34),rgba(168,85,247,0.32));">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#E0E7FF" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span class="app-story-lbl">Hook Lab</span>
         </button>
       </div>
 
@@ -5205,6 +5681,8 @@ body.pv-cart-open .pv-scroll-top-btn {
           <button type="button" class="pv-vfx-preset-btn active" data-vfx-preset="cinema">Cinema Teal-Orange</button>
           <button type="button" class="pv-vfx-preset-btn" data-vfx-preset="cyber">Moody Neon Night</button>
           <button type="button" class="pv-vfx-preset-btn" data-vfx-preset="reel">Viral Reel Punch</button>
+          <button type="button" class="pv-vfx-preset-btn" data-vfx-preset="kodak">Kodak 2383 Film</button>
+          <button type="button" class="pv-vfx-preset-btn" data-vfx-preset="golden">Golden Commercial</button>
         </div>
       </div>
       <div class="pv-vfx-stage" id="pvVfxStage" role="slider" aria-label="Before and after real color grade comparison slider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0">
@@ -5228,8 +5706,111 @@ body.pv-cart-open .pv-scroll-top-btn {
         <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;">
           <input type="file" id="pvVfxFileInput" accept="image/*,video/*" hidden>
           <button type="button" class="btn ghost sm" id="pvVfxUploadBtn">Test Your Own Photo / Video</button>
-          <button type="button" class="btn ghost sm" id="pvVfxResetBtn" hidden>Reset Studio Sample</button>
+          <button type="button" class="btn ghost sm" id="pvVfxVideoPlayBtn" hidden>⏸ Pause Clip</button>
+          <button type="button" class="btn ghost sm" id="pvVfxExportBtn">Save Graded PNG ⤓</button>
+          <button type="button" class="btn ghost sm" id="pvVfxResetBtn" hidden>Reset Sample</button>
           <button type="button" class="btn sm" id="pvVfxBookLookBtn">Book This Look &rarr;</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REAL-TIME 60FPS CANVAS CINEMA & VFX DIRECTOR CONSOLE -->
+    <div class="pv-edit-lab" id="pvEditLab">
+      <div class="pv-el-head">
+        <div>
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.1em;color:#C084FC;text-transform:uppercase;">60FPS LIVE VFX &amp; BEAT-SYNC DIRECTOR CONSOLE</div>
+          <h3 style="font-family:Outfit,sans-serif;font-size:16px;color:#fff;margin-top:2px;">Fire Real-Time FX &amp; Preview Edit Pacing</h3>
+        </div>
+        <div class="pv-vfx-presets" id="pvEditPresets">
+          <button type="button" class="pv-vfx-preset-btn active" data-edit-preset="viral">Viral Reel Hook</button>
+          <button type="button" class="pv-vfx-preset-btn" data-edit-preset="cinematic">Cinematic Cut</button>
+          <button type="button" class="pv-vfx-preset-btn" data-edit-preset="beat">VFX Beat-Sync</button>
+        </div>
+      </div>
+
+      <div class="pv-el-canvas-wrap" id="pvEditViewport">
+        <canvas id="pvDirectorCanvas"></canvas>
+        <span class="pv-el-hud-tl" id="pvEditStyleTag">FAST VIRAL CUTS &bull; 128 BPM</span>
+        <span class="pv-el-hud-tr" id="pvEditTimecode">00:00:00:00 &bull; 60 FPS</span>
+        <span class="pv-el-hud-bl" id="pvEditFxBadge">TAP FX PADS BELOW</span>
+      </div>
+
+      <!-- 4 Live Tactile FX Trigger Pads -->
+      <div class="pv-fx-pads" id="pvFxPads">
+        <button type="button" class="pv-fx-pad" data-fx="bass"><span>💥</span><strong>Bass Drop</strong></button>
+        <button type="button" class="pv-fx-pad" data-fx="shake"><span>📷</span><strong>Cam Shake</strong></button>
+        <button type="button" class="pv-fx-pad" data-fx="flare"><span>✨</span><strong>Lens Flare</strong></button>
+        <button type="button" class="pv-fx-pad" data-fx="ramp"><span>⚡</span><strong>Speed Ramp</strong></button>
+      </div>
+
+      <div class="pv-el-timeline" aria-hidden="true">
+        <div class="pv-el-clip" style="flex:1.2;background:linear-gradient(90deg,#0A84FF,#38BDF8);">0-3s HOOK</div>
+        <div class="pv-el-clip" style="flex:1.8;background:linear-gradient(90deg,#818CF8,#A855F7);">SPEED RAMP + SFX</div>
+        <div class="pv-el-clip" style="flex:1.5;background:linear-gradient(90deg,#EC4899,#F59E0B);">VFX + LUT</div>
+        <div class="pv-el-clip" style="flex:1;background:linear-gradient(90deg,#10B981,#22C55E);">CTA</div>
+        <div class="pv-el-playhead" id="pvEditPlayhead"></div>
+      </div>
+
+      <div class="pv-el-metrics">
+        <div class="pv-el-stat"><span>3-Sec Hook Hold</span><strong id="pvEditHold">92%</strong></div>
+        <div class="pv-el-stat"><span>Avg Cut Rhythm</span><strong id="pvEditRhythm">1.4s / Cut</strong></div>
+        <div class="pv-el-stat"><span>Delivery ETA</span><strong id="pvEditEta">24–48h</strong></div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;">
+          <button type="button" class="btn ghost sm" id="pvEditPlayBtn">▶ Play Timeline</button>
+          <button type="button" class="btn ghost sm" id="pvEditSoundBtn">🔇 Beat SFX: OFF</button>
+        </div>
+        <button type="button" class="btn sm" id="pvEditOrderStyleBtn">Order This Edit Style &rarr;</button>
+      </div>
+    </div>
+
+    <!-- WEBSITE-ONLY STUDIO SHOWCASE & 4-STEP PIPELINE -->
+    <div class="pv-web-showcase" id="pvWebStudioShowcase">
+      <div class="pv-marquee-strip" aria-label="Studio Highlights">
+        <div class="pv-marquee-track">
+          <span>⚡ REELS DESK: 2 EXPRESS SLOTS OPEN TODAY</span>
+          <span>•</span>
+          <span>🎬 4K CINEMA LUT &amp; MOTION VFX PIPELINE</span>
+          <span>•</span>
+          <span>🚀 9+ INSTAGRAM &amp; YOUTUBE PROMO NETWORK</span>
+          <span>•</span>
+          <span>🛡️ 30% ADVANCE PROTECTION &amp; LIVE TRACKING</span>
+          <span>•</span>
+          <span>🎁 FREE 30-SECOND TRIAL EDIT AVAILABLE</span>
+          <span>•</span>
+          <span>⚡ REELS DESK: 2 EXPRESS SLOTS OPEN TODAY</span>
+          <span>•</span>
+          <span>🎬 4K CINEMA LUT &amp; MOTION VFX PIPELINE</span>
+          <span>•</span>
+          <span>🚀 9+ INSTAGRAM &amp; YOUTUBE PROMO NETWORK</span>
+          <span>•</span>
+          <span>🛡️ 30% ADVANCE PROTECTION &amp; LIVE TRACKING</span>
+          <span>•</span>
+          <span>🎁 FREE 30-SECOND TRIAL EDIT AVAILABLE</span>
+        </div>
+      </div>
+      <div class="pv-pipeline-grid">
+        <div class="pv-pipe-step">
+          <span class="pv-pipe-num">01</span>
+          <h4>Drop Footage &amp; Specs</h4>
+          <p>Share Drive/YT link, pick aspect ratio, and assign your preferred editor in under 30 seconds.</p>
+        </div>
+        <div class="pv-pipe-step">
+          <span class="pv-pipe-num">02</span>
+          <h4>Beat-Sync &amp; Retention Cut</h4>
+          <p>We engineer 3-second scroll-stopping hooks, speed ramps, and kinetic captions for max watch-time.</p>
+        </div>
+        <div class="pv-pipe-step">
+          <span class="pv-pipe-num">03</span>
+          <h4>VFX, LUT &amp; Sound Design</h4>
+          <p>Cinema-grade color grading, 3D titles, risers, and hits mixed cleanly for mobile speakers.</p>
+        </div>
+        <div class="pv-pipe-step">
+          <span class="pv-pipe-num">04</span>
+          <h4>Live Track &amp; Viral Launch</h4>
+          <p>Track status live in-app, download receipt, and optionally blast across our 9+ IG &amp; YT pages.</p>
         </div>
       </div>
     </div>
@@ -5587,7 +6168,7 @@ body.pv-cart-open .pv-scroll-top-btn {
 <div class="backdrop left" id="menuBackdrop" aria-hidden="true">
   <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="panel-head">
-      <h3 style="display:inline-flex;align-items:center;gap:8px;">PARADOVERSE <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(125,211,252,0.38);color:#BAE6FD;letter-spacing:0.03em;">v2.3</span></h3>
+      <h3 style="display:inline-flex;align-items:center;gap:8px;">PARADOVERSE <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(125,211,252,0.38);color:#BAE6FD;letter-spacing:0.03em;">v2.5</span></h3>
       <button type="button" class="close-x" id="closeMenuBtn" aria-label="Close menu">&times;</button>
     </div>
     <div class="panel-body">
@@ -6139,7 +6720,7 @@ body.pv-cart-open .pv-scroll-top-btn {
 <!-- Interactive Smart Quote Estimator -->
 <div class="backdrop center" id="pvQuoteBackdrop" aria-hidden="true">
   <div class="pv-quote-panel" role="dialog" aria-modal="true" aria-labelledby="pvQuoteTitle">
-    <div class="modal-head">
+    <div class="panel-head">
       <div>
         <h3 id="pvQuoteTitle" style="font-family:Outfit,sans-serif;font-size:17.5px;">Smart Quote Estimator</h3>
         <div style="font-size:11.5px;color:var(--text-2);margin-top:2px;">Instant project estimate &amp; 30% UPI advance calculator</div>
@@ -6153,7 +6734,8 @@ body.pv-cart-open .pv-scroll-top-btn {
           <button type="button" class="pv-q-pill active" data-q-svc="svc-reels">Reels &amp; Shorts (₹500)</button>
           <button type="button" class="pv-q-pill" data-q-svc="svc-yt">YouTube Long-Form (₹1,500)</button>
           <button type="button" class="pv-q-pill" data-q-svc="svc-vfx">Motion &amp; VFX (₹2,000)</button>
-          <button type="button" class="pv-q-pill" data-q-svc="svc-promo">Social Promo (₹700)</button>
+          <button type="button" class="pv-q-pill" data-q-svc="svc-lyric">Lyric / Audio (₹1,000)</button>
+          <button type="button" class="pv-q-pill" data-q-svc="svc-promo">Song / Movie Promo (₹5,000)</button>
         </div>
       </div>
       <div>
@@ -6241,6 +6823,40 @@ body.pv-cart-open .pv-scroll-top-btn {
   </div>
 </div>
 
+<!-- Viral Reel Hook & Script Lab Modal -->
+<div class="backdrop center" id="pvHookLabBackdrop" aria-hidden="true">
+  <div class="pv-quote-panel" role="dialog" aria-modal="true" aria-labelledby="pvHookLabTitle">
+    <div class="panel-head">
+      <div>
+        <h3 id="pvHookLabTitle" style="font-family:Outfit,sans-serif;font-size:17px;">Viral Reel Hook Lab ⚡</h3>
+        <div style="font-size:11.4px;color:var(--text-2);margin-top:2px;">Generate scroll-stopping 3-second opening hooks &amp; book the edit</div>
+      </div>
+      <button type="button" class="close-x" id="pvHookLabCloseBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="pv-quote-body">
+      <div>
+        <div style="font-size:11.5px;font-weight:700;color:#CBD5E1;margin-bottom:7px;">1. Pick Your Niche</div>
+        <div class="pv-q-pills" id="pvHookNichePills">
+          <button type="button" class="pv-q-pill active" data-h-niche="creator">Creator / Vlog</button>
+          <button type="button" class="pv-q-pill" data-h-niche="music">Music / Song</button>
+          <button type="button" class="pv-q-pill" data-h-niche="business">Brand / Business</button>
+          <button type="button" class="pv-q-pill" data-h-niche="fitness">Fitness / Glow-Up</button>
+          <button type="button" class="pv-q-pill" data-h-niche="gaming">Gaming / Anime</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11.5px;font-weight:700;color:#CBD5E1;margin-bottom:7px;">2. Hook Energy</div>
+        <div class="pv-q-pills" id="pvHookTonePills">
+          <button type="button" class="pv-q-pill active" data-h-tone="bold">Bold Pattern-Interrupt</button>
+          <button type="button" class="pv-q-pill" data-h-tone="story">Cinematic Storytelling</button>
+          <button type="button" class="pv-q-pill" data-h-tone="curiosity">Curiosity Gap</button>
+        </div>
+      </div>
+      <div id="pvHookResults" style="display:grid;gap:9px;"></div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toastEl" role="status" aria-live="polite"></div>
 
 <script>
@@ -6316,14 +6932,14 @@ body.pv-cart-open .pv-scroll-top-btn {
 
   function calcAdvanceBreakdown(total, pctOverride) {
     var t = Math.max(0, Number(total || 0));
-    if (t <= 0) return { total: 0, minAdvance: 0, advance: 0, balance: 0, pct: 0 };
+    if (t <= 0) return { total: 0, minAdvance: 0, requiredAdvance: 0, advance: 0, balance: 0, pct: 0 };
     var basePct = Number(PAYMENT_CONFIG.advancePercent || 30);
     var minAdv = Math.min(t, Math.max(Number(PAYMENT_CONFIG.minAdvanceInr || 150), Math.ceil((t * basePct) / 100 / 10) * 10));
     var chosenPct = Number(pctOverride || basePct);
     var adv = minAdv;
     if (chosenPct >= 100) adv = t;
     else if (chosenPct > basePct) adv = Math.min(t, Math.max(minAdv, Math.ceil((t * chosenPct) / 100 / 10) * 10));
-    return { total: t, minAdvance: minAdv, advance: adv, balance: Math.max(0, t - adv), pct: chosenPct };
+    return { total: t, minAdvance: minAdv, requiredAdvance: minAdv, advance: adv, balance: Math.max(0, t - adv), pct: chosenPct };
   }
 
   function parsePaymentMeta(rawNotes, total) {
@@ -7224,7 +7840,7 @@ body.pv-cart-open .pv-scroll-top-btn {
   function updateNotifButtonsUI() {
     var on = isPvAlertsEnabled();
     var osDenied = ("Notification" in window) && Notification.permission === "denied";
-    ["accEnableNotifBtn", "adminNotifPermBtn"].forEach(function (id) {
+    ["accEnableNotifBtn", "adminNotifPermBtn", "notifCenterPermBtn"].forEach(function (id) {
       var btn = document.getElementById(id);
       if (!btn) return;
       btn.classList.remove("pv-btn-on", "pv-btn-off");
@@ -7374,6 +7990,16 @@ body.pv-cart-open .pv-scroll-top-btn {
     if (openCheckoutAfter) openCheckoutModal(false);
     else showToast("Added " + item.name);
   }
+  window.pvOrderServiceDirect = function (serviceId, prefillNote) {
+    var targetId = ALL_ITEMS[serviceId] ? serviceId : "svc-reels";
+    addToCart(targetId, true);
+    if (prefillNote) {
+      setTimeout(function () {
+        var nEl = document.getElementById("coNotes");
+        if (nEl) nEl.value = String(prefillNote).slice(0, 180);
+      }, 90);
+    }
+  };
 
   function changeQty(id, delta) {
     var idx = state.cart.findIndex(function (c) { return c.id === id; });
@@ -7535,6 +8161,27 @@ body.pv-cart-open .pv-scroll-top-btn {
         return s === "Ordered" || s === "Accepted" || s === "Proceeding";
       }).length;
       lbl.textContent = activeCount > 0 ? (activeCount + " Active") : "My Orders";
+    }
+    var liveBar = document.getElementById("pvAppLiveOrderBar");
+    if (liveBar) {
+      var activeOrd = (state.orders || []).find(function (o) {
+        var s = mapStatus(o.status);
+        return s === "Ordered" || s === "Accepted" || s === "Proceeding";
+      });
+      if (activeOrd) {
+        var st = mapStatus(activeOrd.status);
+        var pct = st === "Ordered" ? 28 : (st === "Accepted" ? 58 : 84);
+        var titleEl = document.getElementById("pvLiveOrdTitle");
+        var subEl = document.getElementById("pvLiveOrdSub");
+        var fillEl = document.getElementById("pvLiveOrdFill");
+        if (titleEl) titleEl.textContent = (activeOrd.orderId || "Active Order") + " • " + st;
+        if (subEl) subEl.textContent = (activeOrd.itemsText || "Studio Order") + " — Tap to track live";
+        if (fillEl) fillEl.style.width = pct + "%";
+        liveBar.setAttribute("data-live-oid", activeOrd.orderId || "");
+        liveBar.hidden = false;
+      } else {
+        liveBar.hidden = true;
+      }
     }
   }
 
@@ -8235,7 +8882,7 @@ body.pv-cart-open .pv-scroll-top-btn {
     if (cBd && cBd.classList.contains("open") && typeof closePvConfirm === "function") {
       closePvConfirm(false);
     }
-    ["menuBackdrop", "cartBackdrop", "notifCenterBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "adminCancelBackdrop", "orderDetailBackdrop", "pvCmdBackdrop", "pvQuoteBackdrop"].forEach(function (id) {
+    ["menuBackdrop", "cartBackdrop", "notifCenterBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "adminCancelBackdrop", "orderDetailBackdrop", "pvCmdBackdrop", "pvQuoteBackdrop", "pvHookLabBackdrop"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
     });
@@ -8954,6 +9601,32 @@ body.pv-cart-open .pv-scroll-top-btn {
     try {
       var _delLocalMap = safeRead("pv_deleted_orders_v1", {});
       var localList = safeRead(SHARED_ORDERS_KEY, []).map(normalizeDoc).filter(function (o) { return !(_delLocalMap && _delLocalMap[o.orderId]); });
+      // Auto-retry pushing any offline-created orders that do not yet have a cloudDocId
+      if (navigator.onLine !== false) {
+        var unsyncedLocal = localList.filter(function (o) { return !o.cloudDocId && o.orderId && o.orderId.indexOf("PV-") === 0; });
+        for (var uIdx = 0; uIdx < unsyncedLocal.length; uIdx++) {
+          var uOrd = unsyncedLocal[uIdx];
+          try {
+            var uDoc = await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents", "POST", {
+              documentId: "unique()",
+              data: {
+                orderId: uOrd.orderId, clientName: uOrd.clientName, clientContact: uOrd.clientContact,
+                clientEmail: uOrd.clientEmail, itemsJson: JSON.stringify(uOrd.items || []), total: Number(uOrd.total || 0),
+                status: uOrd.status, format: uOrd.format, duration: uOrd.duration,
+                styles: uOrd.styles, priority: uOrd.priority, footageLink: uOrd.footageLink,
+                notes: serializeOrderNotes(uOrd.notes, uOrd.payment, uOrd.customerMessage, uOrd.customerMessageAt),
+                promoChannels: uOrd.promoChannels, assignedDesk: uOrd.assignedDesk,
+                adminNote: uOrd.adminNote || "", createdAt: uOrd.createdAt
+              }
+            });
+            if (uDoc && uDoc.$id) {
+              uOrd.cloudDocId = uDoc.$id;
+              safeWrite(SHARED_ORDERS_KEY, localList);
+              showToast("Offline order " + uOrd.orderId + " synced to cloud ✓");
+            }
+          } catch (_) {}
+        }
+      }
       var map = {};
       localList.forEach(function (o) { map[o.orderId] = o; });
       var newlyArrived = [];
@@ -10533,15 +11206,14 @@ body.pv-cart-open .pv-scroll-top-btn {
     if (!nav || !slider) return;
     var activeBtn = nav.querySelector(".b-nav-btn.active");
     if (!activeBtn) { slider.style.opacity = "0"; return; }
-    var navRect = nav.getBoundingClientRect();
-    var btnRect = activeBtn.getBoundingClientRect();
-    if (!btnRect.width) return;
-    slider.style.width = Math.max(40, btnRect.width - 4) + "px";
-    slider.style.transform = "translate3d(" + Math.round(btnRect.left - navRect.left + 2) + "px, 0, 0)";
+    var btnW = activeBtn.offsetWidth || 0;
+    if (!btnW) return;
+    slider.style.width = Math.max(40, btnW - 4) + "px";
+    slider.style.transform = "translate3d(" + Math.round((activeBtn.offsetLeft || 0) + 2) + "px, 0, 0)";
     slider.style.opacity = "1";
   }
 
-  var adminAnalyticsCollapsed = (window.innerWidth || 1024) <= 768;
+  var adminAnalyticsCollapsed = (window.innerWidth || 1024) <= 768 || document.documentElement.classList.contains("pv-app-mode");
   (function syncInitialAnalyticsCollapse() {
     var b = document.getElementById("adminAnalyticsBody");
     var t = document.getElementById("adminToggleAnalyticsBtn");
@@ -10799,10 +11471,11 @@ body.pv-cart-open .pv-scroll-top-btn {
   /* Interactive Smart Quote Estimator */
   var pvQuoteState = { svcId: "svc-reels", qty: 1, speed: "standard", addons: {} };
   var PV_QUOTE_BASE = {
-    "svc-reels": { name: "Reels & Shorts Editing", base: 500, unit: "Reel" },
-    "svc-yt": { name: "Cinematic & YouTube Edits", base: 1500, unit: "Video" },
-    "svc-vfx": { name: "Motion Graphics & VFX", base: 2000, unit: "Project" },
-    "svc-promo": { name: "Social Media Promotion", base: 700, unit: "Campaign" }
+    "svc-reels": { name: "Reels & Shorts Editing", base: 500, unit: "Reel", reach: "15K–80K est. organic reach", days: 2 },
+    "svc-lyric": { name: "Lyric Videos & Audio Edits", base: 1000, unit: "Video", reach: "20K–100K est. music streams/views", days: 2 },
+    "svc-yt": { name: "Cinematic & YouTube Edits", base: 1500, unit: "Video", reach: "2x–3x avg watch-time boost", days: 3 },
+    "svc-vfx": { name: "Motion Graphics & VFX", base: 2000, unit: "Project", reach: "Studio-grade viral shareability", days: 4 },
+    "svc-promo": { name: "Song & Movie Promotion", base: 5000, unit: "Campaign", reach: "150K–600K+ across 9+ IG/YT pages", days: 3 }
   };
   var PV_QUOTE_ADDONS = { thumb: 250, captions: 200, sfx: 300, raw: 500 };
 
@@ -10833,7 +11506,12 @@ body.pv-cart-open .pv-scroll-top-btn {
     }
     var hint = document.getElementById("pvQuoteRecHint");
     if (hint && recPkg) {
-      hint.innerHTML = 'Recommended Package: <strong style="color:#C084FC;">' + esc(recPkg.name) + '</strong> (' + inr(recPkg.price) + ')';
+      var estDays = pvQuoteState.speed === "express" ? 1 : Math.max(1, (cfg.days || 2) + (qty > 3 ? 1 : 0));
+      var etaDate = new Date(Date.now() + estDays * 86400000).toLocaleDateString("en-IN", { day: "2-digit", month: "short" });
+      var savingsNote = (qty >= 4 && total > recPkg.price) ? (' • <span style="color:#86EFAC;font-weight:700;">Bundle saves ' + inr(total - recPkg.price) + '</span>') : '';
+      hint.innerHTML =
+        'Recommended: <strong style="color:#C084FC;">' + esc(recPkg.name) + '</strong> (' + inr(recPkg.price) + ')' + savingsNote +
+        '<div style="font-size:11px;color:#93C5FD;margin-top:3px;">Est. Delivery: <strong>' + esc(etaDate) + '</strong> &bull; Impact: ' + esc(cfg.reach || "High retention") + '</div>';
     }
     var addBtn = document.getElementById("pvQuoteAddCartBtn");
     if (addBtn && recPkg) addBtn.setAttribute("data-rec-pkg", recPkg.id);
@@ -11321,6 +11999,25 @@ body.pv-cart-open .pv-scroll-top-btn {
           gr = cR * 255 + hiN * 34 - shN * 14;
           gg = cG * 255 - hiN * 6 + shN * 6;
           gb = cB * 255 + hiN * 32 + shN * 28;
+        } else if (preset === "kodak") {
+          // Kodak 2383 Print Film: rich warm film toe, emerald shadows, creamy highlights
+          var kR = (nr - 0.48) * 1.18 + 0.51;
+          var kG = (ng - 0.50) * 1.14 + 0.50;
+          var kB = (nb - 0.52) * 1.10 + 0.48;
+          var shK = Math.max(0, 1 - nl * 1.7);
+          var hiK = Math.max(0, (nl - 0.42) * 1.5);
+          gr = kR * 255 + hiK * 18 - shK * 6;
+          gg = kG * 255 + hiK * 11 + shK * 9;
+          gb = kB * 255 - hiK * 18 + shK * 6;
+        } else if (preset === "golden") {
+          // Golden Commercial: luxury sunlit amber highlights, deep velvety contrast
+          var gR = (nr - 0.48) * 1.20 + 0.52;
+          var gG = (ng - 0.50) * 1.16 + 0.50;
+          var gB = (nb - 0.52) * 1.12 + 0.46;
+          var hiG = Math.max(0, (nl - 0.35) * 1.7);
+          gr = gR * 255 + hiG * 32;
+          gg = gG * 255 + hiG * 16;
+          gb = gB * 255 - hiG * 22;
         } else {
           // Viral Reel Punch: crisp micro-contrast + vibrant skin-safe boost
           var pR = (nr - 0.5) * 1.22 + 0.52;
@@ -11440,7 +12137,7 @@ body.pv-cart-open .pv-scroll-top-btn {
       preset = b.getAttribute("data-vfx-preset");
       presetsEl.querySelectorAll(".pv-vfx-preset-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
       if (proBadge) {
-        var labels = { cinema: "CINEMA TEAL-ORANGE LUT", cyber: "MOODY NEON NIGHT LUT", reel: "VIRAL REEL PUNCH LUT" };
+        var labels = { cinema: "CINEMA TEAL-ORANGE LUT", cyber: "MOODY NEON NIGHT LUT", reel: "VIRAL REEL PUNCH LUT", kodak: "KODAK 2383 FILM LUT", golden: "GOLDEN COMMERCIAL LUT" };
         proBadge.textContent = labels[preset] || "PARADOVERSE GRADE";
       }
       pvTapFeedback("tap");
@@ -11454,32 +12151,102 @@ body.pv-cart-open .pv-scroll-top-btn {
       rebuildGradedBuffers();
     });
 
-    // Client local Photo / Video frame tester (100% private in-browser)
+    // Client local Photo / LIVE Video Split-Screen Grader (100% private in-browser)
+    var activeVideoEl = null;
+    var activeVideoUrl = "";
+    var activeVideoRaf = 0;
+    var activeVideoLastTs = 0;
+    var videoPlayBtn = document.getElementById("pvVfxVideoPlayBtn");
+    var exportBtn = document.getElementById("pvVfxExportBtn");
+
+    function stopActiveVideo() {
+      if (activeVideoRaf) { cancelAnimationFrame(activeVideoRaf); activeVideoRaf = 0; }
+      if (activeVideoEl) { try { activeVideoEl.pause(); activeVideoEl.removeAttribute("src"); activeVideoEl.load(); } catch (_) {} activeVideoEl = null; }
+      if (activeVideoUrl) { try { URL.revokeObjectURL(activeVideoUrl); } catch (_) {} activeVideoUrl = ""; }
+      if (videoPlayBtn) videoPlayBtn.hidden = true;
+    }
+
+    function videoGradeLoop(ts) {
+      if (!activeVideoEl) return;
+      if (!activeVideoEl.paused && !activeVideoEl.ended && activeVideoEl.readyState >= 2) {
+        if (ts - activeVideoLastTs >= 65) {
+          activeVideoLastTs = ts;
+          var snap = document.createElement("canvas");
+          snap.width = Math.min(640, activeVideoEl.videoWidth || 640);
+          snap.height = Math.round(snap.width * ((activeVideoEl.videoHeight || 360) / (activeVideoEl.videoWidth || 640)));
+          snap.getContext("2d").drawImage(activeVideoEl, 0, 0, snap.width, snap.height);
+          currentBitmap = snap;
+          rebuildGradedBuffers();
+        }
+      }
+      activeVideoRaf = requestAnimationFrame(videoGradeLoop);
+    }
+
+    if (videoPlayBtn) {
+      videoPlayBtn.addEventListener("click", function () {
+        if (!activeVideoEl) return;
+        if (activeVideoEl.paused) {
+          activeVideoEl.play().catch(function () {});
+          videoPlayBtn.textContent = "⏸ Pause Clip";
+        } else {
+          activeVideoEl.pause();
+          videoPlayBtn.textContent = "▶ Play Clip";
+        }
+      });
+    }
+
+    if (exportBtn) {
+      exportBtn.addEventListener("click", function () {
+        if (!proBuf.width || !proBuf.height) return;
+        try {
+          var a = document.createElement("a");
+          a.download = "ParadoVerse-" + preset + "-LUT.png";
+          a.href = proBuf.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          pvTapFeedback("success");
+          showToast("Graded PNG downloaded ✓");
+        } catch (_) {
+          showToast("Could not export frame on this browser.");
+        }
+      });
+    }
+
     if (uploadBtn && fileInput) {
       uploadBtn.addEventListener("click", function () { fileInput.click(); });
       fileInput.addEventListener("change", function () {
         var file = fileInput.files && fileInput.files[0];
         if (!file) return;
+        stopActiveVideo();
         var objUrl = URL.createObjectURL(file);
         if (file.type && file.type.indexOf("video/") === 0) {
           var vid = document.createElement("video");
-          vid.muted = true; vid.playsInline = true; vid.crossOrigin = "anonymous";
+          vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute("playsinline", "");
+          vid.crossOrigin = "anonymous";
           vid.src = objUrl;
-          vid.addEventListener("loadeddata", function () {
-            try { vid.currentTime = Math.min(1, (vid.duration || 2) * 0.25); } catch (_) {}
-          }, { once: true });
-          vid.addEventListener("seeked", function () {
+          activeVideoEl = vid;
+          activeVideoUrl = objUrl;
+          var captured = false;
+          function captureFirstFrame() {
+            if (captured || !activeVideoEl) return;
+            captured = true;
             var snap = document.createElement("canvas");
-            snap.width = vid.videoWidth || 960;
-            snap.height = vid.videoHeight || 540;
+            snap.width = Math.min(640, vid.videoWidth || 640);
+            snap.height = Math.round(snap.width * ((vid.videoHeight || 360) / (vid.videoWidth || 640)));
             snap.getContext("2d").drawImage(vid, 0, 0, snap.width, snap.height);
             currentBitmap = snap;
-            URL.revokeObjectURL(objUrl);
             if (resetBtn) resetBtn.hidden = false;
+            if (videoPlayBtn) { videoPlayBtn.hidden = false; videoPlayBtn.textContent = "⏸ Pause Clip"; }
             rebuildGradedBuffers();
+            vid.play().catch(function () { if (videoPlayBtn) videoPlayBtn.textContent = "▶ Play Clip"; });
+            activeVideoRaf = requestAnimationFrame(videoGradeLoop);
             pvTapFeedback("success");
-            showToast("Loaded your video frame! Drag the slider to preview our grade.");
-          }, { once: true });
+            showToast("Live video LUT grading active! Drag the slider.");
+          }
+          vid.addEventListener("loadeddata", captureFirstFrame, { once: true });
+          vid.addEventListener("canplay", captureFirstFrame, { once: true });
+          vid.load();
         } else {
           var img = new Image();
           img.onload = function () {
@@ -11497,6 +12264,7 @@ body.pv-cart-open .pv-scroll-top-btn {
     }
 
     if (resetBtn) resetBtn.addEventListener("click", function () {
+      stopActiveVideo();
       srcImg.src = defaultSrc;
       currentBitmap = srcImg;
       resetBtn.hidden = true;
@@ -11723,20 +12491,37 @@ body.pv-cart-open .pv-scroll-top-btn {
     }
   }).catch(function () {});
 
-  // Native Hardware Back Button Support (Closes open modal/drawer or returns to Shop tab instead of exiting app)
+  // Unified Hardware Back Button + Double-Back-to-Exit Guard (Zero duplicate listeners)
+  var _pvIsAppMode = document.documentElement.classList.contains("pv-app-mode");
+  var _pvLastBackTs = 0;
+  if (_pvIsAppMode && window.history && window.history.pushState) {
+    try { window.history.pushState({ pvAppRoot: true }, ""); } catch (_) {}
+  }
   window.addEventListener("popstate", function () {
     var confBd = document.getElementById("pvConfirmBackdrop");
     if (confBd && confBd.classList.contains("open")) {
       closePvConfirm(false);
+      if (_pvIsAppMode) { try { history.pushState({ pvAppRoot: true }, ""); } catch (_) {} }
       return;
     }
     var openBackdrop = document.querySelector(".backdrop.open");
     if (openBackdrop) {
       closeAllOverlays();
+      if (_pvIsAppMode) { try { history.pushState({ pvAppRoot: true }, ""); } catch (_) {} }
       return;
     }
     if (state.tab !== "shop") {
       switchTab("shop");
+      if (_pvIsAppMode) { try { history.pushState({ pvAppRoot: true }, ""); } catch (_) {} }
+      return;
+    }
+    if (_pvIsAppMode) {
+      var now = Date.now();
+      if (now - _pvLastBackTs > 2200) {
+        _pvLastBackTs = now;
+        try { history.pushState({ pvAppRoot: true }, ""); } catch (_) {}
+        showToast("Press back again to exit ParadoVerse");
+      }
     }
   });
   // Overlay history state is handled cleanly inside openOverlay()
@@ -12153,30 +12938,695 @@ body.pv-cart-open .pv-scroll-top-btn {
     }, { passive: true });
   }
 
-  // 5. Double-Back-to-Exit Protection inside App Mode
-  if (isApp && window.history && window.history.pushState) {
-    try { window.history.pushState({ pvAppRoot: true }, ""); } catch (_) {}
-    var lastBackTs = 0;
-    window.addEventListener("popstate", function () {
-      var openBackdrop = document.querySelector(".backdrop.open");
-      var activeView = document.querySelector(".app-view.active");
-      var activeName = activeView ? activeView.getAttribute("data-view") : "shop";
-      if (openBackdrop || activeName !== "shop") {
-        try { window.history.pushState({ pvAppRoot: true }, ""); } catch (_) {}
-        return;
+})();
+</script>
+
+
+<script>
+(function () {
+  // === 1. REAL-TIME 60FPS CANVAS CINEMA & VFX DIRECTOR CONSOLE ===
+  var EDIT_PRESETS = {
+    viral: {
+      tag: "FAST VIRAL CUTS • 128 BPM",
+      hold: "92%", rhythm: "1.4s / Cut", eta: "24–48h", bpm: 128, serviceId: "svc-reels",
+      c1: "#0A84FF", c2: "#38BDF8", c3: "#A855F7",
+      frames: [
+        ["STOP SCROLLING", "WATCH THIS"],
+        ["99% CREATORS", "MISS THIS"],
+        ["RAW FOOTAGE", "→ VIRAL CUT"],
+        ["BEAT-SYNCED", "3D CAPTIONS"]
+      ]
+    },
+    cinematic: {
+      tag: "CINEMATIC STORYTELLING • 92 BPM",
+      hold: "89%", rhythm: "2.8s / Cut", eta: "2–4 days", bpm: 92, serviceId: "svc-yt",
+      c1: "#0EA5E9", c2: "#F59E0B", c3: "#38BDF8",
+      frames: [
+        ["EVERY FRAME", "TELLS A STORY"],
+        ["S-LOG3 RAW", "→ TEAL-ORANGE"],
+        ["ANAMORPHIC", "SOUND DESIGN"],
+        ["BUILT FOR", "MAX WATCH-TIME"]
+      ]
+    },
+    beat: {
+      tag: "HIGH-IMPACT VFX & BEAT-SYNC • 140 BPM",
+      hold: "95%", rhythm: "0.9s / Drop", eta: "2–5 days", bpm: 140, serviceId: "svc-vfx",
+      c1: "#EC4899", c2: "#38BDF8", c3: "#C084FC",
+      frames: [
+        ["WAIT FOR THE", "BASS DROP"],
+        ["SPEED RAMP", "+ GLOW VFX"],
+        ["3D CAMERA", "TRACKING LOCK"],
+        ["ZERO LAG", "60FPS EXPORT"]
+      ]
+    }
+  };
+
+  var curPreset = "viral";
+  var playing = true;
+  var soundOn = false;
+  var frameIdx = 0;
+  var phProgress = 0;
+  var audioCtx = null;
+  var fxShake = 0, fxChroma = 0, fxFlare = 0, fxRamp = 0, fxZoom = 0;
+  var beatEnergy = 0;
+  var lastBeatTime = 0;
+  var simFrameCount = 0;
+  var dirCanvas = document.getElementById("pvDirectorCanvas");
+  var dirCtx = dirCanvas && dirCanvas.getContext ? dirCanvas.getContext("2d") : null;
+  var particles = [];
+  for (var p = 0; p < 34; p++) {
+    particles.push({
+      x: Math.random(), y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.0025,
+      vy: -0.001 - Math.random() * 0.0025,
+      r: 1.2 + Math.random() * 2.8,
+      a: 0.25 + Math.random() * 0.6
+    });
+  }
+  var barHeights = new Array(24).fill(0.2);
+
+  function playStudioFx(type) {
+    if (!soundOn && type === "tick") return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      if (type === "bass") {
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(34, now + 0.28);
+        gain.gain.setValueAtTime(0.26, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.31);
+      } else if (type === "flare" || type === "ramp") {
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(type === "ramp" ? 220 : 520, now);
+        osc.frequency.exponentialRampToValueAtTime(type === "ramp" ? 880 : 1240, now + 0.18);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.21);
+      } else {
+        osc.type = type === "shake" ? "sawtooth" : "triangle";
+        osc.frequency.setValueAtTime(type === "shake" ? 110 : 135, now);
+        osc.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+        gain.gain.setValueAtTime(0.12, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(now); osc.stop(now + 0.13);
       }
-      var now = Date.now();
-      if (now - lastBackTs > 2200) {
-        lastBackTs = now;
-        try { window.history.pushState({ pvAppRoot: true }, ""); } catch (_) {}
-        var toast = document.getElementById("toast");
-        if (toast) {
-          toast.textContent = "Press back again to exit app";
-          toast.classList.add("show");
-          clearTimeout(window.__pvExitToastTimer);
-          window.__pvExitToastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2000);
+    } catch (_) {}
+  }
+
+  function fireFx(kind, btnEl) {
+    var badge = document.getElementById("pvEditFxBadge");
+    if (kind === "bass") { fxChroma = 1; fxZoom = 1; beatEnergy = 1; if (badge) badge.textContent = "FX: BASS DROP + RGB SPLIT"; }
+    else if (kind === "shake") { fxShake = 1; if (badge) badge.textContent = "FX: IMPACT CAMERA SHAKE"; }
+    else if (kind === "flare") { fxFlare = 1; if (badge) badge.textContent = "FX: ANAMORPHIC LENS FLARE"; }
+    else if (kind === "ramp") { fxRamp = 1; frameIdx = (frameIdx + 1) % EDIT_PRESETS[curPreset].frames.length; if (badge) badge.textContent = "FX: VELOCITY SPEED RAMP"; }
+    if (soundOn) playStudioFx(kind);
+    if (navigator.vibrate) { try { navigator.vibrate(10); } catch (_) {} }
+    if (btnEl) {
+      btnEl.classList.add("fired");
+      setTimeout(function () { btnEl.classList.remove("fired"); }, 220);
+    }
+  }
+
+  function renderEditPreset(key) {
+    curPreset = EDIT_PRESETS[key] ? key : "viral";
+    var cfg = EDIT_PRESETS[curPreset];
+    frameIdx = 0;
+    var tag = document.getElementById("pvEditStyleTag");
+    var hold = document.getElementById("pvEditHold");
+    var rhy = document.getElementById("pvEditRhythm");
+    var eta = document.getElementById("pvEditEta");
+    if (tag) tag.textContent = cfg.tag;
+    if (hold) hold.textContent = cfg.hold;
+    if (rhy) rhy.textContent = cfg.rhythm;
+    if (eta) eta.textContent = cfg.eta;
+    document.querySelectorAll("#pvEditPresets [data-edit-preset]").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-edit-preset") === curPreset);
+    });
+    fireFx("flare");
+  }
+
+  var dirVisible = true;
+  if (dirCanvas && window.IntersectionObserver) {
+    new IntersectionObserver(function (ents) {
+      dirVisible = Boolean(ents[0] && ents[0].isIntersecting);
+    }, { threshold: 0.05 }).observe(dirCanvas);
+  }
+
+  function drawDirectorFrame(ts) {
+    requestAnimationFrame(drawDirectorFrame);
+    if (!dirCtx || !dirCanvas || !dirVisible || document.hidden) return;
+    var r = dirCanvas.getBoundingClientRect();
+    if (r.width < 40 || r.height < 40) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr);
+    if (dirCanvas.width !== cw || dirCanvas.height !== ch) {
+      dirCanvas.width = cw; dirCanvas.height = ch;
+    }
+
+    var cfg = EDIT_PRESETS[curPreset];
+    var beatInterval = 60000 / cfg.bpm;
+    if (playing) {
+      simFrameCount++;
+      var speedMult = 1 + fxRamp * 3.2;
+      phProgress = (phProgress + 0.14 * speedMult) % 100;
+      var phEl = document.getElementById("pvEditPlayhead");
+      if (phEl) phEl.style.left = phProgress.toFixed(1) + "%";
+      if (ts - lastBeatTime >= beatInterval / (fxRamp > 0.2 ? 2 : 1)) {
+        lastBeatTime = ts;
+        beatEnergy = 0.95;
+        if (Math.floor(ts / beatInterval) % 4 === 0) {
+          frameIdx = (frameIdx + 1) % cfg.frames.length;
+          fxChroma = Math.max(fxChroma, 0.55);
+          fxZoom = Math.max(fxZoom, 0.5);
+        }
+        playStudioFx("tick");
+      }
+      if (simFrameCount % 4 === 0) {
+        var tcEl = document.getElementById("pvEditTimecode");
+        if (tcEl) {
+          var secs = Math.floor((simFrameCount / 60) % 60);
+          var frms = simFrameCount % 60;
+          tcEl.textContent = "00:00:" + (secs < 10 ? "0" : "") + secs + ":" + (frms < 10 ? "0" : "") + frms + " • 60 FPS";
         }
       }
+    }
+
+    // Decay FX smoothly
+    beatEnergy *= 0.88;
+    fxShake *= 0.84;
+    fxChroma *= 0.86;
+    fxFlare *= 0.91;
+    fxRamp *= 0.92;
+    fxZoom *= 0.87;
+
+    var ctx = dirCtx;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    var W = r.width, H = r.height;
+
+    // Camera Shake + Bass Zoom
+    var shX = (Math.random() - 0.5) * 14 * fxShake;
+    var shY = (Math.random() - 0.5) * 10 * fxShake;
+    var zScale = 1 + fxZoom * 0.055 + beatEnergy * 0.018;
+    ctx.translate(W / 2 + shX, H / 2 + shY);
+    ctx.scale(zScale, zScale);
+    ctx.translate(-W / 2, -H / 2);
+
+    // Rich Cinema Gradient Backdrop
+    var bg = ctx.createRadialGradient(W * 0.5, H * 0.42, 10, W * 0.5, H * 0.5, W * 0.72);
+    bg.addColorStop(0, curPreset === "cinematic" ? "#192D4A" : (curPreset === "beat" ? "#26123E" : "#122449"));
+    bg.addColorStop(0.6, "#081024");
+    bg.addColorStop(1, "#03060E");
+    ctx.fillStyle = bg;
+    ctx.fillRect(-20, -20, W + 40, H + 40);
+
+    // Speed-Ramp Light Streaks
+    if (fxRamp > 0.08) {
+      ctx.save();
+      ctx.strokeStyle = "rgba(56,189,248," + (fxRamp * 0.45).toFixed(2) + ")";
+      ctx.lineWidth = 1.6;
+      for (var s = 0; s < 14; s++) {
+        var sy = ((s * 37 + ts * 0.25) % H);
+        ctx.beginPath();
+        ctx.moveTo(0, sy);
+        ctx.lineTo(W, sy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Floating Cinematic Bokeh Particles
+    for (var i = 0; i < particles.length; i++) {
+      var pt = particles[i];
+      if (playing) {
+        pt.x = (pt.x + pt.vx * (1 + fxRamp * 6) + 1) % 1;
+        pt.y = (pt.y + pt.vy * (1 + fxRamp * 5) + 1) % 1;
+      }
+      ctx.beginPath();
+      ctx.arc(pt.x * W, pt.y * H, pt.r * (1 + beatEnergy * 0.35), 0, Math.PI * 2);
+      ctx.fillStyle = i % 2 === 0 ? "rgba(125,211,252," + pt.a + ")" : "rgba(192,132,252," + (pt.a * 0.8) + ")";
+      ctx.fill();
+    }
+
+    // Reactive Audio Spectrum Bars (Bottom)
+    var barW = Math.min(9, (W * 0.64) / barHeights.length - 3);
+    var totalBarW = barHeights.length * (barW + 3);
+    var startX = (W - totalBarW) / 2;
+    for (var b = 0; b < barHeights.length; b++) {
+      var targetH = playing ? (0.15 + Math.abs(Math.sin(ts * 0.008 + b * 0.55)) * (0.35 + beatEnergy * 0.65)) : 0.16;
+      barHeights[b] += (targetH - barHeights[b]) * 0.28;
+      var bh = barHeights[b] * (H * 0.2);
+      var bx = startX + b * (barW + 3);
+      var by = H - 22 - bh;
+      var bGrad = ctx.createLinearGradient(0, by, 0, H - 22);
+      bGrad.addColorStop(0, cfg.c2);
+      bGrad.addColorStop(1, cfg.c3);
+      ctx.fillStyle = bGrad;
+      ctx.fillRect(bx, by, barW, bh);
+    }
+
+    // Kinetic Typography with Real Chromatic RGB Split on Bass Drop
+    var pair = cfg.frames[frameIdx] || cfg.frames[0];
+    var fSize = Math.max(16, Math.min(30, W * 0.056));
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "800 " + fSize + "px Outfit, Inter, sans-serif";
+    var cy = H * 0.43;
+
+    if (fxChroma > 0.05) {
+      var off = fxChroma * 7;
+      ctx.fillStyle = "rgba(255, 69, 96, 0.72)";
+      ctx.fillText(pair[0], W / 2 - off, cy - fSize * 0.58);
+      ctx.fillText(pair[1], W / 2 - off, cy + fSize * 0.62);
+      ctx.fillStyle = "rgba(56, 189, 248, 0.72)";
+      ctx.fillText(pair[0], W / 2 + off, cy - fSize * 0.58);
+      ctx.fillText(pair[1], W / 2 + off, cy + fSize * 0.62);
+    }
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(pair[0], W / 2, cy - fSize * 0.58);
+
+    // Highlight Pill for Line 2
+    var line2W = ctx.measureText(pair[1]).width + 24;
+    var pillH = fSize * 1.24;
+    var pillGrad = ctx.createLinearGradient(W / 2 - line2W / 2, cy, W / 2 + line2W / 2, cy + pillH);
+    pillGrad.addColorStop(0, cfg.c1);
+    pillGrad.addColorStop(1, cfg.c3);
+    ctx.fillStyle = pillGrad;
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(W / 2 - line2W / 2, cy + fSize * 0.62 - pillH / 2, line2W, pillH, 10);
+    else ctx.rect(W / 2 - line2W / 2, cy + fSize * 0.62 - pillH / 2, line2W, pillH);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillText(pair[1], W / 2, cy + fSize * 0.62);
+
+    // Anamorphic Lens Flare Sweep
+    if (fxFlare > 0.04) {
+      var fxX = W * (1 - fxFlare);
+      var flGrad = ctx.createLinearGradient(0, cy, W, cy);
+      flGrad.addColorStop(0, "rgba(56,189,248,0)");
+      flGrad.addColorStop(Math.max(0.05, Math.min(0.95, 1 - fxFlare)), "rgba(186,230,253," + (fxFlare * 0.85).toFixed(2) + ")");
+      flGrad.addColorStop(1, "rgba(168,85,247,0)");
+      ctx.fillStyle = flGrad;
+      ctx.fillRect(0, cy - 3, W, 6);
+      var orb = ctx.createRadialGradient(fxX, cy, 2, fxX, cy, W * 0.22);
+      orb.addColorStop(0, "rgba(255,255,255," + (fxFlare * 0.75).toFixed(2) + ")");
+      orb.addColorStop(0.4, "rgba(56,189,248," + (fxFlare * 0.35).toFixed(2) + ")");
+      orb.addColorStop(1, "rgba(56,189,248,0)");
+      ctx.fillStyle = orb;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Cinema 2.39:1 Letterbox Bars on Cinematic Preset
+    if (curPreset === "cinematic") {
+      ctx.fillStyle = "rgba(0,0,0,0.72)";
+      var barH = Math.round(H * 0.085);
+      ctx.fillRect(0, 0, W, barH);
+      ctx.fillRect(0, H - barH, W, barH);
+    }
+
+    ctx.restore();
+  }
+  if (dirCtx) requestAnimationFrame(drawDirectorFrame);
+
+  var playBtn = document.getElementById("pvEditPlayBtn");
+  if (playBtn) {
+    playBtn.textContent = "⏸ Pause Timeline";
+    playBtn.addEventListener("click", function () {
+      playing = !playing;
+      playBtn.textContent = playing ? "⏸ Pause Timeline" : "▶ Play Timeline";
+    });
+  }
+  var soundBtn = document.getElementById("pvEditSoundBtn");
+  if (soundBtn) {
+    soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "🔊 Beat SFX: ON" : "🔇 Beat SFX: OFF";
+      if (soundOn) { playing = true; if (playBtn) playBtn.textContent = "⏸ Pause Timeline"; playStudioFx("bass"); }
+    });
+  }
+  document.querySelectorAll("#pvEditPresets [data-edit-preset]").forEach(function (btn) {
+    btn.addEventListener("click", function () { renderEditPreset(btn.getAttribute("data-edit-preset")); });
+  });
+  document.querySelectorAll("#pvFxPads [data-fx]").forEach(function (btn) {
+    btn.addEventListener("click", function () { fireFx(btn.getAttribute("data-fx"), btn); });
+  });
+  var orderStyleBtn = document.getElementById("pvEditOrderStyleBtn");
+  if (orderStyleBtn) {
+    orderStyleBtn.addEventListener("click", function () {
+      var cfg = EDIT_PRESETS[curPreset];
+      if (window.pvOrderServiceDirect) window.pvOrderServiceDirect(cfg.serviceId, "Requested Edit Style: " + cfg.tag);
+    });
+  }
+
+  // === 2. VIRAL REEL HOOK & SCRIPT LAB (FIXED DIRECT SERVICE ROUTING) ===
+  var HOOK_DB = {
+    creator: {
+      bold: [
+        { h: "Stop editing your Reels like it's 2022 — this 3-second trick doubled my watch time.", m: "Best with: Fast Viral Cuts + Dynamic Captions • 9:16" },
+        { h: "Nobody talks about why your best videos die at 200 views. Watch till second 4.", m: "Best with: Punch-in Zoom + Beat SFX • 24–48h Delivery" },
+        { h: "I tested 10 editing styles so you don't have to — #3 broke the algorithm.", m: "Best with: Speed Ramps + 3D Captions • High Retention" }
+      ],
+      story: [
+        { h: "6 months ago I had zero reach and a phone camera. Here is the exact frame that changed everything.", m: "Best with: Cinema Teal-Orange LUT + Risers" },
+        { h: "Everyone sees the final viral Reel. Nobody sees the 14 hours behind this 30-second cut.", m: "Best with: BTS Split-Screen + Moody Grade" },
+        { h: "If I had to start from 0 followers today, I would only post this one format.", m: "Best with: Clean Minimal Captions + Sound Design" }
+      ],
+      curiosity: [
+        { h: "Watch the top-left corner closely — 95% of people miss this edit transition.", m: "Best with: Masking VFX + Whoosh SFX" },
+        { h: "Why does this 15-second clip feel like a Netflix trailer? Look at the sound layer.", m: "Best with: Cinematic Grade + Layered SFX" },
+        { h: "Pause at 0:04 and tell me if you caught the hidden detail.", m: "Best with: Fast Loop Cut + Retention Hook" }
+      ]
+    },
+    music: {
+      bold: [
+        { h: "Drop everything — this 15-second chorus edit is about to take over your feed.", m: "Best with: Beat-Synced Cuts + Glow VFX + IG Promo" },
+        { h: "Skip the first 3 seconds and you'll miss the cleanest beat drop of the year.", m: "Best with: Speed Ramp + Flash Transitions" },
+        { h: "Turn your volume up to 80% before this transition hits.", m: "Best with: Lyric Visualizer + 9+ Page Promo Wave" }
+      ],
+      story: [
+        { h: "Recorded this verse at 2 AM in a quiet room — watch what happens when the visuals kick in.", m: "Best with: Moody Neon LUT + Lyric Animation" },
+        { h: "This song was sitting unreleased on my drive until we cut this teaser.", m: "Best with: Cinematic Teaser Cut + Song Promo" },
+        { h: "Every lyric in this chorus has a hidden visual transition.", m: "Best with: Kinetic Typography + VFX" }
+      ],
+      curiosity: [
+        { h: "Can a 20-second visual teaser make an indie track sound like a movie soundtrack?", m: "Best with: Cinema LUT + 3D Title Reveal" },
+        { h: "Wait for the beat switch at 0:07 — headphones recommended.", m: "Best with: Beat-Synced SFX + Song Promotion" },
+        { h: "Raw studio clip vs. ParadoVerse music video grade — which hits harder?", m: "Best with: Split-Screen Proof + VFX" }
+      ]
+    },
+    business: {
+      bold: [
+        { h: "Your product isn't the problem — your first 3 seconds of video are costing you sales.", m: "Best with: Product Promo Edit + Dynamic Captions" },
+        { h: "We turned a plain phone shoot into a high-converting ad in 48 hours.", m: "Best with: Motion Graphics + CTA Overlay" },
+        { h: "Don't boost another post until your Reel passes this 3-second scroll test.", m: "Best with: Viral Ad Hook + Paid Promo" }
+      ],
+      story: [
+        { h: "How a small local brand beat big-budget ads using one 30-second vertical story.", m: "Best with: Storytelling Cut + Clean Brand Titles" },
+        { h: "Behind every viral product launch is a visual hook people actually finish watching.", m: "Best with: Brand Campaign + Motion GFX" },
+        { h: "From raw unboxing footage to studio-grade commercial — watch the breakdown.", m: "Best with: VFX Compositing + Color Grade" }
+      ],
+      curiosity: [
+        { h: "Spot the 3 visual triggers that make viewers click 'Order Now' on this ad.", m: "Best with: Kinetic Callouts + Sound Hits" },
+        { h: "Why do luxury brands cut their Reels 2x slower — and when should you cut 2x faster?", m: "Best with: Split Pacing Comparison" },
+        { h: "Would you trust this brand from clip A or clip B? Look at the color grade.", m: "Best with: Before/After LUT + Brand Pack" }
+      ]
+    },
+    fitness: {
+      bold: [
+        { h: "No excuses. 30 seconds of pure discipline — synced to every single beat.", m: "Best with: Aggressive Speed Ramps + Bass Hits" },
+        { h: "Watch the transformation hit on the exact frame the beat drops.", m: "Best with: Beat-Sync Flash + Contrast LUT" },
+        { h: "If your gym Reels look flat, it's not your lighting — it's your color grade.", m: "Best with: Moody Dark LUT + Crisp Sharpening" }
+      ],
+      story: [
+        { h: "Day 1 vs Day 90 — no shortcuts, just the real journey in 25 seconds.", m: "Best with: Emotional Pacing + Cinematic Sound" },
+        { h: "Everyone wants the result. Nobody records the 5 AM sessions.", m: "Best with: Film Grain + Slow-Mo Ramps" },
+        { h: "One decision changed my entire year. Watch till the end.", m: "Best with: Storytelling Captions + Riser SFX" }
+      ],
+      curiosity: [
+        { h: "Watch how one camera angle + speed ramp turns a normal set into a movie scene.", m: "Best with: 60fps Flow + Camera Shake VFX" },
+        { h: "Can you spot the exact millisecond the transition switches outfits?", m: "Best with: Seamless Whip-Pan VFX" },
+        { h: "Raw gym phone clip → cinematic athlete edit in 24 hours.", m: "Best with: Viral Reel Punch LUT" }
+      ]
+    },
+    gaming: {
+      bold: [
+        { h: "1v4 clutch synced to the beat — don't blink at 0:05.", m: "Best with: Velocity Edit + Impact Shake + Glow" },
+        { h: "This isn't a normal montage — every gunshot is on the snare.", m: "Best with: Beat-Sync SFX + 3D Camera Motion" },
+        { h: "POV: You unlocked main-character mode in the final circle.", m: "Best with: Anime-Style VFX + Speed Ramp" }
+      ],
+      story: [
+        { h: "Down 0-3 in the final round — here's how we pulled off the impossible comeback.", m: "Best with: Tension Riser + Cinematic Subtitles" },
+        { h: "Raw 1080p gameplay clip turned into a 4K-feel trailer edit.", m: "Best with: Glow Compositing + Sound Design" },
+        { h: "The moment the entire lobby went silent.", m: "Best with: Slow-Mo Freeze + Impact Hit" }
+      ],
+      curiosity: [
+        { h: "Rate this transition from 1 to 10 — took 4 layers of rotoscoping.", m: "Best with: Pro VFX & Masking" },
+        { h: "Wait for the 3D skybox swap at second 6.", m: "Best with: Motion VFX + Neon Night LUT" },
+        { h: "Which edit hits harder — clean velocity or full VFX overdrive?", m: "Best with: Split Showcase + Gaming Pack" }
+      ]
+    }
+  };
+
+  var curNiche = "creator", curTone = "bold";
+  function renderHooks() {
+    var box = document.getElementById("pvHookResults");
+    if (!box) return;
+    var list = (HOOK_DB[curNiche] && HOOK_DB[curNiche][curTone]) || HOOK_DB.creator.bold;
+    box.innerHTML = list.map(function (item, i) {
+      return '<div class="pv-hook-card"><div class="pv-hook-text">"' + item.h + '"</div><div class="pv-hook-meta">' + item.m + '</div><div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" class="btn ghost sm" data-copy-hook="' + i + '" style="flex:1;">Copy Hook</button><button type="button" class="btn sm" data-use-hook="' + i + '" style="flex:1.3;">Edit This Reel &rarr;</button></div></div>';
+    }).join("");
+  }
+  function openHookLab() {
+    var bd = document.getElementById("pvHookLabBackdrop");
+    if (!bd) return;
+    renderHooks();
+    document.querySelectorAll(".backdrop.open").forEach(function (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); });
+    bd.classList.add("open"); bd.setAttribute("aria-hidden", "false");
+    document.body.classList.add("pv-modal-open");
+  }
+  function closeHookLab() {
+    var bd = document.getElementById("pvHookLabBackdrop");
+    if (!bd) return;
+    bd.classList.remove("open"); bd.setAttribute("aria-hidden", "true");
+    if (!document.querySelector(".backdrop.open")) document.body.classList.remove("pv-modal-open");
+  }
+  var heroHookBtn = document.getElementById("heroHookLabBtn");
+  var storyHookBtn = document.getElementById("appStoryHookBtn");
+  var closeHookBtn = document.getElementById("pvHookLabCloseBtn");
+  var hookBd = document.getElementById("pvHookLabBackdrop");
+  if (heroHookBtn) heroHookBtn.addEventListener("click", openHookLab);
+  if (storyHookBtn) storyHookBtn.addEventListener("click", openHookLab);
+  if (closeHookBtn) closeHookBtn.addEventListener("click", closeHookLab);
+  if (hookBd) hookBd.addEventListener("click", function (e) { if (e.target === hookBd) closeHookLab(); });
+  document.querySelectorAll("#pvHookNichePills [data-h-niche]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      curNiche = btn.getAttribute("data-h-niche");
+      document.querySelectorAll("#pvHookNichePills [data-h-niche]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      renderHooks();
+    });
+  });
+  document.querySelectorAll("#pvHookTonePills [data-h-tone]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      curTone = btn.getAttribute("data-h-tone");
+      document.querySelectorAll("#pvHookTonePills [data-h-tone]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+      renderHooks();
+    });
+  });
+  var hookResultsEl = document.getElementById("pvHookResults");
+  if (hookResultsEl) {
+    hookResultsEl.addEventListener("click", function (e) {
+      var list = (HOOK_DB[curNiche] && HOOK_DB[curNiche][curTone]) || HOOK_DB.creator.bold;
+      var cp = e.target.closest("[data-copy-hook]");
+      if (cp) {
+        var idx = Number(cp.getAttribute("data-copy-hook"));
+        var txt = list[idx] ? list[idx].h : "";
+        if (txt && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
+        var tEl = document.getElementById("toastEl");
+        if (tEl) {
+          tEl.textContent = "Hook copied to clipboard ✓";
+          tEl.classList.add("show");
+          clearTimeout(window.__pvHookToastT);
+          window.__pvHookToastT = setTimeout(function () { tEl.classList.remove("show"); }, 2200);
+        }
+        return;
+      }
+      var useBtn = e.target.closest("[data-use-hook]");
+      if (useBtn) {
+        var uIdx = Number(useBtn.getAttribute("data-use-hook"));
+        var uTxt = list[uIdx] ? list[uIdx].h : "";
+        closeHookLab();
+        var svcTarget = curNiche === "music" ? "svc-lyric" : (curNiche === "gaming" ? "svc-vfx" : "svc-reels");
+        if (window.pvOrderServiceDirect) window.pvOrderServiceDirect(svcTarget, "Hook: " + uTxt);
+      }
+    });
+  }
+
+  // === 3. LIVE ACTIVE ORDER ISLAND CLICK ===
+  var liveIsland = document.getElementById("pvAppLiveOrderBar");
+  if (liveIsland) {
+    liveIsland.addEventListener("click", function () {
+      var ordTab = document.querySelector('.bottom-nav [data-tab="orders"]') || document.querySelector('.top-tab[data-tab="orders"]');
+      if (ordTab) ordTab.click();
+    });
+  }
+
+  // === 4. FULL OFFLINE STUDIO SHIELD + BEAT-DROP TIMING MINI-GAME ===
+  var offShield = document.getElementById("pvOfflineShield");
+  var offBar = document.getElementById("pvOfflineBar");
+  var offRetryBtn = document.getElementById("pvOffRetryBtn");
+  var offBrowseBtn = document.getElementById("pvOffBrowseBtn");
+  var offDismissed = (window.location.search || "").indexOf("offline=1") !== -1;
+
+  function renderOfflineVault() {
+    var listEl = document.getElementById("pvOffOrdersList");
+    var cntEl = document.getElementById("pvOffOrdersCount");
+    if (!listEl) return;
+    var orders = [];
+    try { orders = JSON.parse(localStorage.getItem("pv_shared_orders_v1") || "[]") || []; } catch (_) {}
+    if (cntEl) cntEl.textContent = orders.length + " Saved";
+    if (!orders.length) {
+      listEl.innerHTML = '<div style="font-size:11.6px;color:var(--text-muted);text-align:center;padding:8px 0;">No cached orders on this device yet.</div>';
+      return;
+    }
+    listEl.innerHTML = orders.slice(0, 4).map(function (o) {
+      return '<div class="pv-off-order-mini"><div style="min-width:0;"><strong style="color:#7DD3FC;">' + String(o.orderId || "PV-ORDER") + '</strong><div style="font-size:10.8px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + String(o.clientName || "Order") + ' &bull; ₹' + Number(o.total || 0).toLocaleString("en-IN") + '</div></div><span class="status-pill status-' + String(o.status || "Ordered").replace(/[^A-Za-z]/g, "") + '">' + String(o.status || "Ordered") + '</span></div>';
+    }).join("");
+  }
+
+  function openOfflineShield() {
+    if (!offShield) return;
+    renderOfflineVault();
+    offShield.hidden = false;
+    requestAnimationFrame(function () { offShield.classList.add("show"); });
+    startOffGame();
+  }
+  function closeOfflineShield() {
+    if (!offShield) return;
+    offShield.classList.remove("show");
+    stopOffGame();
+    setTimeout(function () { if (!offShield.classList.contains("show")) offShield.hidden = true; }, 260);
+  }
+
+  function checkOfflineState(forceOpen) {
+    if (navigator.onLine === false) {
+      if (forceOpen || !offDismissed) openOfflineShield();
+    } else {
+      offDismissed = false;
+      closeOfflineShield();
+    }
+  }
+
+  if (offBar) offBar.addEventListener("click", function () { openOfflineShield(); });
+  if (offBrowseBtn) offBrowseBtn.addEventListener("click", function () { offDismissed = true; closeOfflineShield(); });
+  if (offRetryBtn) {
+    offRetryBtn.addEventListener("click", function () {
+      offRetryBtn.textContent = "Checking...";
+      fetch("./manifest.json?ping=" + Date.now(), { cache: "no-store" }).then(function (r) {
+        if (r && r.ok) {
+          offDismissed = false;
+          closeOfflineShield();
+          window.location.reload();
+        } else throw new Error("offline");
+      }).catch(function () {
+        offRetryBtn.textContent = "Still Offline — Retry ↻";
+        setTimeout(function () { offRetryBtn.textContent = "Retry Connection ↻"; }, 1800);
+      });
+    });
+  }
+  window.addEventListener("offline", function () { offDismissed = false; checkOfflineState(true); });
+  window.addEventListener("online", function () { closeOfflineShield(); });
+  setTimeout(function () { checkOfflineState(false); }, 200);
+
+  // Beat-Drop Timing Mini-Game inside Offline Shield
+  var gCanvas = document.getElementById("pvOffGameCanvas");
+  var gCtx = gCanvas && gCanvas.getContext ? gCanvas.getContext("2d") : null;
+  var gRaf = 0, gScore = 0, gBest = 0, gRing = 1.0, gSpeed = 0.014, gFeedback = "", gFeedbackAlpha = 0, gFeedbackColor = "#38BDF8";
+  try { gBest = Number(localStorage.getItem("pv_off_game_best") || 0) || 0; } catch (_) {}
+  var gBestEl = document.getElementById("pvOffGameBest");
+  if (gBestEl) gBestEl.textContent = String(gBest);
+
+  function drawOffGame() {
+    gRaf = requestAnimationFrame(drawOffGame);
+    if (!gCtx || !gCanvas || !offShield || offShield.hidden) return;
+    var r = gCanvas.getBoundingClientRect();
+    if (r.width < 40) return;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var gw = Math.round(r.width * dpr), gh = Math.round(r.height * dpr);
+    if (gCanvas.width !== gw || gCanvas.height !== gh) { gCanvas.width = gw; gCanvas.height = gh; }
+    var ctx = gCtx;
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    var W = r.width, H = r.height, cx = W / 2, cy = H / 2;
+    ctx.fillStyle = "#040814";
+    ctx.fillRect(0, 0, W, H);
+
+    gRing -= gSpeed;
+    if (gRing < 0.08) {
+      gRing = 1.0;
+      gScore = 0;
+      gSpeed = 0.014;
+      gFeedback = "MISSED"; gFeedbackColor = "#F87171"; gFeedbackAlpha = 1;
+      var scEl = document.getElementById("pvOffGameScore");
+      if (scEl) scEl.textContent = "0";
+    }
+
+    var targetR = Math.min(W, H) * 0.25;
+    var maxR = Math.min(W, H) * 0.46;
+    var curR = Math.max(8, gRing * maxR);
+
+    // Target Ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, targetR, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,255,255,0.68)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Shrinking Beat Ring
+    ctx.beginPath();
+    ctx.arc(cx, cy, curR, 0, Math.PI * 2);
+    ctx.strokeStyle = Math.abs(curR - targetR) < 11 ? "#30D158" : "#38BDF8";
+    ctx.lineWidth = 3.5;
+    ctx.stroke();
+
+    // Center Tap Dot
+    ctx.beginPath();
+    ctx.arc(cx, cy, 12, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(56,189,248,0.22)";
+    ctx.fill();
+    ctx.fillStyle = "#BAE6FD";
+    ctx.font = "800 10px Outfit, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("TAP", cx, cy);
+
+    if (gFeedbackAlpha > 0.02) {
+      ctx.fillStyle = gFeedbackColor;
+      ctx.globalAlpha = gFeedbackAlpha;
+      ctx.font = "800 15px Outfit, sans-serif";
+      ctx.fillText(gFeedback, cx, 22);
+      gFeedbackAlpha *= 0.93;
+    }
+    ctx.restore();
+  }
+  function startOffGame() { if (gCtx && !gRaf) gRaf = requestAnimationFrame(drawOffGame); }
+  function stopOffGame() { if (gRaf) { cancelAnimationFrame(gRaf); gRaf = 0; } }
+
+  if (gCanvas) {
+    gCanvas.addEventListener("pointerdown", function () {
+      var r = gCanvas.getBoundingClientRect();
+      var targetR = Math.min(r.width, r.height) * 0.25;
+      var curR = gRing * Math.min(r.width, r.height) * 0.46;
+      var diff = Math.abs(curR - targetR);
+      if (diff <= 9) {
+        gScore += 2; gFeedback = "PERFECT SYNC! +2"; gFeedbackColor = "#30D158";
+        gSpeed = Math.min(0.032, gSpeed + 0.0012);
+        if (navigator.vibrate) { try { navigator.vibrate(14); } catch (_) {} }
+      } else if (diff <= 19) {
+        gScore += 1; gFeedback = "GREAT +1"; gFeedbackColor = "#38BDF8";
+        gSpeed = Math.min(0.03, gSpeed + 0.0007);
+      } else {
+        gScore = 0; gSpeed = 0.014; gFeedback = "OFF BEAT!"; gFeedbackColor = "#F87171";
+      }
+      gRing = 1.0; gFeedbackAlpha = 1;
+      if (gScore > gBest) {
+        gBest = gScore;
+        try { localStorage.setItem("pv_off_game_best", String(gBest)); } catch (_) {}
+      }
+      var scEl = document.getElementById("pvOffGameScore");
+      var bsEl = document.getElementById("pvOffGameBest");
+      if (scEl) scEl.textContent = String(gScore);
+      if (bsEl) bsEl.textContent = String(gBest);
     });
   }
 })();
