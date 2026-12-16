@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03060E">
-<meta name="pv-app-version" content="2.2">
+<meta name="pv-app-version" content="2.3">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -4613,6 +4613,268 @@ html.pv-app-mode .bottom-nav {
   font-size: 12px;
   gap: 6px;
                               }
+
+/* === v2.3: Bulletproof Anti-Desktop-Site App Lock, Zero Header Overlap & Native App Polish === */
+
+/* 1. Desktop & Tablet Website Header Zero-Overlap Guarantee */
+@media (max-width: 1220px) {
+  .brand-sub { display: none !important; }
+  .cmd-kbd { display: none !important; }
+  .cmd-search-btn { width: 34px; padding: 0; justify-content: center; }
+  .top-tab { padding: 6px 10px; font-size: 12px; }
+}
+@media (max-width: 1040px) {
+  .top-tabs { display: none !important; }
+  .bottom-nav { display: grid !important; }
+  .float-cart-bar { bottom: 84px; border-radius: 26px; }
+  body { padding-bottom: 148px; }
+  .header-left { flex: 0 1 auto !important; }
+  .header-right { flex: 0 0 auto !important; }
+}
+header.app-header .header-row {
+  flex-wrap: nowrap;
+}
+header.app-header .header-left {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+header.app-header .top-tabs {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+header.app-header .top-tabs::-webkit-scrollbar { display: none; }
+
+/* 2. APP MODE HARD LOCK: Never render Desktop Layout inside App even if Chrome Desktop Site is ON */
+html.pv-app-mode .top-tabs {
+  display: none !important;
+}
+html.pv-app-mode .bottom-nav {
+  display: grid !important;
+}
+html.pv-app-mode .brand-sub,
+html.pv-app-mode .aura-orb-btn,
+html.pv-app-mode .cmd-kbd,
+html.pv-app-mode #headerCartTotal,
+html.pv-app-mode .float-cart-sub {
+  display: none !important;
+}
+html.pv-app-mode .cmd-search-btn {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  justify-content: center !important;
+}
+html.pv-app-mode .wrap {
+  width: calc(100% - 14px) !important;
+  max-width: 560px !important;
+  margin-inline: auto !important;
+}
+html.pv-app-mode main.app-main {
+  padding: 10px 0 18px !important;
+}
+html.pv-app-mode body {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html.pv-app-mode .header-row {
+  gap: 5px !important;
+  min-height: 48px !important;
+  padding: 5px 0 !important;
+}
+html.pv-app-mode .header-left {
+  gap: 5px !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+html.pv-app-mode .icon-btn {
+  width: 30px !important;
+  height: 30px !important;
+  flex-shrink: 0 !important;
+}
+html.pv-app-mode .brand-logo-ring {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 2px !important;
+}
+html.pv-app-mode .brand-name {
+  font-size: 12px !important;
+  letter-spacing: 0.04em !important;
+}
+html.pv-app-mode .header-right {
+  gap: 4px !important;
+  flex-shrink: 0 !important;
+}
+html.pv-app-mode .hdr-mini-btn {
+  height: 25px !important;
+  line-height: 23px !important;
+  padding: 0 7px !important;
+  font-size: 10px !important;
+  max-width: 78px !important;
+}
+html.pv-app-mode .notif-bell-btn {
+  width: 30px !important;
+  height: 30px !important;
+}
+html.pv-app-mode #openCartBtn {
+  height: 29px !important;
+  padding: 0 8px !important;
+  font-size: 11px !important;
+  gap: 4px !important;
+}
+html.pv-app-mode .product-grid,
+html.pv-app-mode .team-grid,
+html.pv-app-mode .net-grid,
+html.pv-app-mode .orders-list,
+html.pv-app-mode .acc-grid,
+html.pv-app-mode .co-grid,
+html.pv-app-mode .pv-an-charts {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+html.pv-app-mode .stats-grid,
+html.pv-app-mode .pv-fin-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+html.pv-app-mode .p-card,
+html.pv-app-mode .order-card,
+html.pv-app-mode .net-box,
+html.pv-app-mode .admin-banner,
+html.pv-app-mode .orders-support-card,
+html.pv-app-mode .team-contact-card,
+html.pv-app-mode .acc-card {
+  padding: 13px 14px !important;
+  border-radius: 22px !important;
+}
+html.pv-app-mode .p-price { font-size: 17px !important; }
+html.pv-app-mode .p-card h3 { font-size: 15px !important; }
+html.pv-app-mode .p-card p { font-size: 12px !important; }
+html.pv-app-mode .float-cart-bar {
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
+  width: min(calc(100% - 20px), 460px) !important;
+  padding: 9px 12px 9px 15px !important;
+  border-radius: 24px !important;
+}
+html.pv-app-mode .bottom-nav {
+  width: min(calc(100% - 14px), 480px) !important;
+  bottom: max(10px, env(safe-area-inset-bottom, 10px)) !important;
+}
+html.pv-app-mode .form-grid-2 {
+  grid-template-columns: 1fr !important;
+}
+html.pv-app-mode .pv-vfx-stage {
+  aspect-ratio: 16 / 10 !important;
+  max-height: 230px !important;
+}
+html.pv-app-mode .pv-vfx-scope {
+  width: 96px !important;
+  height: 42px !important;
+}
+html.pv-app-mode #checkoutFormView {
+  padding: 10px 12px max(24px, calc(env(safe-area-inset-bottom, 0px) + 18px)) !important;
+  justify-content: flex-start !important;
+}
+html.pv-app-mode .co-shell {
+  height: auto !important;
+  justify-content: flex-start !important;
+}
+html.pv-app-mode .co-card-title { display: none !important; }
+html.pv-app-mode .co-card { padding: 10px 12px !important; border-radius: 18px !important; gap: 6px !important; }
+html.pv-app-mode #cartBackdrop .drawer-panel .panel-foot {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+/* When Chrome Desktop Site forces 980px viewport, ensure 100%-relative sizing works cleanly with zoom */
+html.pv-desktop-site-shield .modal-panel,
+html.pv-desktop-site-shield .drawer-panel {
+  max-width: 100% !important;
+}
+html.pv-desktop-site-shield #checkoutBackdrop .modal-panel,
+html.pv-desktop-site-shield #orderDetailBackdrop .modal-panel {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+}
+html.pv-desktop-site-shield .bottom-nav {
+  width: calc(100% - 14px) !important;
+  max-width: 440px !important;
+}
+
+/* 3. Native Pull-to-Refresh Pill (App Mode) */
+.pv-ptr-indicator {
+  position: fixed;
+  top: max(62px, calc(env(safe-area-inset-top, 0px) + 58px));
+  left: 50%;
+  transform: translate3d(-50%, -70px, 0) scale(0.85);
+  z-index: 150;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #122140, #081022);
+  border: 1px solid rgba(125, 211, 252, 0.52);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #38BDF8;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.22s var(--ease);
+}
+.pv-ptr-indicator.pulling {
+  transition: none;
+}
+.pv-ptr-indicator.refreshing {
+  opacity: 1;
+  transform: translate3d(-50%, 8px, 0) scale(1);
+}
+.pv-ptr-indicator.refreshing svg {
+  animation: pvSpin 0.7s linear infinite;
+}
+
+/* 4. Smooth Scroll-to-Top Floating Button (Website & App) */
+.pv-scroll-top-btn {
+  position: fixed;
+  right: 14px;
+  bottom: 92px;
+  z-index: 135;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  background: linear-gradient(145deg, rgba(16, 29, 56, 0.96), rgba(7, 13, 28, 0.98));
+  color: #7DD3FC;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 14px, 0) scale(0.9);
+  transition: opacity 0.22s ease, transform 0.24s var(--ease), border-color 0.16s ease;
+}
+.pv-scroll-top-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+.pv-scroll-top-btn:hover {
+  border-color: rgba(125, 211, 252, 0.8);
+  color: #fff;
+}
+body.pv-modal-open .pv-scroll-top-btn,
+body.pv-cart-open .pv-scroll-top-btn {
+  display: none !important;
+}
+@media (min-width: 1041px) {
+  html:not(.pv-app-mode) .pv-scroll-top-btn {
+    bottom: 24px;
+    right: 24px;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4646,14 +4908,61 @@ html.pv-app-mode .bottom-nav {
     }
   }
 
-  // Only treat a real browser-installed standalone window as the app.
-  // An ordinary Android WebView/browser tab is not proof of installation.
-  var isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+  // Detect Installed PWA, Android TWA/APK (Median/GoNative/Capacitor/WebView), or ?mode=app
+  var ua = navigator.userAgent || "";
+  var isStandalone = (window.matchMedia && (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      window.matchMedia("(display-mode: minimal-ui)").matches
+    ))
     || window.navigator.standalone === true
+    || (document.referrer || "").indexOf("android-app://") === 0
+    || Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform())
+    || /gonative|median|; wv\)/i.test(ua)
     || (window.location.search || "").indexOf("mode=app") !== -1;
+
+  // Anti-Desktop-Site Shield: even if Chrome Desktop Site is ON, keep App Mode strictly mobile 1:1
+  function syncAppViewportShield() {
+    var root = document.documentElement;
+    if (!root.classList.contains("pv-app-mode")) {
+      root.style.zoom = "";
+      root.classList.remove("pv-desktop-site-shield");
+      return;
+    }
+    var vp = document.querySelector('meta[name="viewport"]');
+    var appVp = "width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover";
+    if (vp && vp.getAttribute("content") !== appVp) {
+      vp.setAttribute("content", appVp);
+    }
+    var iw = window.innerWidth || 0;
+    var sw = Math.min(window.screen.width || 9999, window.screen.height || 9999);
+    var isCoarse = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+    var hasTouch = (navigator.maxTouchPoints || 0) > 0;
+    var dpr = window.devicePixelRatio || 1;
+    var isMobileHardware = (sw > 0 && sw <= 600) || (isCoarse && hasTouch) || (hasTouch && dpr >= 1.75);
+    // Chrome Desktop Site typically forces layout viewport to ~980px on mobile screens
+    if (isMobileHardware && iw >= 760) {
+      var targetMobileW = (sw >= 320 && sw <= 520) ? sw : 390;
+      var zoomVal = Math.min(2.85, Math.max(1.45, iw / targetMobileW));
+      root.style.zoom = zoomVal.toFixed(3);
+      root.classList.add("pv-desktop-site-shield");
+    } else {
+      root.style.zoom = "";
+      root.classList.remove("pv-desktop-site-shield");
+    }
+  }
+  window.pvSyncAppViewportShield = syncAppViewportShield;
 
   if (isStandalone) {
     document.documentElement.classList.add("pv-app-mode");
+    syncAppViewportShield();
+    window.addEventListener("resize", syncAppViewportShield, { passive: true });
+    window.addEventListener("orientationchange", function () {
+      setTimeout(syncAppViewportShield, 120);
+    }, { passive: true });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") syncAppViewportShield();
+    });
     finished = true;
     if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
     return;
@@ -4680,6 +4989,12 @@ html.pv-app-mode .bottom-nav {
 
 <div class="pv-bg" aria-hidden="true"></div>
 <div class="pv-offline-bar" id="pvOfflineBar" role="status" aria-live="polite">Offline — Showing cached app</div>
+<div class="pv-ptr-indicator" id="pvPtrIndicator" aria-hidden="true">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+</div>
+<button type="button" class="pv-scroll-top-btn" id="pvScrollTopBtn" aria-label="Scroll to top" title="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
 
 <!-- Live Real-Time Drop-Down Notification -->
 <div class="order-notif-drop" id="adminOrderNotif" role="alert" aria-live="assertive">
@@ -5272,7 +5587,7 @@ html.pv-app-mode .bottom-nav {
 <div class="backdrop left" id="menuBackdrop" aria-hidden="true">
   <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="panel-head">
-      <h3 style="display:inline-flex;align-items:center;gap:8px;">PARADOVERSE <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(125,211,252,0.38);color:#BAE6FD;letter-spacing:0.03em;">v2.2</span></h3>
+      <h3 style="display:inline-flex;align-items:center;gap:8px;">PARADOVERSE <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(125,211,252,0.38);color:#BAE6FD;letter-spacing:0.03em;">v2.3</span></h3>
       <button type="button" class="close-x" id="closeMenuBtn" aria-label="Close menu">&times;</button>
     </div>
     <div class="panel-body">
@@ -11700,6 +12015,169 @@ html.pv-app-mode .bottom-nav {
         try { navigator.vibrate(8); } catch (_) {}
       }
     }, { passive: true });
+  }
+})();
+</script>
+
+
+<script>
+(function () {
+  var isApp = document.documentElement.classList.contains("pv-app-mode");
+
+  // 1. Scroll-to-Top Floating Button (Website & App)
+  var scrollTopBtn = document.getElementById("pvScrollTopBtn");
+  if (scrollTopBtn) {
+    var scrollTick = false;
+    window.addEventListener("scroll", function () {
+      if (scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(function () {
+        scrollTick = false;
+        scrollTopBtn.classList.toggle("show", (window.scrollY || 0) > 420);
+      });
+    }, { passive: true });
+    scrollTopBtn.addEventListener("click", function () {
+      if (isApp && navigator.vibrate) { try { navigator.vibrate(8); } catch (_) {} }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+
+  // 2. Tap Already-Active Bottom Nav Tab -> Smooth Scroll to Top (Native App Feel)
+  document.querySelectorAll(".bottom-nav [data-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("active") && (window.scrollY || 0) > 40) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  });
+
+  // 3. Swipe Gestures to Close Drawers & Order Detail Sheet
+  var touchStartX = 0, touchStartY = 0, touchActive = false;
+  document.addEventListener("touchstart", function (e) {
+    if (!e.touches || e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchActive = true;
+  }, { passive: true });
+
+  document.addEventListener("touchend", function (e) {
+    if (!touchActive || !e.changedTouches || !e.changedTouches.length) return;
+    touchActive = false;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    var dy = Math.abs(e.changedTouches[0].clientY - touchStartY);
+    if (dy > 70 || Math.abs(dx) < 68) return;
+
+    // Left menu drawer: swipe left to close
+    var menuBd = document.getElementById("menuBackdrop");
+    if (menuBd && menuBd.classList.contains("open") && dx < -68) {
+      var closeMenu = document.getElementById("closeMenuBtn");
+      if (closeMenu) closeMenu.click();
+      return;
+    }
+    // Right drawers (Cart / Notifications): swipe right to close
+    var cartBd = document.getElementById("cartBackdrop");
+    if (cartBd && cartBd.classList.contains("open") && dx > 68) {
+      var closeCart = document.getElementById("closeCartBtn");
+      if (closeCart) closeCart.click();
+      return;
+    }
+    var notifBd = document.getElementById("notifCenterBackdrop");
+    if (notifBd && notifBd.classList.contains("open") && dx > 68) {
+      var closeNotif = document.getElementById("closeNotifCenterBtn");
+      if (closeNotif) closeNotif.click();
+      return;
+    }
+    // Order Detail full-screen sheet: swipe right from left edge to go back
+    var odBd = document.getElementById("orderDetailBackdrop");
+    if (odBd && odBd.classList.contains("open") && touchStartX < 48 && dx > 72) {
+      var closeOd = document.getElementById("closeOrderDetailBtn");
+      if (closeOd) closeOd.click();
+    }
+  }, { passive: true });
+
+  // 4. Native Pull-to-Refresh inside App Mode
+  var ptrEl = document.getElementById("pvPtrIndicator");
+  if (isApp && ptrEl) {
+    var ptrStartY = 0;
+    var ptrPulling = false;
+    var ptrRefreshing = false;
+    var ptrDist = 0;
+
+    document.addEventListener("touchstart", function (e) {
+      if (ptrRefreshing || (window.scrollY || 0) > 2) return;
+      if (document.body.classList.contains("pv-modal-open") || document.body.classList.contains("pv-cart-open")) return;
+      if (e.touches && e.touches.length === 1) {
+        ptrStartY = e.touches[0].clientY;
+        ptrPulling = true;
+        ptrDist = 0;
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchmove", function (e) {
+      if (!ptrPulling || ptrRefreshing || !e.touches || e.touches.length !== 1) return;
+      if ((window.scrollY || 0) > 2) { ptrPulling = false; return; }
+      var dy = e.touches[0].clientY - ptrStartY;
+      if (dy > 12) {
+        ptrDist = Math.min(92, (dy - 12) * 0.55);
+        ptrEl.classList.add("pulling");
+        ptrEl.style.opacity = String(Math.min(1, ptrDist / 52));
+        ptrEl.style.transform = "translate3d(-50%, " + (ptrDist - 54).toFixed(1) + "px, 0) rotate(" + (ptrDist * 3.6).toFixed(0) + "deg)";
+      }
+    }, { passive: true });
+
+    document.addEventListener("touchend", function () {
+      if (!ptrPulling) return;
+      ptrPulling = false;
+      ptrEl.classList.remove("pulling");
+      if (ptrDist >= 56 && !ptrRefreshing) {
+        ptrRefreshing = true;
+        ptrEl.style.opacity = "";
+        ptrEl.style.transform = "";
+        ptrEl.classList.add("refreshing");
+        if (navigator.vibrate) { try { navigator.vibrate(12); } catch (_) {} }
+        var refOrders = document.getElementById("refreshOrdersBtn");
+        var admRef = document.getElementById("adminRefreshBtn");
+        var activeView = document.querySelector(".app-view.active");
+        var activeName = activeView ? activeView.getAttribute("data-view") : "shop";
+        if (activeName === "admin" && admRef) admRef.click();
+        else if (refOrders) refOrders.click();
+        setTimeout(function () {
+          ptrRefreshing = false;
+          ptrEl.classList.remove("refreshing");
+        }, 900);
+      } else {
+        ptrEl.style.opacity = "0";
+        ptrEl.style.transform = "translate3d(-50%, -70px, 0) scale(0.85)";
+      }
+      ptrDist = 0;
+    }, { passive: true });
+  }
+
+  // 5. Double-Back-to-Exit Protection inside App Mode
+  if (isApp && window.history && window.history.pushState) {
+    try { window.history.pushState({ pvAppRoot: true }, ""); } catch (_) {}
+    var lastBackTs = 0;
+    window.addEventListener("popstate", function () {
+      var openBackdrop = document.querySelector(".backdrop.open");
+      var activeView = document.querySelector(".app-view.active");
+      var activeName = activeView ? activeView.getAttribute("data-view") : "shop";
+      if (openBackdrop || activeName !== "shop") {
+        try { window.history.pushState({ pvAppRoot: true }, ""); } catch (_) {}
+        return;
+      }
+      var now = Date.now();
+      if (now - lastBackTs > 2200) {
+        lastBackTs = now;
+        try { window.history.pushState({ pvAppRoot: true }, ""); } catch (_) {}
+        var toast = document.getElementById("toast");
+        if (toast) {
+          toast.textContent = "Press back again to exit app";
+          toast.classList.add("show");
+          clearTimeout(window.__pvExitToastTimer);
+          window.__pvExitToastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2000);
+        }
+      }
+    });
   }
 })();
 </script>
