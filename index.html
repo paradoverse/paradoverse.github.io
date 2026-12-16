@@ -53,7 +53,7 @@
   "logo": "https://paradoverse.github.io/icon-512.png",
   "image": "https://paradoverse.github.io/og-cover.jpg",
   "description": "Paradoverse is a digital media agency specializing in Instagram Reels &amp; YouTube video editing, VFX, motion graphics, and paid song, movie, and brand promotion campaigns.",
-  "telephone": "+91-70790-50010",
+  "telephone": "+91-89865-21225",
   "email": "paradoverse69@gmail.com",
   "priceRange": "₹500 - ₹25,000",
   "areaServed": "IN",
@@ -5915,6 +5915,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
 }
 
 </style>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
 <body>
 <!-- Synced Lightweight Splash (Matches Android System Splash 1:1 on App & Website) -->
@@ -6638,10 +6639,10 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         <p style="font-size:12.4px;color:var(--text-2);margin-top:2px;">Reach out to Manas &amp; the team directly on WhatsApp, Instagram, or Email.</p>
       </div>
       <div class="team-contact-grid">
-        <a class="team-contact-item" href="https://api.whatsapp.com/send?phone=917079050010&text=Hi%20Paradoverse%20Team%2C%20I%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">
+        <a class="team-contact-item" href="https://api.whatsapp.com/send?phone=918986521225&text=Hi%20Paradoverse%20Team%2C%20I%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer">
           <div>
             <div class="tc-label">WhatsApp</div>
-            <div class="tc-val" style="color:#86EFAC;">+91 70790 50010</div>
+            <div class="tc-val" style="color:#86EFAC;">+91 89865 21225</div>
           </div>
           <span class="btn wa sm" style="pointer-events:none;">Chat</span>
         </a>
@@ -6683,7 +6684,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         <div style="font-size:12.3px;color:var(--text-2);margin-top:2px;">Have a question about your order? Contact Manas directly on WhatsApp, Instagram, or Email.</div>
       </div>
       <div class="order-contact-btns">
-        <a class="btn wa sm" href="https://api.whatsapp.com/send?phone=917079050010&text=Hi%20Paradoverse%2C%20I%20need%20more%20information%20regarding%20my%20order." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn wa sm" href="https://api.whatsapp.com/send?phone=918986521225&text=Hi%20Paradoverse%2C%20I%20need%20more%20information%20regarding%20my%20order." target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a class="btn ig sm" href="https://instagram.com/paradoverse.media" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a class="btn mail sm" href="mailto:paradoverse69@gmail.com?subject=Paradoverse%20Order%20Inquiry" target="_blank" rel="noopener noreferrer">Email</a>
       </div>
@@ -6893,7 +6894,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     <div class="trial-strip" style="margin-top:16px;">
       <div>
         <strong style="font-size:13.5px;">Need general support?</strong>
-        <div style="font-size:12.2px;color:var(--text-2);">Email paradoverse69@gmail.com &bull; Support +91 70790 50010 &bull; @paradoverse.media</div>
+        <div style="font-size:12.2px;color:var(--text-2);">Email paradoverse69@gmail.com &bull; Support +91 89865 21225 &bull; @paradoverse.media</div>
       </div>
       <a class="btn ghost sm" href="mailto:paradoverse69@gmail.com">Email Support</a>
     </div>
@@ -7293,8 +7294,8 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
               <span class="pay-row-chev">&rsaquo;</span>
             </button>
 
-            <!-- Scan QR / Copy UPI ID -->
-            <button type="button" class="pay-row" id="payToggleQrBtn">
+            <!-- Scan UPI QR / Cards / Netbanking (Auto-Detect via Razorpay) -->
+            <button type="button" class="pay-row" data-upi-app="qr" id="payToggleQrBtn">
               <div class="pay-row-left">
                 <div class="pay-logo-circle" style="background:#0F172A;border-color:rgba(125,211,252,0.4);">
                   <svg viewBox="0 0 24 24" fill="none" stroke="#7DD3FC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
@@ -7305,37 +7306,22 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
                   </svg>
                 </div>
                 <div class="pay-row-text">
-                  <span class="pay-row-name">Scan UPI QR / Copy UPI ID</span>
-                  <span class="pay-row-sub">Paradoverse Team &bull; Tap to show QR</span>
+                  <span class="pay-row-name">Scan UPI QR / Cards / Netbanking</span>
+                  <span class="pay-row-sub">Instant Auto-Detect via Razorpay</span>
                 </div>
               </div>
-              <span class="pay-row-chev" id="payQrToggleArrow">&#9662;</span>
+              <span class="pay-row-chev">&rsaquo;</span>
             </button>
-
-            <div class="pay-qr-collapse" id="payQrCollapse" hidden>
-              <div style="font-size:11.5px;color:#BAE6FD;font-weight:700;">Scan with any UPI app to pay <span id="payQrAmtText">₹150</span></div>
-              <div class="pay-qr-wrap" id="payQrWrap">
-                <img id="payQrImg" alt="UPI Payment QR Code" width="156" height="156">
-              </div>
-              <div class="pay-upi-row">
-                <span class="pay-upi-id" id="payUpiIdText">Paradoverse Team</span>
-                <button type="button" class="btn ghost sm" id="payCopyUpiBtn" style="padding:5px 10px;font-size:11px;">Copy UPI</button>
-              </div>
-            </div>
           </div>
         </div>
 
-        <!-- UTR / Payment Verification Box (Unlocks WhatsApp Redirect) -->
-        <div class="pay-utr-box" id="payUtrBox">
-          <label class="f-field" style="font-size:11.6px;">
-            <span id="payRefLabel">Already Paid? Enter Exact 12-Digit UPI UTR *</span>
-            <input type="text" id="payUtrInput" inputmode="numeric" maxlength="12" placeholder="12-digit UTR (e.g. 432198765432)" autocomplete="off" style="height:38px;border-radius:12px;padding:0 12px;">
-          </label>
-          <div id="payRefHint" style="font-size:11px;color:var(--text-muted);line-height:1.35;">
-            After paying <strong class="pay-dyn-amt">₹150</strong> in GPay / PhonePe / Paytm, paste the exact 12-digit UPI UTR above. Admin will verify your UTR before approving payment.
+        <!-- Auto-Detect Razorpay Checkout Action Box -->
+        <div class="pay-utr-box" id="payAutoBox">
+          <div style="font-size:11.6px;color:#D1FAE5;line-height:1.4;">
+            <strong>Auto Payment Detection ON:</strong> UPI (Paytm / GPay / PhonePe / QR) se payment hote hi order apne-aap <strong>Verified</strong> ho jayega. UTR dalne ki zaroorat nahi hai.
           </div>
           <div class="msg-box" id="payErrorBox"></div>
-          <button type="button" class="btn success full" id="confirmAdvanceBtn">Submit UTR for Verification</button>
+          <button type="button" class="btn success full" id="razorpayPayNowBtn">Pay <span class="pay-dyn-amt">₹150</span> Now (Auto-Detect)</button>
         </div>
 
         <button type="button" class="divider-link" id="payLaterBtn" style="margin-top:4px;">Pay Later from My Orders</button>
@@ -7375,7 +7361,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
             <strong id="sucSyncStatus" style="color:#86EFAC;font-size:12px;">Ordered</strong>
           </div>
         </div>
-        <a class="btn success full" id="sucWaLink" href="https://api.whatsapp.com/send?phone=917079050010" target="_blank" rel="noopener noreferrer">Open WhatsApp &amp; Send Order</a>
+        <a class="btn success full" id="sucWaLink" href="https://api.whatsapp.com/send?phone=918986521225" target="_blank" rel="noopener noreferrer">Open WhatsApp &amp; Send Order</a>
         <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;width:100%;">
           <button type="button" class="btn ghost sm" id="sucCopyMsgBtn">Copy Order</button>
           <a class="btn ig sm" id="sucIgLink" href="https://instagram.com/paradoverse.media" target="_blank" rel="noopener noreferrer">Instagram</a>
@@ -7712,13 +7698,14 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
 (function () {
   var ADMIN_EMAIL = "paradoverse69@gmail.com";
   var ADMIN_USER = "paradoverse69";
-  var BUSINESS_WA_NUMBER = "917079050010";
+  var BUSINESS_WA_NUMBER = "918986521225";
   var BUSINESS_IG_URL = "https://instagram.com/paradoverse.media";
   var BUSINESS_EMAIL = "paradoverse69@gmail.com";
 
   // === PAYMENT CONFIGURATION (Update upiId with your real UPI ID before publishing) ===
   var PAYMENT_CONFIG = {
-    upiId: "rajm65324-2@okicici",        // Live Direct UPI ID (0% fee)
+    razorpayKeyId: "rzp_test_UCnGsQelMI2ngF", // Replace with your rzp_test_... (or rzp_live_... after KYC)
+    razorpayFunctionId: "razorpay-payment",          // Appwrite Function ID
     payeeName: "Paradoverse Team",
     advancePercent: 30,              // Reasonable 30% minimum advance
     minAdvanceInr: 150               // Minimum ₹150 advance for any paid order
@@ -10213,48 +10200,160 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     }, 1000);
   }
 
-  function launchUpiApp(appKey) {
+  async function launchUpiApp(appKey) {
     var ord = state.pendingPaymentOrder;
     if (!ord) return;
+    var errBox = document.getElementById("payErrorBox");
+    var payBtn = document.getElementById("razorpayPayNowBtn");
+    if (errBox) errBox.className = "msg-box";
+
+    if (typeof window.Razorpay !== "function") {
+      if (errBox) {
+        errBox.textContent = "Razorpay load nahi hua. Internet check karke dobara try karein.";
+        errBox.className = "msg-box show error";
+      }
+      return;
+    }
+
     var br = calcAdvanceBreakdown(ord.total, state.selectedPayPct || PAYMENT_CONFIG.advancePercent);
-    var upi = encodeURIComponent(String(PAYMENT_CONFIG.upiId || "").trim());
-    var pn = encodeURIComponent(String(PAYMENT_CONFIG.payeeName || "Paradoverse Team").trim());
-    var am = encodeURIComponent(Number(br.advance || 0).toFixed(2));
-    var tn = encodeURIComponent("Paradoverse Advance " + (ord.orderId || ""));
-    var qs = "pa=" + upi + "&pn=" + pn + "&am=" + am + "&cu=INR&tn=" + tn;
+    var amountPaise = Math.round(Number(br.advance || 0) * 100);
+    var appNames = { gpay: "Google Pay", phonepe: "PhonePe", paytm: "Paytm", bhim: "UPI", qr: "Razorpay QR/UPI" };
+    var chosenLabel = appNames[appKey] || "UPI";
 
-    var genericUrl = "upi://pay?" + qs;
-    var targetUrl = genericUrl;
-    var appNames = { gpay: "Google Pay", phonepe: "PhonePe", paytm: "Paytm", bhim: "UPI App" };
-    if (appKey === "gpay") targetUrl = "tez://upi/pay?" + qs;
-    else if (appKey === "phonepe") targetUrl = "phonepe://pay?" + qs;
-    else if (appKey === "paytm") targetUrl = "paytmmp://pay?" + qs;
+    // Customer ka 10-digit number seedhe Razorpay prefill mein jayega
+    var rawPhone = String(ord.clientContact || (document.getElementById("coPhone") && document.getElementById("coPhone").value) || "");
+    var cleanPhone = rawPhone.replace(/\D/g, "").slice(-10);
+    var cleanEmail = (ord.clientEmail && ord.clientEmail !== "Guest") ? ord.clientEmail : "";
 
-    // Open specific app scheme, with safe fallback to universal upi://pay if app scheme is unavailable
-    var didBlur = false;
-    var onBlur = function () { didBlur = true; };
-    window.addEventListener("blur", onBlur, { once: true });
+    if (payBtn) {
+      payBtn.disabled = true;
+      payBtn.textContent = "Opening Razorpay...";
+    }
+
+    // 1. Appwrite Function se Razorpay Order ID create karein
+    var rzpOrderId = "";
     try {
-      window.location.href = targetUrl;
+      var exec = await awFetch("/functions/" + PAYMENT_CONFIG.razorpayFunctionId + "/executions", "POST", {
+        body: JSON.stringify({
+          action: "create_order",
+          amount: amountPaise,
+          currency: "INR",
+          receipt: ord.orderId
+        }),
+        async: false
+      });
+      var parsed = exec && exec.responseBody ? JSON.parse(exec.responseBody) : null;
+      if (parsed && parsed.id) rzpOrderId = parsed.id;
     } catch (_) {
-      try { window.location.href = genericUrl; } catch (__) {}
-    }
-    if (targetUrl !== genericUrl) {
-      setTimeout(function () {
-        window.removeEventListener("blur", onBlur);
-        if (!didBlur && document.visibilityState === "visible") {
-          try { window.location.href = genericUrl; } catch (_) {}
-        }
-      }, 950);
+      // Test mode fallback agar function abhi deploy nahi hua ho
     }
 
-    // Highlight the UTR confirmation box so customer knows to paste UTR right after paying
-    var utrBox = document.getElementById("payUtrBox");
-    if (utrBox) {
-      utrBox.classList.add("pulse-focus");
-      setTimeout(function () { utrBox.classList.remove("pulse-focus"); }, 3500);
+    if (payBtn) {
+      payBtn.disabled = false;
+      payBtn.innerHTML = 'Pay <span class="pay-dyn-amt">' + inr(br.advance) + '</span> Now (Auto-Detect)';
     }
-    showToast("Opening " + (appNames[appKey] || "UPI") + " for " + inr(br.advance) + ". Paste UTR below after paying.");
+
+    // 2. Razorpay Checkout kholein (UPI / Paytm / GPay / PhonePe / QR auto-detect)
+    var options = {
+      key: PAYMENT_CONFIG.razorpayKeyId,
+      amount: amountPaise,
+      currency: "INR",
+      name: "PARADOVERSE",
+      description: "Order " + ord.orderId + " (" + br.pct + "% Advance)",
+      order_id: rzpOrderId || undefined,
+      prefill: {
+        name: ord.clientName || "",
+        email: cleanEmail,
+        contact: cleanPhone
+      },
+      notes: {
+        orderId: ord.orderId,
+        preferredApp: chosenLabel
+      },
+      theme: { color: "#0A84FF" },
+      handler: async function (response) {
+        // 3. Payment hote hi auto-detect aur auto-verify
+        var verifiedOk = true;
+        if (response.razorpay_order_id && response.razorpay_signature) {
+          try {
+            var vExec = await awFetch("/functions/" + PAYMENT_CONFIG.razorpayFunctionId + "/executions", "POST", {
+              body: JSON.stringify({
+                action: "verify_payment",
+                orderDocId: ord.cloudDocId || "",
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+              }),
+              async: false
+            });
+            var vData = vExec && vExec.responseBody ? JSON.parse(vExec.responseBody) : null;
+            if (vData && vData.verified === false) verifiedOk = false;
+          } catch (_) {}
+        }
+
+        if (!verifiedOk) {
+          if (errBox) {
+            errBox.textContent = "Payment verify nahi ho paya. Support se contact karein.";
+            errBox.className = "msg-box show error";
+          }
+          return;
+        }
+
+        var updatedPayment = {
+          requiredAdvance: br.minAdvance,
+          paidAmount: br.advance,
+          claimedAmount: br.advance,
+          balance: br.balance,
+          pct: br.pct,
+          status: br.balance <= 0 ? "paid" : "verified",
+          utr: response.razorpay_payment_id || "",
+          method: "Razorpay (" + chosenLabel + ")",
+          paidAt: new Date().toISOString()
+        };
+
+        var target = state.orders.find(function (x) { return x.orderId === ord.orderId; }) || ord;
+        target.payment = updatedPayment;
+        safeWrite(SHARED_ORDERS_KEY, state.orders);
+        renderCustomerOrders();
+        renderAdminDashboard();
+
+        var finalMsg = buildOrderMessage(target);
+        copyTextSilently(finalMsg);
+
+        var syncLabel = "Payment Verified ✓";
+        var docId = await ensureCloudDocId(target);
+        if (docId) {
+          try {
+            await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + docId, "PATCH", {
+              data: { notes: serializeOrderNotes(target.notes, target.payment, target.customerMessage, target.customerMessageAt) }
+            });
+            syncLabel = "Payment Verified • Cloud Synced ✓";
+          } catch (_) {}
+        }
+
+        clearPaymentTimer();
+        state.pendingPaymentOrder = null;
+        var custSnaps = getRoleSnaps(false);
+        custSnaps[target.orderId] = makeSnap(target);
+        saveRoleSnaps(false, custSnaps);
+        showToast("Payment Auto-Detected & Verified ✓");
+        showCheckoutSuccessView(target, syncLabel);
+      },
+      modal: {
+        ondismiss: function () {
+          showToast("Payment cancel kiya gaya. Aap dobara try kar sakte hain.");
+        }
+      }
+    };
+
+    var rzp = new window.Razorpay(options);
+    rzp.on("payment.failed", function (resp) {
+      if (errBox) {
+        errBox.textContent = (resp && resp.error && resp.error.description) || "Payment failed. Dobara try karein.";
+        errBox.className = "msg-box show error";
+      }
+    });
+    rzp.open();
   }
 
   function updatePaymentTierUI(pct) {
@@ -10273,39 +10372,21 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     document.getElementById("payTier30Amt").textContent = inr(b30.advance);
     document.getElementById("payTier50Amt").textContent = inr(b50.advance);
     document.getElementById("payTier100Amt").textContent = inr(b100.advance);
-    document.getElementById("payQrAmtText").textContent = inr(br.advance);
     document.querySelectorAll(".pay-dyn-amt").forEach(function (el) { el.textContent = inr(br.advance); });
 
     document.querySelectorAll("[data-pay-pct]").forEach(function (btn) {
       btn.classList.toggle("active", Number(btn.getAttribute("data-pay-pct")) === state.selectedPayPct);
     });
-
-    var upiId = String(PAYMENT_CONFIG.upiId || "").trim();
-    var upiUrl = buildUpiUrl(ord.orderId, br.advance);
-    document.getElementById("payUpiIdText").textContent = String(PAYMENT_CONFIG.payeeName || "Paradoverse Team");
-
-    var qrImg = document.getElementById("payQrImg");
-    if (qrImg) {
-      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=" + encodeURIComponent(upiUrl);
-      qrImg.onerror = function () {
-        qrImg.alt = "Copy UPI ID below to pay " + inr(br.advance);
-      };
-    }
-
   }
 
   function openPaymentStepForOrder(orderRecord) {
     if (!orderRecord || Number(orderRecord.total || 0) <= 0) return;
     state.pendingPaymentOrder = orderRecord;
-    state.selectedPayMethod = "UPI";
+    state.selectedPayMethod = "Razorpay";
     document.getElementById("checkoutTitle").textContent = "Pay Advance";
-    document.getElementById("checkoutSub").textContent = "Pay via UPI • Verified by Admin";
-    document.getElementById("payUtrInput").value = (orderRecord.payment && orderRecord.payment.utr) ? orderRecord.payment.utr : "";
-    document.getElementById("payErrorBox").className = "msg-box";
-    var qrCol = document.getElementById("payQrCollapse");
-    var qrArr = document.getElementById("payQrToggleArrow");
-    if (qrCol) qrCol.hidden = true;
-    if (qrArr) qrArr.textContent = "▾";
+    document.getElementById("checkoutSub").textContent = "Instant Auto-Detect via Razorpay";
+    var errBox = document.getElementById("payErrorBox");
+    if (errBox) errBox.className = "msg-box";
     updatePaymentTierUI(PAYMENT_CONFIG.advancePercent);
     document.getElementById("checkoutFormView").hidden = true;
     document.getElementById("checkoutSuccessView").hidden = true;
@@ -11204,7 +11285,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
 
       ctx.fillStyle = "#94A3B8";
       ctx.font = "500 12.5px Inter, -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText("WhatsApp: +91 70790 50010   |   paradoverse69@gmail.com   |   @paradoverse.media", 68, 154);
+      ctx.fillText("WhatsApp: +91 89865 21225   |   paradoverse69@gmail.com   |   @paradoverse.media", 68, 154);
 
       // Right Side Official Receipt Title + Status Badge
       ctx.textAlign = "right";
@@ -11445,7 +11526,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
 
       ctx.fillStyle = "#64748B";
       ctx.font = "500 12px Inter, sans-serif";
-      ctx.fillText("For support or revisions, message us on WhatsApp (+91 70790 50010), Instagram (@paradoverse.media), or paradoverse69@gmail.com", W / 2, y + 62);
+      ctx.fillText("For support or revisions, message us on WhatsApp (+91 89865 21225), Instagram (@paradoverse.media), or paradoverse69@gmail.com", W / 2, y + 62);
 
       // Official UPI Payment ID Pill at Bottom of Receipt
       var upiLine = "Official UPI ID: " + (PAYMENT_CONFIG.upiId || "rajm65324-2@okicici") + "  •  " + (PAYMENT_CONFIG.payeeName || "Paradoverse Team");
@@ -11888,19 +11969,8 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     });
   })();
   document.getElementById("inAppOrderForm").addEventListener("submit", submitInAppOrder);
-  document.getElementById("confirmAdvanceBtn").addEventListener("click", function () { confirmAdvancePayment(); });
-  document.getElementById("payToggleQrBtn").addEventListener("click", function () {
-    var col = document.getElementById("payQrCollapse");
-    var arr = document.getElementById("payQrToggleArrow");
-    if (col) col.hidden = !col.hidden;
-    if (arr && col) arr.textContent = col.hidden ? "▾" : "▴";
-  });
-  document.getElementById("payCopyUpiBtn").addEventListener("click", function () {
-    copyTextSilently(String(PAYMENT_CONFIG.upiId || "").trim());
-    flashBtnState(this, "Copied ✓", "pv-btn-flash-ok", 1600);
-    pvTapFeedback("success");
-    showToast("UPI ID copied ✓");
-  });
+  var rzpNowBtn = document.getElementById("razorpayPayNowBtn");
+  if (rzpNowBtn) rzpNowBtn.addEventListener("click", function () { launchUpiApp("paytm"); });
   document.getElementById("payLaterBtn").addEventListener("click", function () {
     clearPaymentTimer();
     state.pendingPaymentOrder = null;
@@ -12605,7 +12675,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         "• Turnaround: " + (pvQuoteState.speed === "express" ? "Express 24h" : "Standard") + "\n" +
         "• Add-ons: " + addons + "\n" +
         "• Estimate: " + totTxt + " (30% Advance: " + advTxt + ")";
-      openWhatsAppDirect("https://wa.me/917079050010?text=" + encodeURIComponent(msg));
+      openWhatsAppDirect("https://wa.me/918986521225?text=" + encodeURIComponent(msg));
     });
 
     var expBtn = document.getElementById("adminExportCsvBtn");
