@@ -1,35 +1,50 @@
-import { Client, Users } from 'node-appwrite';
+import crypto from "crypto";
 
-// This Appwrite function will be executed every time your function is triggered
-export default async ({ req, res, log, error }) => {
-  // You can use the Appwrite SDK to interact with other services
-  // For this example, we're using the Users service
-  const client = new Client()
-    .setEndpoint(process.env.APPWRITE_FUNCTION_API_ENDPOINT)
-    .setProject(process.env.APPWRITE_FUNCTION_PROJECT_ID)
-    .setKey(req.headers['x-appwrite-key'] ?? '');
-  const users = new Users(client);
-
+export default async ({ req, res, error }) => {
   try {
-    const response = await users.list();
-    // Log messages and errors to the Appwrite Console
-    // These logs won't be seen by your end users
-    log(`Total users: ${response.total}`);
-  } catch(err) {
-    error("Could not list users: " + err.message);
-  }
+    const keyId = process.env.RAZORPAY_KEY_ID;
+    const keySecret = process.env.RAZORPAY_KEY_SECRET;
+    if (!keyId || !keySecret) {
+      return res.json({ error: "Missing Razorpay keys" }, 500);
+    }
 
-  // The req object contains the request data
-  if (req.path === "/ping") {
-    // Use res object to respond with text(), json(), or binary()
-    // Don't forget to return a response!
-    return res.text("Pong");
-  }
+    const payload =
+      (req.bodyJson && Object.keys(req.bodyJson).length ? req.bodyJson : null) ||
+      (typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {});
 
-  return res.json({
-    motto: "Build like a team of hundreds_",
-    learn: "https://appwrite.io/docs",
-    connect: "https://appwrite.io/discord",
-    getInspired: "https://builtwith.appwrite.io",
-  });
+    if (payload.action === "create_order") {
+      const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
+      const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Basic ${auth}`,
+        },
+        body: JSON.stringify({
+          amount: Math.round(Number(payload.amount)),
+          currency: payload.currency || "INR",
+          receipt: String(payload.receipt || "order").slice(0, 40),
+        }),
+      });
+      const order = await rzpRes.json();
+      if (!rzpRes.ok) {
+        return res.json({ error: order.error?.description || "Order creation failed" }, 400);
+      }
+      return res.json({ id: order.id, amount: order.amount, currency: order.currency });
+    }
+
+    if (payload.action === "verify_payment") {
+      const { razorpay_order_id, razorpay_payment_id, razorpay_signature } = payload;
+      const expected = crypto
+        .createHmac("sha256", keySecret)
+        .update(`${razorpay_order_id}|${razorpay_payment_id}`)
+        .digest("hex");
+      return res.json({ verified: expected === razorpay_signature });
+    }
+
+    return res.json({ error: "Invalid action" }, 400);
+  } catch (err) {
+    error(err.message);
+    return res.json({ error: err.message }, 500);
+  }
 };
