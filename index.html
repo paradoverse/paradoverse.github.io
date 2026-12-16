@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03060E">
-<meta name="pv-app-version" content="2.5">
+<meta name="pv-app-version" content="3.1">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -5278,6 +5278,587 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   font-size: 12px;
 }
 
+
+/* === PARADOVERSE v3.0 FLAGSHIP UPGRADES === */
+.p-card-details-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #7DD3FC;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 999px;
+  padding: 3px 9px;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.p-card-details-btn:hover {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(125, 211, 252, 0.48);
+  transform: translateY(-1px);
+}
+.p-card h3[data-inspect-id] {
+  cursor: pointer;
+  transition: color 0.16s ease;
+}
+.p-card h3[data-inspect-id]:hover {
+  color: #7DD3FC;
+}
+
+/* Service Quick-Inspect Modal */
+.pv-svc-modal {
+  width: min(560px, 100%);
+  max-height: 90dvh;
+  background: rgba(9, 15, 30, 0.96);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  border-radius: 26px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.backdrop.open .pv-svc-modal {
+  transform: translateY(0) scale(1);
+}
+.pv-svc-body {
+  padding: 16px 18px 20px;
+  overflow-y: auto;
+  display: grid;
+  gap: 14px;
+}
+.pv-svc-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(10, 132, 255, 0.14), rgba(168, 85, 247, 0.12));
+  border: 1px solid rgba(125, 211, 252, 0.22);
+}
+.pv-svc-price-big {
+  font-family: Outfit, sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+.pv-svc-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.pv-svc-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.8px;
+  line-height: 1.45;
+  color: #E2E8F0;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.pv-svc-checklist li::before {
+  content: "✓";
+  color: #34D399;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.pv-svc-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.pv-svc-meta-box {
+  padding: 9px 10px;
+  border-radius: 13px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pv-svc-meta-box span {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94A3B8;
+}
+.pv-svc-meta-box strong {
+  display: block;
+  font-size: 12.6px;
+  color: #fff;
+  margin-top: 2px;
+}
+.pv-svc-tip {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #BAE6FD;
+  padding: 10px 12px;
+  border-radius: 13px;
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px dashed rgba(56, 189, 248, 0.28);
+}
+.pv-svc-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 8px;
+}
+
+/* Pro Color Grading Controls Bar (VFX Studio 2.0) */
+.pv-vfx-pro-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(4, 10, 22, 0.66);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+.pv-vfx-ctrl {
+  display: grid;
+  gap: 4px;
+}
+.pv-vfx-ctrl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #CBD5E1;
+}
+.pv-vfx-ctrl-top strong {
+  color: #7DD3FC;
+  font-variant-numeric: tabular-nums;
+}
+.pv-vfx-ctrl input[type="range"] {
+  width: 100%;
+  accent-color: #38BDF8;
+  cursor: pointer;
+  height: 18px;
+}
+.pv-vfx-mode-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pv-vfx-mode-pills {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pv-vfx-mode-btn {
+  border: 0;
+  background: transparent;
+  color: #94A3B8;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+.pv-vfx-mode-btn.active {
+  background: rgba(56, 189, 248, 0.22);
+  color: #fff;
+}
+
+/* Director Console 2.0 Upgrades */
+.pv-fx-pads {
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+}
+@media (max-width: 560px) {
+  .pv-fx-pads {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+.pv-el-custom-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .pv-el-custom-bar {
+    grid-template-columns: 1fr;
+  }
+}
+.pv-el-text-input {
+  width: 100%;
+  background: rgba(4, 10, 22, 0.72);
+  border: 1px solid rgba(192, 132, 252, 0.28);
+  color: #fff;
+  border-radius: 12px;
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+.pv-el-text-input:focus {
+  border-color: #C084FC;
+  box-shadow: 0 0 0 3px rgba(192, 132, 252, 0.16);
+}
+.pv-el-bpm-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: rgba(4, 10, 22, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  font-weight: 700;
+  color: #CBD5E1;
+}
+.pv-el-bpm-wrap input[type="range"] {
+  flex: 1;
+  min-width: 60px;
+  accent-color: #C084FC;
+  cursor: pointer;
+}
+.pv-el-timeline {
+  cursor: ew-resize !important;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Retention Curve Impact Card (Website Showcase) */
+.pv-retention-card {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(10, 18, 36, 0.88), rgba(15, 23, 42, 0.72));
+  border: 1px solid rgba(125, 211, 252, 0.18);
+  display: grid;
+  gap: 12px;
+}
+.pv-ret-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pv-ret-legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-weight: 700;
+}
+.pv-ret-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  margin-right: 5px;
+}
+.pv-ret-svg-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: rgba(3, 8, 18, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px 8px 4px;
+}
+.pv-ret-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.pv-ret-milestones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+@media (max-width: 640px) {
+  .pv-ret-milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.pv-ret-pill {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #CBD5E1;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
+}
+.pv-ret-pill.active,
+.pv-ret-pill:hover {
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(125, 211, 252, 0.42);
+  color: #fff;
+  transform: translateY(-1px);
+}
+.pv-ret-pill small {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  color: #7DD3FC;
+}
+.pv-ret-pill strong {
+  display: block;
+  font-size: 11.8px;
+  margin-top: 2px;
+}
+.pv-ret-insight {
+  font-size: 12.2px;
+  line-height: 1.45;
+  color: #E2E8F0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.08);
+  border-left: 3px solid #38BDF8;
+}
+
+/* Promo Network Reach & ROI Estimator */
+.pv-promo-est-card {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(14, 22, 44, 0.9), rgba(26, 14, 46, 0.78));
+  border: 1px solid rgba(192, 132, 252, 0.26);
+  display: grid;
+  gap: 12px;
+}
+.pv-promo-est-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .pv-promo-est-stats {
+    grid-template-columns: 1fr;
+  }
+}
+.pv-promo-stat {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(4, 10, 22, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.pv-promo-stat span {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #94A3B8;
+}
+.pv-promo-stat strong {
+  display: block;
+  font-family: Outfit, sans-serif;
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #fff;
+  margin-top: 2px;
+}
+
+/* Checkout Live ETA Pill */
+.pv-co-eta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #86EFAC;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+}
+
+
+/* === PARADOVERSE v3.1 CUSTOMER-FIRST UPGRADES === */
+.pv-portfolio-card {
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(10, 18, 36, 0.88), rgba(19, 13, 38, 0.78));
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  display: grid;
+  gap: 12px;
+}
+.pv-portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+}
+.pv-reel-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 16px;
+  background: rgba(4, 10, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-decoration: none;
+  color: #fff;
+  transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.pv-reel-tile:hover {
+  transform: translateY(-2px);
+  border-color: rgba(125, 211, 252, 0.45);
+  background: rgba(14, 26, 52, 0.85);
+}
+.pv-reel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7DD3FC;
+}
+.pv-reel-badge.yt { background: rgba(239, 68, 68, 0.16); color: #FCA5A5; }
+.pv-reel-badge.ig { background: rgba(236, 72, 153, 0.16); color: #F9A8D4; }
+.pv-reel-tile strong { font-family: Outfit, sans-serif; font-size: 14px; line-height: 1.3; }
+.pv-reel-tile small { font-size: 11.4px; color: #94A3B8; line-height: 1.4; }
+.pv-reel-cta { font-size: 11.5px; font-weight: 700; color: #7DD3FC; }
+
+/* Guest Order Lookup Bar */
+.pv-guest-track-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  background: rgba(10, 18, 36, 0.78);
+  border: 1px solid rgba(125, 211, 252, 0.2);
+}
+.pv-guest-track-bar input {
+  flex: 1;
+  min-width: 180px;
+  background: rgba(4, 10, 22, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 12.8px;
+  font-weight: 600;
+  outline: none;
+}
+.pv-guest-track-bar input:focus {
+  border-color: #38BDF8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+/* Checkout Coupon + Trust Guarantee Strip */
+.pv-co-coupon-row {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 8px;
+}
+.pv-co-coupon-row input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(4, 10, 22, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  color: #fff;
+  border-radius: 11px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  outline: none;
+}
+.pv-co-discount-badge {
+  margin-top: 6px;
+  font-size: 11.4px;
+  font-weight: 700;
+  color: #86EFAC;
+}
+.pv-co-trust-strip {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  font-size: 11.2px;
+  font-weight: 700;
+  color: #A7F3D0;
+  text-align: center;
+}
+
+/* Order Detail: Delivery Ready, Balance Pay, Revision & Rating */
+.pv-delivery-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(14, 165, 233, 0.12)) !important;
+  border-color: rgba(52, 211, 153, 0.36) !important;
+}
+.pv-balance-box {
+  margin-top: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  display: grid;
+  gap: 8px;
+}
+.pv-rev-row {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+@media (max-width: 520px) {
+  .pv-rev-row {
+    grid-template-columns: 1fr;
+  }
+}
+.pv-star-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pv-star-btn {
+  border: 1px solid rgba(250, 204, 21, 0.28);
+  background: rgba(250, 204, 21, 0.08);
+  color: #94A3B8;
+  font-size: 18px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.14s ease, color 0.14s ease, background 0.14s ease;
+}
+.pv-star-btn.lit,
+.pv-star-btn:hover {
+  color: #FACC15;
+  background: rgba(250, 204, 21, 0.18);
+  transform: scale(1.06);
+}
+
 </style>
 </head>
 <body>
@@ -5697,6 +6278,36 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
           <div class="pv-vfx-knob">&harr;</div>
         </div>
       </div>
+      <div class="pv-vfx-mode-bar">
+        <div class="pv-vfx-mode-pills" id="pvVfxViewModes">
+          <button type="button" class="pv-vfx-mode-btn active" data-vfx-mode="split">Split Wipe</button>
+          <button type="button" class="pv-vfx-mode-btn" data-vfx-mode="graded">Full Graded</button>
+          <button type="button" class="pv-vfx-mode-btn" data-vfx-mode="raw">Original RAW</button>
+        </div>
+        <button type="button" class="btn ghost sm" id="pvVfxResetSlidersBtn">↺ Reset Grade</button>
+      </div>
+      <div class="pv-vfx-pro-controls" id="pvVfxProControls">
+        <label class="pv-vfx-ctrl">
+          <span class="pv-vfx-ctrl-top"><span>Exposure</span><strong id="pvVfxExpVal">0</strong></span>
+          <input type="range" id="pvVfxExp" min="-40" max="40" value="0">
+        </label>
+        <label class="pv-vfx-ctrl">
+          <span class="pv-vfx-ctrl-top"><span>Contrast</span><strong id="pvVfxConVal">0</strong></span>
+          <input type="range" id="pvVfxCon" min="-30" max="40" value="0">
+        </label>
+        <label class="pv-vfx-ctrl">
+          <span class="pv-vfx-ctrl-top"><span>Saturation</span><strong id="pvVfxSatVal">0</strong></span>
+          <input type="range" id="pvVfxSat" min="-50" max="60" value="0">
+        </label>
+        <label class="pv-vfx-ctrl">
+          <span class="pv-vfx-ctrl-top"><span>Warmth</span><strong id="pvVfxTmpVal">0</strong></span>
+          <input type="range" id="pvVfxTmp" min="-35" max="35" value="0">
+        </label>
+        <label class="pv-vfx-ctrl">
+          <span class="pv-vfx-ctrl-top"><span>Film Grain</span><strong id="pvVfxGrnVal">0%</strong></span>
+          <input type="range" id="pvVfxGrn" min="0" max="40" value="0">
+        </label>
+      </div>
       <div class="pv-vfx-toolbar">
         <div class="pv-vfx-slider-wrap">
           <span>LUT Intensity</span>
@@ -5735,15 +6346,25 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         <span class="pv-el-hud-bl" id="pvEditFxBadge">TAP FX PADS BELOW</span>
       </div>
 
-      <!-- 4 Live Tactile FX Trigger Pads -->
+      <!-- 5 Live Tactile FX Trigger Pads -->
       <div class="pv-fx-pads" id="pvFxPads">
         <button type="button" class="pv-fx-pad" data-fx="bass"><span>💥</span><strong>Bass Drop</strong></button>
         <button type="button" class="pv-fx-pad" data-fx="shake"><span>📷</span><strong>Cam Shake</strong></button>
         <button type="button" class="pv-fx-pad" data-fx="flare"><span>✨</span><strong>Lens Flare</strong></button>
         <button type="button" class="pv-fx-pad" data-fx="ramp"><span>⚡</span><strong>Speed Ramp</strong></button>
+        <button type="button" class="pv-fx-pad" data-fx="glitch"><span>🎞️</span><strong>Glitch Slice</strong></button>
       </div>
 
-      <div class="pv-el-timeline" aria-hidden="true">
+      <div class="pv-el-custom-bar">
+        <input type="text" id="pvEditCustomText" class="pv-el-text-input" maxlength="44" placeholder="Type your own Reel hook (use | for line 2, e.g. YOUR BRAND | GOES VIRAL)">
+        <div class="pv-el-bpm-wrap">
+          <span>BPM</span>
+          <input type="range" id="pvEditBpmSlider" min="80" max="160" value="128">
+          <strong id="pvEditBpmVal" style="color:#E879F9;min-width:28px;">128</strong>
+        </div>
+      </div>
+
+      <div class="pv-el-timeline" id="pvEditTimelineBar" role="slider" aria-label="Scrub edit timeline" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
         <div class="pv-el-clip" style="flex:1.2;background:linear-gradient(90deg,#0A84FF,#38BDF8);">0-3s HOOK</div>
         <div class="pv-el-clip" style="flex:1.8;background:linear-gradient(90deg,#818CF8,#A855F7);">SPEED RAMP + SFX</div>
         <div class="pv-el-clip" style="flex:1.5;background:linear-gradient(90deg,#EC4899,#F59E0B);">VFX + LUT</div>
@@ -5813,6 +6434,88 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
           <p>Track status live in-app, download receipt, and optionally blast across our 9+ IG &amp; YT pages.</p>
         </div>
       </div>
+
+      <div class="pv-retention-card" id="pvRetentionCard">
+        <div class="pv-ret-head">
+          <div>
+            <div style="font-size:10.5px;font-weight:800;letter-spacing:0.1em;color:#34D399;text-transform:uppercase;">ENGINEERED RETENTION ARCHITECTURE</div>
+            <h3 style="font-family:Outfit,sans-serif;font-size:15.5px;color:#fff;margin-top:2px;">30-Second Watch-Time Curve: Raw Cut vs. ParadoVerse Cut</h3>
+          </div>
+          <div class="pv-ret-legend">
+            <span style="color:#7DD3FC;"><i class="pv-ret-dot" style="background:#38BDF8;"></i>ParadoVerse (76% Avg Hold)</span>
+            <span style="color:#94A3B8;"><i class="pv-ret-dot" style="background:#64748B;"></i>Raw Cut (28% Avg Hold)</span>
+          </div>
+        </div>
+        <div class="pv-ret-svg-wrap">
+          <svg class="pv-ret-svg" viewBox="0 0 600 170" role="img" aria-label="Audience retention curve comparing ParadoVerse engineered edit against raw footage">
+            <defs>
+              <linearGradient id="pvRetGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+            <line x1="36" y1="24" x2="584" y2="24" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+            <line x1="36" y1="78" x2="584" y2="78" stroke="rgba(255,255,255,0.06)" stroke-dasharray="4 4"/>
+            <line x1="36" y1="132" x2="584" y2="132" stroke="rgba(255,255,255,0.08)"/>
+            <text x="6" y="28" fill="#64748B" font-size="10" font-weight="700">100%</text>
+            <text x="12" y="82" fill="#64748B" font-size="10" font-weight="700">50%</text>
+            <text x="18" y="136" fill="#64748B" font-size="10" font-weight="700">0%</text>
+            <text x="36" y="156" fill="#94A3B8" font-size="10" font-weight="700">0s</text>
+            <text x="148" y="156" fill="#94A3B8" font-size="10" font-weight="700">3s Hook</text>
+            <text x="295" y="156" fill="#94A3B8" font-size="10" font-weight="700">15s Peak</text>
+            <text x="546" y="156" fill="#94A3B8" font-size="10" font-weight="700">30s Loop</text>
+            <!-- Raw Cut Curve -->
+            <path d="M36,26 C95,62 150,95 250,112 C370,124 470,128 584,130" fill="none" stroke="#64748B" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <!-- ParadoVerse Area + Curve -->
+            <path d="M36,26 C92,30 140,34 185,38 C255,44 300,32 340,36 C420,44 505,48 584,54 L584,132 L36,132 Z" fill="url(#pvRetGrad)"/>
+            <path d="M36,26 C92,30 140,34 185,38 C255,44 300,32 340,36 C420,44 505,48 584,54" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+            <!-- Interactive Marker Ring -->
+            <circle id="pvRetActiveDot" cx="152" cy="34" r="6" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <div class="pv-ret-milestones" id="pvRetMilestones">
+          <button type="button" class="pv-ret-pill active" data-ret-idx="0"><small>0–3s • 92% Hold</small><strong>Visual Pattern Interrupt</strong></button>
+          <button type="button" class="pv-ret-pill" data-ret-idx="1"><small>7s • 84% Hold</small><strong>Beat Switch + SFX Hit</strong></button>
+          <button type="button" class="pv-ret-pill" data-ret-idx="2"><small>15s • 82% Re-Spike</small><strong>VFX &amp; Speed Ramp Peak</strong></button>
+          <button type="button" class="pv-ret-pill" data-ret-idx="3"><small>28s • 71% Loop</small><strong>Seamless CTA Loop</strong></button>
+        </div>
+        <div class="pv-ret-insight" id="pvRetInsight"><strong>0–3s Visual Pattern Interrupt:</strong> Fast 0.8s zoom-punch + kinetic captions lock scrolling thumbs in the first second so Instagram &amp; YouTube algorithms push the clip to wider feeds.</div>
+      </div>
+      <div class="pv-portfolio-card" id="pvPortfolioShowcase">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:10.5px;font-weight:800;letter-spacing:0.1em;color:#F472B6;text-transform:uppercase;">VERIFIED WORK &amp; LIVE CHANNELS</div>
+            <h3 style="font-family:Outfit,sans-serif;font-size:15.5px;color:#fff;margin-top:2px;">Watch Real Edits Across Our Active Instagram &amp; YouTube Network</h3>
+          </div>
+          <a class="btn ghost sm" href="https://instagram.com/paradoverse.media" target="_blank" rel="noopener noreferrer">@paradoverse.media ↗</a>
+        </div>
+        <div class="pv-portfolio-grid">
+          <a class="pv-reel-tile" href="https://instagram.com/paradoverse.media" target="_blank" rel="noopener noreferrer">
+            <span class="pv-reel-badge ig">Instagram Reels</span>
+            <strong>Flagship Agency Showcase</strong>
+            <small>Viral vertical hooks, kinetic captions, speed ramps &amp; brand promos on @paradoverse.media.</small>
+            <span class="pv-reel-cta">Watch Reels &rarr;</span>
+          </a>
+          <a class="pv-reel-tile" href="https://youtube.com/@Movieshorts-clip-069" target="_blank" rel="noopener noreferrer">
+            <span class="pv-reel-badge yt">YouTube Shorts</span>
+            <strong>Cinematic &amp; Movie Cuts</strong>
+            <small>High-retention movie edits, teaser pacing &amp; Teal-Orange cinema grades on @Movieshorts-clip-069.</small>
+            <span class="pv-reel-cta">Watch Shorts &rarr;</span>
+          </a>
+          <a class="pv-reel-tile" href="https://youtube.com/@Ankitofficialmusic" target="_blank" rel="noopener noreferrer">
+            <span class="pv-reel-badge yt">Music &amp; Lyrics</span>
+            <strong>Lyric Visuals &amp; Song Promo</strong>
+            <small>Beat-synced lyric videos, glowing visualizers &amp; multi-page track drops on @Ankitofficialmusic.</small>
+            <span class="pv-reel-cta">Watch Music Edits &rarr;</span>
+          </a>
+          <a class="pv-reel-tile" href="https://instagram.com/true_movie.vibes" target="_blank" rel="noopener noreferrer">
+            <span class="pv-reel-badge ig">Promo Network</span>
+            <strong>Entertainment Distribution</strong>
+            <small>Live audience reach across our 9+ Instagram &amp; YouTube promo pages starting with @true_movie.vibes.</small>
+            <span class="pv-reel-cta">View Page &rarr;</span>
+          </a>
+        </div>
+      </div>
     </div>
 
     <div class="trial-strip">
@@ -5855,6 +6558,25 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       </div>
     </div>
 
+    <div class="pv-promo-est-card" id="pvPromoEstCard">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.1em;color:#E879F9;text-transform:uppercase;">LIVE PROMO NETWORK REACH ESTIMATOR</div>
+          <h3 style="font-family:Outfit,sans-serif;font-size:15.5px;color:#fff;margin-top:2px;">Tap IG &amp; YT Pages Above to Build Your Distribution Wave</h3>
+        </div>
+        <span id="pvPromoSelBadge" style="font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(192,132,252,0.16);border:1px solid rgba(192,132,252,0.34);color:#F0ABFC;">0 Pages Selected</span>
+      </div>
+      <div class="pv-promo-est-stats">
+        <div class="pv-promo-stat"><span>Est. Combined Views</span><strong id="pvPromoEstViews">50K – 180K+</strong></div>
+        <div class="pv-promo-stat"><span>Recommended Pack</span><strong id="pvPromoEstPack">Promotion Wave</strong></div>
+        <div class="pv-promo-stat"><span>30% Advance Start</span><strong id="pvPromoEstAdv">₹1,500</strong></div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <span id="pvPromoEstHint" style="font-size:12px;color:#CBD5E1;">Select 1–9 promo pages above to customize your multi-page song, movie, or brand launch.</span>
+        <button type="button" class="btn sm" id="pvPromoBookWaveBtn">Book Promo Wave &rarr;</button>
+      </div>
+    </div>
+
     <div class="team-contact-card">
       <div>
         <h3 style="font-family:Outfit,sans-serif;font-size:16.5px;font-weight:700;color:#fff;">Contact Paradoverse Team Directly</h3>
@@ -5894,6 +6616,10 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         <p id="ordersSubtitle">Track your order live, cancel before Proceeding, download receipts after acceptance, or contact us directly.</p>
       </div>
       <button type="button" class="btn ghost sm" id="refreshOrdersBtn">Refresh Status</button>
+    </div>
+    <div class="pv-guest-track-bar" id="pvGuestTrackBar">
+      <input type="text" id="pvGuestOrderIdInput" placeholder="Have an Order ID? Enter PV-XXXXXX-XXXX to track on any device...">
+      <button type="button" class="btn sm" id="pvGuestTrackBtn">Track by ID &rarr;</button>
     </div>
     <div class="orders-list" id="ordersContainer"></div>
     <div class="orders-support-card">
@@ -6097,6 +6823,18 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       <summary>How do I share my raw footage or song file?</summary>
       <p>Paste your Google Drive, WeTransfer, or YouTube link inside the checkout form, or leave it blank and our team will reach out to collect it.</p>
     </details>
+    <details class="faq-item">
+      <summary>What if I want changes to the first draft? How do revisions work?</summary>
+      <p>Every paid edit includes free revisions (1 on Starter, 2–3 on Pro/VFX packs). Open your order in <strong>My Orders</strong> and use the <strong>Request Timestamped Revision</strong> box (for example, <code>0:08 — tweak caption font</code>) so your editor updates the exact frame fast.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are the background music and SFX copyright-safe for monetization?</summary>
+      <p>Yes—for YouTube and brand ads we use royalty-free / copyright-safe SFX and licensed audio libraries on request. For Instagram Reels, we can sync directly to your chosen trending audio or original song file.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I send large raw footage (1GB+) without losing quality on WhatsApp?</summary>
+      <p>Upload your raw clips to <strong>Google Drive</strong> (set link access to <em>Anyone with the link</em>) or <strong>WeTransfer</strong> and paste the link in checkout or inside your order's Message box—zero WhatsApp compression, full 4K quality preserved.</p>
+    </details>
     <div class="trial-strip" style="margin-top:16px;">
       <div>
         <strong style="font-size:13.5px;">Need general support?</strong>
@@ -6168,7 +6906,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
 <div class="backdrop left" id="menuBackdrop" aria-hidden="true">
   <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="panel-head">
-      <h3 style="display:inline-flex;align-items:center;gap:8px;">PARADOVERSE <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(125,211,252,0.38);color:#BAE6FD;letter-spacing:0.03em;">v2.5</span></h3>
+      <h3 style="display:inline-flex;align-items:center;gap:8px;">PARADOVERSE <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(125,211,252,0.38);color:#BAE6FD;letter-spacing:0.03em;">v3.1</span></h3>
       <button type="button" class="close-x" id="closeMenuBtn" aria-label="Close menu">&times;</button>
     </div>
     <div class="panel-body">
@@ -6286,8 +7024,8 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
             </label>
             <div class="co-row-2">
               <label class="f-field">
-                Phone (Optional)
-                <input type="tel" id="coPhone" placeholder="+91 98765 43210" autocomplete="tel">
+                Phone / WhatsApp *
+                <input type="tel" id="coPhone" placeholder="+91 98765 43210" autocomplete="tel" required>
               </label>
               <label class="f-field">
                 Email (Optional)
@@ -6335,6 +7073,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
                   <option value="Express Rush (Priority)">Express Rush</option>
                   <option value="Flexible">Flexible</option>
                 </select>
+                <div class="pv-co-eta-pill" id="coEtaDatePill">📅 Est. Delivery: Calculating...</div>
               </div>
             </div>
             <div class="f-field">
@@ -6355,7 +7094,22 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
           </div>
         </div>
 
+        <div class="co-card" id="coCouponCard" style="margin-top:10px;">
+          <div class="co-card-title">Promo Code &amp; Multi-Order Savings</div>
+          <div class="pv-co-coupon-row">
+            <input type="text" id="coCouponInput" placeholder="Try FIRST10 or CREATOR15" maxlength="20">
+            <button type="button" class="btn ghost sm" id="coApplyCouponBtn">Apply</button>
+            <button type="button" class="btn ghost sm" id="coClearCouponBtn" hidden>&times;</button>
+          </div>
+          <div class="pv-co-discount-badge" id="coDiscountNote">Tip: Order 3+ items for automatic 10% OFF (5+ items = 15% OFF), or apply a promo code.</div>
+        </div>
+
         <div class="co-submit-bar">
+          <div class="pv-co-trust-strip">
+            <span>🛡️ 100% Refundable before Proceeding</span>
+            <span>✨ Free Revisions Included</span>
+            <span>⚡ 0% Fee Direct UPI</span>
+          </div>
           <div class="msg-box" id="coErrorBox"></div>
           <button type="submit" class="btn success full" id="submitOrderBtn">Place Order &amp; Pay Advance</button>
         </div>
@@ -6823,6 +7577,46 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   </div>
 </div>
 
+<!-- Service & Bundle Quick-Inspect Modal -->
+<div class="backdrop center" id="pvServiceDetailBackdrop" aria-hidden="true">
+  <div class="pv-svc-modal" role="dialog" aria-modal="true" aria-labelledby="pvSvcModalTitle">
+    <div class="panel-head">
+      <div>
+        <span class="p-tag" id="pvSvcModalTag" style="margin-bottom:4px;display:inline-block;">SERVICE</span>
+        <h3 id="pvSvcModalTitle" style="font-family:Outfit,sans-serif;font-size:18px;">Service Details</h3>
+      </div>
+      <button type="button" class="close-x" id="pvSvcModalCloseBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="pv-svc-body">
+      <div class="pv-svc-price-row">
+        <div>
+          <div class="pv-svc-price-big" id="pvSvcModalPrice">₹500</div>
+          <div style="font-size:11.6px;color:#BAE6FD;" id="pvSvcModalAdv">30% Advance: ₹150 • Balance on delivery</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:10.5px;color:#94A3B8;font-weight:700;text-transform:uppercase;">Turnaround</div>
+          <div style="font-size:13.5px;font-weight:800;color:#86EFAC;" id="pvSvcModalEta">24–48h</div>
+        </div>
+      </div>
+      <p id="pvSvcModalDesc" style="font-size:13px;line-height:1.5;color:#CBD5E1;margin:0;"></p>
+      <div class="pv-svc-meta-grid">
+        <div class="pv-svc-meta-box"><span>Revisions</span><strong id="pvSvcModalRev">2 Free</strong></div>
+        <div class="pv-svc-meta-box"><span>Export Spec</span><strong id="pvSvcModalSpec">4K 60fps</strong></div>
+        <div class="pv-svc-meta-box"><span>Tracking</span><strong>Live Cloud</strong></div>
+      </div>
+      <div>
+        <div style="font-size:11.4px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#94A3B8;margin-bottom:7px;">What's Included</div>
+        <ul class="pv-svc-checklist" id="pvSvcModalList"></ul>
+      </div>
+      <div class="pv-svc-tip" id="pvSvcModalTip"></div>
+      <div class="pv-svc-actions">
+        <button type="button" class="btn ghost" id="pvSvcModalAddBtn">+ Add to Cart</button>
+        <button type="button" class="btn" id="pvSvcModalBuyBtn">Order Now &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Viral Reel Hook & Script Lab Modal -->
 <div class="backdrop center" id="pvHookLabBackdrop" aria-hidden="true">
   <div class="pv-quote-panel" role="dialog" aria-modal="true" aria-labelledby="pvHookLabTitle">
@@ -6947,8 +7741,8 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     var t = Math.max(0, Number(total || 0));
     var def = calcAdvanceBreakdown(t, PAYMENT_CONFIG.advancePercent);
     var basePay = t <= 0
-      ? { requiredAdvance: 0, paidAmount: 0, balance: 0, pct: 0, status: "free", utr: "", method: "FREE", paidAt: "", refundStatus: "", refundUpi: "", refundId: "", adminCheck: "" }
-      : { requiredAdvance: def.minAdvance, paidAmount: 0, balance: t, pct: PAYMENT_CONFIG.advancePercent, status: "pending", utr: "", method: "UPI", paidAt: "", refundStatus: "", refundUpi: "", refundId: "", adminCheck: "" };
+      ? { requiredAdvance: 0, paidAmount: 0, balance: 0, pct: 0, status: "free", utr: "", method: "FREE", paidAt: "", refundStatus: "", refundUpi: "", refundId: "", adminCheck: "", deliveryUrl: "", balanceUtr: "", rating: 0 }
+      : { requiredAdvance: def.minAdvance, paidAmount: 0, balance: t, pct: PAYMENT_CONFIG.advancePercent, status: "pending", utr: "", method: "UPI", paidAt: "", refundStatus: "", refundUpi: "", refundId: "", adminCheck: "", deliveryUrl: "", balanceUtr: "", rating: 0 };
     var customerMessage = "";
     var customerMessageAt = "";
     var cm = txt.match(/\n?\[PV_CMSG:(\{[^\]]*\})\]/);
@@ -6986,7 +7780,10 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
           refundStatus: String(p.rf || ""),
           refundUpi: String(p.ru || ""),
           refundId: String(p.ri || ""),
-          adminCheck: String(p.ck || "")
+          adminCheck: String(p.ck || ""),
+          deliveryUrl: String(p.dl || ""),
+          balanceUtr: String(p.bu || ""),
+          rating: Number(p.rt || 0)
         }
       };
     } catch (_) {
@@ -7001,7 +7798,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       .trim();
     var parts = [];
     if (base) parts.push(base);
-    if (payment && (payment.status !== "free" || payment.adminCheck)) {
+    if (payment && (payment.status !== "free" || payment.adminCheck || payment.deliveryUrl || payment.balanceUtr || payment.rating)) {
       var compact = {
         r: Number(payment.requiredAdvance || 0),
         p: Number(payment.paidAmount || 0),
@@ -7016,6 +7813,9 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       if (payment.refundUpi) compact.ru = payment.refundUpi;
       if (payment.refundId) compact.ri = payment.refundId;
       if (payment.adminCheck) compact.ck = String(payment.adminCheck);
+      if (payment.deliveryUrl) compact.dl = String(payment.deliveryUrl).slice(0, 260);
+      if (payment.balanceUtr) compact.bu = String(payment.balanceUtr).slice(0, 32);
+      if (payment.rating) compact.rt = Number(payment.rating);
       parts.push("[PV_PAY:" + JSON.stringify(compact) + "]");
     }
     var cMsg = String(customerMessage || "").trim();
@@ -7519,6 +8319,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     format: "9:16 Vertical",
     styles: ["Fast Viral Cuts", "Dynamic Captions"],
     trialMode: false,
+    couponCode: "",
     user: null,
     isAdmin: false,
     authRole: "customer",
@@ -7972,10 +8773,28 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     };
   }
 
+  var VALID_COUPONS = {
+    "FIRST10": { pct: 10, label: "FIRST10 (10% OFF)" },
+    "CREATOR15": { pct: 15, label: "CREATOR15 (15% OFF)" },
+    "WAVE10": { pct: 10, label: "WAVE10 (10% OFF)" }
+  };
+
   function cartStats() {
-    var count = 0, total = 0;
-    state.cart.forEach(function (it) { count += it.qty; total += it.price * it.qty; });
-    return { count: count, total: total };
+    var count = 0, subtotal = 0;
+    state.cart.forEach(function (it) { count += it.qty; subtotal += it.price * it.qty; });
+    var volPct = count >= 5 ? 15 : (count >= 3 ? 10 : 0);
+    var cKey = String(state.couponCode || "").trim().toUpperCase();
+    var cObj = VALID_COUPONS[cKey] || null;
+    var bestPct = Math.max(volPct, cObj ? cObj.pct : 0);
+    var discount = bestPct > 0 ? Math.round((subtotal * bestPct) / 100) : 0;
+    var total = Math.max(0, subtotal - discount);
+    var discountLabel = "";
+    if (discount > 0) {
+      discountLabel = (cObj && cObj.pct >= volPct)
+        ? (cObj.label + " saved " + inr(discount))
+        : ("Multi-Order Volume (" + volPct + "% OFF) saved " + inr(discount));
+    }
+    return { count: count, subtotal: subtotal, discount: discount, discountPct: bestPct, discountLabel: discountLabel, total: total };
   }
 
   function addToCart(id, openCheckoutAfter) {
@@ -8023,6 +8842,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (tabName === "orders" || tabName === "admin") syncOrdersFromCloud(false, true);
     renderCartUI();
+    if (typeof syncBottomNavSlider === "function") setTimeout(syncBottomNavSlider, 20);
     if (window.pvRefreshStack) window.pvRefreshStack();
   }
 
@@ -8035,9 +8855,9 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       '<article class="p-card' + (inCart ? ' in-cart' : '') + '">' +
         '<div>' +
           '<div class="p-top"><span class="p-tag ' + esc(it.tagClass || "") + '">' + esc(it.tag) + '</span><span class="p-price">' + inr(it.price) + '</span></div>' +
-          '<h3>' + esc(it.name) + '</h3>' +
+          '<h3 data-inspect-id="' + esc(it.id) + '" title="Tap for deliverables">' + esc(it.name) + '</h3>' +
           '<p>' + esc(it.desc) + '</p>' +
-          '<div class="p-meta"><span>Delivery: ' + esc(it.eta) + '</span><span>&bull; In-App Tracking</span></div>' +
+          '<div class="p-meta" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><span>Delivery: ' + esc(it.eta) + '</span><button type="button" class="p-card-details-btn" data-inspect-id="' + esc(it.id) + '">Details ↗</button></div>' +
         '</div>' +
         '<div class="p-actions">' + leftCtrl + '<button type="button" class="btn sm" data-buy-id="' + esc(it.id) + '">Order Now</button></div>' +
       '</article>'
@@ -8085,6 +8905,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     }
     renderChips("igChannelsWrap", IG_PAGES, "https://instagram.com/");
     renderChips("ytChannelsWrap", YT_PAGES, "https://youtube.com/");
+    if (typeof updatePromoEstimatorUI === "function") updatePromoEstimatorUI();
   }
 
   function renderCartUI() {
@@ -8175,7 +8996,10 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         var subEl = document.getElementById("pvLiveOrdSub");
         var fillEl = document.getElementById("pvLiveOrdFill");
         if (titleEl) titleEl.textContent = (activeOrd.orderId || "Active Order") + " • " + st;
-        if (subEl) subEl.textContent = (activeOrd.itemsText || "Studio Order") + " — Tap to track live";
+        var liveItemsTxt = (activeOrd.items && activeOrd.items.length)
+          ? activeOrd.items.map(function (it) { return (it.qty > 1 ? it.qty + "× " : "") + it.name; }).join(", ")
+          : (activeOrd.itemsText || "Studio Order");
+        if (subEl) subEl.textContent = liveItemsTxt + " — Tap to inspect";
         if (fillEl) fillEl.style.width = pct + "%";
         liveBar.setAttribute("data-live-oid", activeOrd.orderId || "");
         liveBar.hidden = false;
@@ -8502,6 +9326,15 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
             : '') +
         '</div>' +
         specsHtml +
+        '<div class="od-card">' +
+          '<div class="od-card-title">Final Video Delivery Link (Customer Download)</div>' +
+          (pay.balanceUtr ? '<div style="margin-bottom:8px;padding:8px 10px;border-radius:10px;background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.3);font-size:11.6px;color:#A7F3D0;"><strong>Final 70% Balance UTR Submitted:</strong> ' + esc(pay.balanceUtr) + '</div>' : '') +
+          (pay.rating ? '<div style="margin-bottom:8px;font-size:12px;color:#FACC15;font-weight:700;">Customer Rating: ' + "★".repeat(Math.min(5, pay.rating)) + ' (' + pay.rating + '/5)</div>' : '') +
+          '<div class="od-msg-row">' +
+            '<input type="url" class="note-in" data-adm-deliv-oid="' + esc(ord.orderId) + '" value="' + esc(pay.deliveryUrl || "") + '" placeholder="Paste final Drive / WeTransfer / Frame.io link...">' +
+            '<button type="button" class="btn success sm" data-adm-save-deliv="' + esc(ord.orderId) + '">Save Link</button>' +
+          '</div>' +
+        '</div>' +
         '<div class="od-card" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">' +
           '<button type="button" class="btn ghost sm" data-adm-copy="' + esc(ord.orderId) + '">Copy Full Order Info</button>' +
           '<button type="button" class="btn danger sm" data-adm-del="' + esc(ord.orderId) + '">Delete Order</button>' +
@@ -8514,6 +9347,55 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       var payNowBtn = (ord.total > 0 && st !== "Cancelled" && (pay.status === "pending" || pay.status === "rejected"))
         ? '<button type="button" class="btn success full" data-pay-oid="' + esc(ord.orderId) + '" style="margin-top:4px;">Pay Advance Now (' + inr(pay.requiredAdvance) + ')</button>'
         : '';
+      var balPayHtml = "";
+      if (ord.total > 0 && st !== "Cancelled" && pay.balance > 0 && pay.paidAmount > 0 && pay.status !== "paid") {
+        var balUpiLink = buildUpiUrl(ord.orderId + "-BAL", pay.balance);
+        balPayHtml =
+          '<div class="pv-balance-box">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<strong style="font-size:12.6px;color:#FDE68A;">Remaining Balance Due: ' + inr(pay.balance) + '</strong>' +
+              '<a class="btn success sm" href="' + esc(balUpiLink) + '">Pay ' + inr(pay.balance) + ' via UPI</a>' +
+            '</div>' +
+            (pay.balanceUtr
+              ? '<div style="font-size:11.6px;color:#A7F3D0;">✓ Final Balance UTR submitted: <strong>' + esc(pay.balanceUtr) + '</strong> (Admin verifying)</div>'
+              : '<div class="od-msg-row"><input type="text" class="note-in" data-bal-utr-oid="' + esc(ord.orderId) + '" maxlength="20" placeholder="Enter 12-digit Final Balance UTR..."><button type="button" class="btn sm" data-bal-utr-submit="' + esc(ord.orderId) + '">Submit UTR</button></div>') +
+          '</div>';
+      }
+      var deliveryCardHtml = "";
+      if (pay.deliveryUrl) {
+        deliveryCardHtml =
+          '<div class="od-card pv-delivery-card">' +
+            '<div class="od-card-title" style="color:#86EFAC;">🎬 Your Final Edit is Ready!</div>' +
+            '<p style="font-size:12.4px;color:#E2E8F0;margin:0 0 8px;">Your finished video has been uploaded by the Paradoverse studio team.</p>' +
+            '<a class="btn success full" href="' + esc(pay.deliveryUrl) + '" target="_blank" rel="noopener noreferrer">Download / Watch Final Edit &darr;</a>' +
+          '</div>';
+      }
+      var revCardHtml = "";
+      if (st === "Proceeding" || st === "Done 👍") {
+        revCardHtml =
+          '<div class="od-card">' +
+            '<div class="od-card-title">Request Timestamped Revision</div>' +
+            '<div class="pv-rev-row">' +
+              '<input type="text" class="note-in" data-rev-ts-oid="' + esc(ord.orderId) + '" placeholder="e.g. 0:08" maxlength="14">' +
+              '<input type="text" class="note-in" data-rev-txt-oid="' + esc(ord.orderId) + '" placeholder="Describe exact edit tweak needed...">' +
+              '<button type="button" class="btn ghost sm" data-rev-send="' + esc(ord.orderId) + '">Send</button>' +
+            '</div>' +
+          '</div>';
+      }
+      var ratingCardHtml = "";
+      if (st === "Done 👍") {
+        var curR = Number(pay.rating || 0);
+        ratingCardHtml =
+          '<div class="od-card">' +
+            '<div class="od-card-title">Rate Your Paradoverse Edit</div>' +
+            '<div class="pv-star-row">' +
+              [1, 2, 3, 4, 5].map(function (n) {
+                return '<button type="button" class="pv-star-btn' + (n <= curR ? ' lit' : '') + '" data-rate-oid="' + esc(ord.orderId) + '" data-rate-val="' + n + '" aria-label="Rate ' + n + ' stars">★</button>';
+              }).join("") +
+              (curR ? '<span style="font-size:12px;color:#86EFAC;font-weight:700;margin-left:4px;">Rated ' + curR + '/5 — Thank you!</span>' : '<span style="font-size:11.6px;color:var(--text-2);margin-left:4px;">Tap to rate your experience</span>') +
+            '</div>' +
+          '</div>';
+      }
 
       content.innerHTML =
         '<div class="od-card">' +
@@ -8525,6 +9407,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
           (ord.adminNote ? '<div class="order-admin-note"><strong>Team Update:</strong> ' + linkifySafe(ord.adminNote) + '</div>' : '') +
           (pay.status === "rejected" && st !== "Cancelled" ? '<div style="margin-top:8px;padding:9px 12px;border-radius:12px;background:rgba(248,113,113,0.14);border:1px solid rgba(248,113,113,0.42);color:#FECACA;font-size:12px;line-height:1.45;"><strong>UTR Verification Failed:</strong> Our team could not match the previous UTR in UPI records. Tap <strong>Pay Advance Now</strong> below to re-submit a valid 12-digit UTR or message us on WhatsApp.</div>' : '') +
         '</div>' +
+        deliveryCardHtml +
         '<div class="od-card">' +
           '<div class="od-card-title">Message Paradoverse Team</div>' +
           (ord.customerMessage ? '<div class="order-cust-msg"><strong>Your Last Message:</strong> ' + linkifySafe(ord.customerMessage) + '</div>' : '') +
@@ -8548,9 +9431,12 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
               })() +
               (pay.utr ? '<div class="od-kv"><span>UPI UTR / Ref</span><span style="display:inline-flex;align-items:center;"><strong style="color:#BAE6FD;">' + esc(pay.utr) + '</strong><button type="button" class="od-utr-copy-btn" data-copy-utr="' + esc(pay.utr) + '">Copy</button></span></div>' : '') +
               (pay.refundUpi ? '<div class="od-kv"><span>Refund UPI ID</span><strong style="color:#FDE68A;">' + esc(pay.refundUpi) + '</strong></div>' : '') +
-              payNowBtn
+              payNowBtn +
+              balPayHtml
             : '') +
         '</div>' +
+        revCardHtml +
+        ratingCardHtml +
         specsHtml +
         '<div class="od-card">' +
           '<div class="od-card-title">Actions &amp; Support</div>' +
@@ -8882,7 +9768,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     if (cBd && cBd.classList.contains("open") && typeof closePvConfirm === "function") {
       closePvConfirm(false);
     }
-    ["menuBackdrop", "cartBackdrop", "notifCenterBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "adminCancelBackdrop", "orderDetailBackdrop", "pvCmdBackdrop", "pvQuoteBackdrop", "pvHookLabBackdrop"].forEach(function (id) {
+    ["menuBackdrop", "cartBackdrop", "notifCenterBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "adminCancelBackdrop", "orderDetailBackdrop", "pvCmdBackdrop", "pvQuoteBackdrop", "pvHookLabBackdrop", "pvServiceDetailBackdrop"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
     });
@@ -8999,8 +9885,12 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     var wrap = document.getElementById("coTeamChips");
     var hint = document.getElementById("coTeamReqHint");
     var submitBtn = document.getElementById("submitOrderBtn");
+    var autoVal = "Auto-Assign Best Available";
+    if (!state.selectedMember) state.selectedMember = autoVal;
     if (wrap) {
-      wrap.innerHTML = TEAM.map(function (m) {
+      var autoAct = state.selectedMember === autoVal;
+      var autoChip = '<button type="button" class="s-chip' + (autoAct ? ' active' : '') + '" data-co-member="' + esc(autoVal) + '" title="Let Paradoverse assign the fastest available specialist">' + (autoAct ? '✓ ' : '⚡ ') + 'Auto-Assign</button>';
+      wrap.innerHTML = autoChip + TEAM.map(function (m) {
         var active = state.selectedMember === m.name;
         var shortLabel = m.name.split(" ")[0];
         return '<button type="button" class="s-chip' + (active ? ' active' : '') + '" data-co-member="' + esc(m.name) + '" title="' + esc(m.name + ' — ' + m.role) + '">' + (active ? '✓ ' : '') + esc(shortLabel) + '</button>';
@@ -9031,11 +9921,23 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   }
 
   /* Checkout Modal */
+  function updateCheckoutEtaPill() {
+    var pill = document.getElementById("coEtaDatePill");
+    var prioEl = document.getElementById("coPriority");
+    if (!pill || !prioEl) return;
+    var val = prioEl.value || "";
+    var days = val.indexOf("Express") !== -1 ? 1 : (val.indexOf("Flexible") !== -1 ? 4 : 2);
+    var dt = new Date(Date.now() + days * 86400000);
+    var label = dt.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" });
+    pill.textContent = "📅 Est. Delivery: " + label + (days === 1 ? " (Rush)" : "");
+  }
+
   function openCheckoutModal(isTrial) {
     clearTimeout(state.postCheckoutTimer);
     state.pendingPostCheckoutLogin = false;
-    state.trialMode = Boolean(isTrial);
-    if (!state.trialMode && state.cart.length === 0) { showToast("Add at least one service first"); return; }
+    var wantTrial = Boolean(isTrial);
+    if (!wantTrial && state.cart.length === 0) { showToast("Add at least one service first"); return; }
+    state.trialMode = wantTrial;
     var st = cartStats();
     document.getElementById("checkoutTitle").textContent = state.trialMode ? "Request Free Trial Edit" : "Complete Your Order";
     document.getElementById("coSummaryItems").textContent = state.trialMode
@@ -9055,16 +9957,23 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         ? "Free 30-second trial • Zero payment required"
         : "Step 1: Order specs • Step 2: 30% Advance UPI → WhatsApp";
     }
-    if (!state.selectedMember && TEAM && TEAM.length) { state.selectedMember = TEAM[0].name; }
+    if (!state.selectedMember) { state.selectedMember = "Auto-Assign Best Available"; }
     renderCheckoutTeamChips();
     document.getElementById("coName").value = state.clientName || (state.user && state.user.name) || "";
     document.getElementById("coPhone").value = state.clientPhone || "";
     document.getElementById("coEmail").value = state.clientEmail || (state.user && state.user.email) || "";
     document.getElementById("coErrorBox").className = "msg-box";
+    var subBtn = document.getElementById("submitOrderBtn");
+    if (subBtn) subBtn.textContent = wantTrial ? "Submit Free Trial Request" : "Place Order & Pay Advance";
+    updateCheckoutEtaPill();
+    var cCard = document.getElementById("coCouponCard");
+    if (cCard) cCard.hidden = wantTrial;
+    if (!wantTrial && typeof refreshCheckoutTotalsUI === "function") refreshCheckoutTotalsUI();
     document.getElementById("checkoutFormView").hidden = false;
     document.getElementById("checkoutPaymentView").hidden = true;
     document.getElementById("checkoutSuccessView").hidden = true;
     openOverlay("checkoutBackdrop");
+    state.trialMode = wantTrial;
   }
 
   async function submitInAppOrder(e) {
@@ -10689,16 +11598,16 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     if (btn.getAttribute("data-armed") === "1") {
       clearTimeout(clearAllArmTimer);
       btn.removeAttribute("data-armed");
-      btn.textContent = "Clear All Admin Notifications";
+      btn.textContent = "Clear All";
       clearAllAdminNotifs();
       return;
     }
     btn.setAttribute("data-armed", "1");
-    btn.textContent = "Tap Again to Confirm Clear All";
+    btn.textContent = "Tap Again: Clear All";
     clearTimeout(clearAllArmTimer);
     clearAllArmTimer = setTimeout(function () {
       btn.removeAttribute("data-armed");
-      btn.textContent = "Clear All Admin Notifications";
+      btn.textContent = "Clear All";
     }, 3200);
   });
   var admNotifSearchEl = document.getElementById("adminNotifSearch");
@@ -11922,8 +12831,18 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     var split = 0.50;
     var preset = "cinema";
     var intensity = 0.85;
+    var viewMode = "split";
+    var adjExp = 0, adjCon = 0, adjSat = 0, adjTmp = 0, adjGrn = 0;
+    var rebuildRaf = 0;
     var dragging = false;
     var W = 0, H = 0;
+    function scheduleRebuild() {
+      if (rebuildRaf) return;
+      rebuildRaf = requestAnimationFrame(function () {
+        rebuildRaf = 0;
+        rebuildGradedBuffers();
+      });
+    }
 
     // Offscreen buffers for fast real-time split without recomputing every drag pixel
     var rawBuf = document.createElement("canvas");
@@ -12029,9 +12948,38 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         }
 
         // Blend by LUT intensity slider
-        var fr = clamp255(r + (gr - r) * amt);
-        var fg = clamp255(g + (gg - g) * amt);
-        var fb = clamp255(b + (gb - b) * amt);
+        var fr = r + (gr - r) * amt;
+        var fg = g + (gg - g) * amt;
+        var fb = b + (gb - b) * amt;
+
+        // Pro Grading Sliders (Exposure, Contrast, Saturation, Warmth, Film Grain)
+        if (adjExp !== 0) {
+          var eOff = adjExp * 1.45;
+          fr += eOff; fg += eOff; fb += eOff;
+        }
+        if (adjCon !== 0) {
+          var cFac = 1 + adjCon / 55;
+          fr = (fr - 128) * cFac + 128;
+          fg = (fg - 128) * cFac + 128;
+          fb = (fb - 128) * cFac + 128;
+        }
+        if (adjSat !== 0) {
+          var sLum = 0.299 * fr + 0.587 * fg + 0.114 * fb;
+          var sFac = 1 + adjSat / 55;
+          fr = sLum + (fr - sLum) * sFac;
+          fg = sLum + (fg - sLum) * sFac;
+          fb = sLum + (fb - sLum) * sFac;
+        }
+        if (adjTmp !== 0) {
+          fr += adjTmp * 1.15;
+          fg += adjTmp * 0.25;
+          fb -= adjTmp * 1.15;
+        }
+        if (adjGrn > 0) {
+          var gn = (Math.random() - 0.5) * adjGrn * 1.35;
+          fr += gn; fg += gn; fb += gn;
+        }
+        fr = clamp255(fr); fg = clamp255(fg); fb = clamp255(fb);
         pd[i] = fr; pd[i + 1] = fg; pd[i + 2] = fb; pd[i + 3] = 255;
 
         if ((i & 15) === 0) {
@@ -12088,8 +13036,19 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
 
     function compositeSplit() {
       if (!W || !H || !rawBuf.width || !proBuf.width) return;
-      var splitX = Math.round(W * split);
       ctx.clearRect(0, 0, W, H);
+      if (viewMode === "graded") {
+        ctx.drawImage(proBuf, 0, 0, W, H);
+        if (divider) divider.style.display = "none";
+        return;
+      }
+      if (viewMode === "raw") {
+        ctx.drawImage(rawBuf, 0, 0, W, H);
+        if (divider) divider.style.display = "none";
+        return;
+      }
+      if (divider) divider.style.display = "";
+      var splitX = Math.round(W * split);
       ctx.drawImage(rawBuf, 0, 0, splitX, H, 0, 0, splitX, H);
       ctx.drawImage(proBuf, splitX, 0, W - splitX, H, splitX, 0, W - splitX, H);
     }
@@ -12148,8 +13107,51 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       var v = Number(intensitySlider.value) || 85;
       intensity = v / 100;
       if (intensityVal) intensityVal.textContent = v + "%";
-      rebuildGradedBuffers();
+      scheduleRebuild();
     });
+
+    function bindProSlider(id, valId, suffix, setter) {
+      var el = document.getElementById(id);
+      var vEl = document.getElementById(valId);
+      if (!el) return;
+      el.addEventListener("input", function () {
+        var n = Number(el.value) || 0;
+        setter(n);
+        if (vEl) vEl.textContent = (n > 0 && suffix !== "%" ? "+" : "") + n + suffix;
+        scheduleRebuild();
+      });
+    }
+    bindProSlider("pvVfxExp", "pvVfxExpVal", "", function (n) { adjExp = n; });
+    bindProSlider("pvVfxCon", "pvVfxConVal", "", function (n) { adjCon = n; });
+    bindProSlider("pvVfxSat", "pvVfxSatVal", "", function (n) { adjSat = n; });
+    bindProSlider("pvVfxTmp", "pvVfxTmpVal", "", function (n) { adjTmp = n; });
+    bindProSlider("pvVfxGrn", "pvVfxGrnVal", "%", function (n) { adjGrn = n; });
+
+    var modeWrap = document.getElementById("pvVfxViewModes");
+    if (modeWrap) {
+      modeWrap.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-vfx-mode]");
+        if (!b) return;
+        viewMode = b.getAttribute("data-vfx-mode") || "split";
+        modeWrap.querySelectorAll(".pv-vfx-mode-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+        pvTapFeedback("tap");
+        compositeSplit();
+      });
+    }
+    var resetSlidersBtn = document.getElementById("pvVfxResetSlidersBtn");
+    if (resetSlidersBtn) {
+      resetSlidersBtn.addEventListener("click", function () {
+        adjExp = 0; adjCon = 0; adjSat = 0; adjTmp = 0; adjGrn = 0; intensity = 0.85;
+        [["pvVfxExp", "pvVfxExpVal", "0", "0"], ["pvVfxCon", "pvVfxConVal", "0", "0"], ["pvVfxSat", "pvVfxSatVal", "0", "0"], ["pvVfxTmp", "pvVfxTmpVal", "0", "0"], ["pvVfxGrn", "pvVfxGrnVal", "0", "0%"], ["pvVfxIntensity", "pvVfxIntensityVal", "85", "85%"]].forEach(function (row) {
+          var s = document.getElementById(row[0]);
+          var l = document.getElementById(row[1]);
+          if (s) s.value = row[2];
+          if (l) l.textContent = row[3];
+        });
+        pvTapFeedback("tap");
+        scheduleRebuild();
+      });
+    }
 
     // Client local Photo / LIVE Video Split-Screen Grader (100% private in-browser)
     var activeVideoEl = null;
@@ -12535,6 +13537,329 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   window.addEventListener("online", syncNetworkBanner);
   window.addEventListener("offline", syncNetworkBanner);
   syncNetworkBanner();
+
+  /* === PARADOVERSE v3.0: SERVICE QUICK-INSPECT, PROMO REACH ESTIMATOR & BRIDGE HOOKS === */
+  var SERVICE_SPECS = {
+    "svc-reels": {
+      rev: "2 Free", spec: "9:16 4K 60fps",
+      bullets: ["Scroll-stopping 0–3s visual & text hook engineering", "Dynamic animated captions + beat-synced transitions", "Sound design (risers, hits, whooshes) & color grade"],
+      tip: "Pro Tip: Share raw 1080p/4K clips via Google Drive or direct link — no WhatsApp compression needed."
+    },
+    "svc-yt": {
+      rev: "2 Free", spec: "16:9 4K Master",
+      bullets: ["Story-driven narrative pacing for max AVD watch-time", "Custom B-roll, motion callouts, lower thirds & SFX mix", "Cinema LUT color grading + clean audio mastering"],
+      tip: "Pro Tip: Mention 1–2 reference YouTube creators in your notes so we match your exact pacing."
+    },
+    "svc-vfx": {
+      rev: "2 Free", spec: "4K Pro VFX",
+      bullets: ["3D camera tracking, rotoscoping & glow compositing", "Custom kinetic typography & animated logo reveals", "Velocity speed ramps + seamless whip-pan transitions"],
+      tip: "Pro Tip: High-shutter or 60fps raw footage unlocks the cleanest speed ramps and motion tracking."
+    },
+    "svc-promo": {
+      rev: "Scheduled", spec: "IG + YT Network",
+      bullets: ["Targeted distribution across our active IG & YT pages", "Custom hook teaser cut optimized for viral shares", "Live posting schedule & link tracking inside your order"],
+      tip: "Pro Tip: Pre-select your favorite promo pages in the Team & Network tab before placing your order."
+    },
+    "svc-campaign": {
+      rev: "Unlimited*", spec: "Full Multi-Asset",
+      bullets: ["Multiple vertical Reels + long-form trailer/ad cuts", "Coordinated multi-page seeding & creator distribution", "Dedicated creative director & priority studio queue"],
+      tip: "Pro Tip: Ideal for album drops, film trailers, and D2C product launches needing end-to-end execution."
+    },
+    "svc-lyric": {
+      rev: "2 Free", spec: "4K Visualizer",
+      bullets: ["Beat-locked kinetic lyric animation & glowing visualizers", "Custom moody color grade matching your track artwork", "Delivered ready for Instagram Reels, Shorts & YouTube"],
+      tip: "Pro Tip: Upload your WAV/MP3 + lyric sheet link so every word hits on the exact snare."
+    },
+    "plan-starter": {
+      rev: "1 Free", spec: "Up to 60s Reel",
+      bullets: ["Complete single vertical edit with viral captions", "Trend-matched transitions & clean SFX layering", "Fast 24–48h studio turnaround with live tracking"],
+      tip: "Pro Tip: Best starter pick to experience our turnaround speed before scaling to monthly packs."
+    },
+    "plan-provfx": {
+      rev: "3 Free", spec: "Priority 4K VFX",
+      bullets: ["Advanced motion graphics, 3D titles & glow VFX", "Custom Cinema Teal-Orange or Neon Night LUT grade", "Priority desk assignment with faster review cycles"],
+      tip: "Pro Tip: Our #1 most popular pack for music artists, gaming montages, and flagship Reels."
+    },
+    "plan-wave": {
+      rev: "Multi-Post", spec: "Edit + Distribution",
+      bullets: ["Promo video cuts engineered for high click-through", "Scheduled multi-page Reels & Shorts launch wave", "Live order dashboard updates as each post goes live"],
+      tip: "Pro Tip: Combine with our Viral Hook Lab to test 2–3 opening hooks across pages."
+    },
+    "plan-agency": {
+      rev: "Dedicated", spec: "Full Production",
+      bullets: ["Multi-deliverable campaign: trailers, Reels, VFX & logos", "Full 9+ IG & YT network distribution wave included", "Direct executive coordination with Manas & senior team"],
+      tip: "Pro Tip: Built for music labels, production houses, and scaling brands wanting an all-in-one partner."
+    }
+  };
+
+  var currentInspectId = "";
+  function openServiceDetailModal(id) {
+    var it = ALL_ITEMS[id];
+    if (!it) return;
+    currentInspectId = id;
+    var sp = SERVICE_SPECS[id] || {
+      rev: "2 Free", spec: "4K 60fps",
+      bullets: ["Custom studio editing & color grade", "Beat-synced SFX & clean audio mix", "Live in-app cloud order tracking"],
+      tip: "Pro Tip: You can assign your preferred editor directly inside checkout."
+    };
+    var adv = calcAdvanceBreakdown(it.price);
+    var tagEl = document.getElementById("pvSvcModalTag");
+    if (tagEl) { tagEl.textContent = it.tag; tagEl.className = "p-tag " + (it.tagClass || ""); }
+    document.getElementById("pvSvcModalTitle").textContent = it.name;
+    document.getElementById("pvSvcModalPrice").textContent = inr(it.price);
+    document.getElementById("pvSvcModalAdv").textContent = "30% Advance: " + inr(adv.minAdvance) + " • Balance " + inr(Math.max(0, it.price - adv.minAdvance)) + " on delivery";
+    document.getElementById("pvSvcModalEta").textContent = it.eta;
+    document.getElementById("pvSvcModalDesc").textContent = it.desc;
+    document.getElementById("pvSvcModalRev").textContent = sp.rev;
+    document.getElementById("pvSvcModalSpec").textContent = sp.spec;
+    document.getElementById("pvSvcModalList").innerHTML = sp.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
+    document.getElementById("pvSvcModalTip").textContent = sp.tip;
+    openOverlay("pvServiceDetailBackdrop");
+  }
+
+  var svcCloseBtn = document.getElementById("pvSvcModalCloseBtn");
+  if (svcCloseBtn) svcCloseBtn.addEventListener("click", closeAllOverlays);
+  var svcBd = document.getElementById("pvServiceDetailBackdrop");
+  if (svcBd) svcBd.addEventListener("click", function (e) { if (e.target === svcBd) closeAllOverlays(); });
+  var svcAddBtn = document.getElementById("pvSvcModalAddBtn");
+  if (svcAddBtn) svcAddBtn.addEventListener("click", function () {
+    if (!currentInspectId) return;
+    addToCart(currentInspectId, false);
+    closeAllOverlays();
+  });
+  var svcBuyBtn = document.getElementById("pvSvcModalBuyBtn");
+  if (svcBuyBtn) svcBuyBtn.addEventListener("click", function () {
+    if (!currentInspectId) return;
+    addToCart(currentInspectId, true);
+  });
+
+  document.addEventListener("click", function (e) {
+    var insp = e.target.closest("[data-inspect-id]");
+    if (insp) {
+      e.preventDefault();
+      pvTapFeedback("tap");
+      openServiceDetailModal(insp.getAttribute("data-inspect-id"));
+    }
+  });
+
+  function updatePromoEstimatorUI() {
+    var cnt = (state.selectedChannels || []).length;
+    var badge = document.getElementById("pvPromoSelBadge");
+    var viewsEl = document.getElementById("pvPromoEstViews");
+    var packEl = document.getElementById("pvPromoEstPack");
+    var advEl = document.getElementById("pvPromoEstAdv");
+    var hintEl = document.getElementById("pvPromoEstHint");
+    if (!badge) return;
+    badge.textContent = cnt + " Page" + (cnt === 1 ? "" : "s") + " Selected";
+    var effCnt = cnt > 0 ? cnt : 3;
+    var minK = effCnt * 22;
+    var maxK = effCnt * 75;
+    if (viewsEl) viewsEl.textContent = minK + "K – " + (maxK >= 1000 ? (maxK / 1000).toFixed(1) + "M+" : maxK + "K+");
+    var recId = cnt >= 6 ? "svc-campaign" : (cnt >= 3 ? "plan-wave" : "svc-promo");
+    var recItem = ALL_ITEMS[recId] || ALL_ITEMS["plan-wave"];
+    if (packEl && recItem) packEl.textContent = recItem.name.replace(" Bundle", "");
+    if (advEl && recItem) advEl.textContent = inr(calcAdvanceBreakdown(recItem.price).minAdvance);
+    if (hintEl) {
+      hintEl.textContent = cnt > 0
+        ? ("Attached to your order: " + state.selectedChannels.slice(0, 3).join(", ") + (cnt > 3 ? " +" + (cnt - 3) + " more" : ""))
+        : "Select 1–9 promo pages above to customize your multi-page song, movie, or brand launch.";
+    }
+  }
+  updatePromoEstimatorUI();
+
+  var promoBookBtn = document.getElementById("pvPromoBookWaveBtn");
+  if (promoBookBtn) {
+    promoBookBtn.addEventListener("click", function () {
+      var cnt = (state.selectedChannels || []).length;
+      var targetId = cnt >= 6 ? "svc-campaign" : (cnt >= 3 ? "plan-wave" : "svc-promo");
+      addToCart(targetId, true);
+    });
+  }
+
+  var coPrioEl = document.getElementById("coPriority");
+  if (coPrioEl) coPrioEl.addEventListener("change", updateCheckoutEtaPill);
+
+
+  /* === PARADOVERSE v3.1: COUPONS, GUEST TRACKER, DELIVERY LINK, 70% BALANCE UTR, REVISIONS & RATINGS === */
+  function refreshCheckoutTotalsUI() {
+    var st = cartStats();
+    var totEl = document.getElementById("coSummaryTotal");
+    var advEl = document.getElementById("coSummaryAdvance");
+    var noteEl = document.getElementById("coDiscountNote");
+    if (totEl && !state.trialMode) {
+      totEl.textContent = inr(st.total);
+    }
+    if (advEl && !state.trialMode) {
+      var advB = calcAdvanceBreakdown(st.total);
+      advEl.textContent = st.total > 0
+        ? ("Min. Advance: " + inr(advB.minAdvance) + " (" + PAYMENT_CONFIG.advancePercent + "%)")
+        : "Zero Advance Required";
+    }
+    if (noteEl) {
+      noteEl.textContent = st.discount > 0
+        ? ("✓ " + st.discountLabel + " (Subtotal " + inr(st.subtotal) + " → " + inr(st.total) + ")")
+        : "Tip: Order 3+ items for automatic 10% OFF (5+ items = 15% OFF), or apply FIRST10 / CREATOR15.";
+    }
+    var clearBtn = document.getElementById("coClearCouponBtn");
+    if (clearBtn) clearBtn.hidden = !state.couponCode;
+    renderCheckoutTeamChips();
+  }
+
+  var applyCouponBtn = document.getElementById("coApplyCouponBtn");
+  var clearCouponBtn = document.getElementById("coClearCouponBtn");
+  var couponInput = document.getElementById("coCouponInput");
+  if (applyCouponBtn && couponInput) {
+    applyCouponBtn.addEventListener("click", function () {
+      var code = String(couponInput.value || "").trim().toUpperCase();
+      if (!code) { showToast("Enter a promo code first"); return; }
+      if (!VALID_COUPONS[code]) { showToast("Invalid code — try FIRST10 or CREATOR15"); return; }
+      state.couponCode = code;
+      refreshCheckoutTotalsUI();
+      showToast("Promo " + code + " applied ✓");
+    });
+  }
+  if (clearCouponBtn) {
+    clearCouponBtn.addEventListener("click", function () {
+      state.couponCode = "";
+      if (couponInput) couponInput.value = "";
+      refreshCheckoutTotalsUI();
+      showToast("Promo code removed");
+    });
+  }
+
+  // Guest Order ID Cloud + Local Lookup
+  var guestTrackBtn = document.getElementById("pvGuestTrackBtn");
+  var guestTrackInput = document.getElementById("pvGuestOrderIdInput");
+  async function lookupOrderById() {
+    var raw = String((guestTrackInput && guestTrackInput.value) || "").trim().toUpperCase();
+    if (!raw || raw.length < 4) { showToast("Enter your Order ID (e.g. PV-261216-4821)"); return; }
+    var localMatch = (state.orders || []).find(function (o) { return String(o.orderId || "").toUpperCase() === raw; });
+    if (localMatch) {
+      openOrderDetailModal(localMatch.orderId, "customer");
+      return;
+    }
+    showToast("Searching cloud for " + raw + "...");
+    try {
+      var res = await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents?limit=100", "GET");
+      var docs = (res && res.documents) || [];
+      var hit = docs.find(function (d) { return String(d.orderId || "").toUpperCase() === raw; });
+      if (hit) {
+        var norm = normalizeDoc(hit);
+        if (!state.orders.some(function (o) { return o.orderId === norm.orderId; })) {
+          state.orders.unshift(norm);
+          safeWrite(SHARED_ORDERS_KEY, state.orders);
+          renderCustomerOrders();
+        }
+        openOrderDetailModal(norm.orderId, "customer");
+        showToast("Order " + norm.orderId + " found ✓");
+        return;
+      }
+      showToast("No order found with ID " + raw);
+    } catch (_) {
+      showToast("Could not reach cloud — check connection and retry");
+    }
+  }
+  if (guestTrackBtn) guestTrackBtn.addEventListener("click", lookupOrderById);
+  if (guestTrackInput) guestTrackInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); lookupOrderById(); } });
+
+  // Order Detail v3.1 Delegated Actions (Admin Delivery Link, Customer Balance UTR, Timestamped Revision, 5-Star Rating)
+  document.addEventListener("click", async function (e) {
+    var saveDelivBtn = e.target.closest("[data-adm-save-deliv]");
+    if (saveDelivBtn) {
+      var dOid = saveDelivBtn.getAttribute("data-adm-save-deliv");
+      var inp = document.querySelector('[data-adm-deliv-oid="' + dOid + '"]');
+      var url = String((inp && inp.value) || "").trim();
+      if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+      var ord = (state.orders || []).find(function (o) { return o.orderId === dOid; });
+      if (!ord) return;
+      var parsed = parsePaymentMeta(ord.notes, ord.total);
+      parsed.payment.deliveryUrl = url;
+      var nextNotes = serializeOrderNotes(parsed.cleanNotes, parsed.payment, parsed.customerMessage, parsed.customerMessageAt);
+      saveDelivBtn.disabled = true;
+      await adminUpdateOrder(dOid, { notes: nextNotes, adminNote: url ? ("Final edit uploaded! Download from your order card.") : ord.adminNote });
+      saveDelivBtn.disabled = false;
+      showToast(url ? "Final delivery link saved ✓" : "Delivery link cleared");
+      renderOrderDetailModal(dOid, "admin");
+      return;
+    }
+
+    var balBtn = e.target.closest("[data-bal-utr-submit]");
+    if (balBtn) {
+      var bOid = balBtn.getAttribute("data-bal-utr-submit");
+      var bInp = document.querySelector('[data-bal-utr-oid="' + bOid + '"]');
+      var bUtr = String((bInp && bInp.value) || "").replace(/\s+/g, "").toUpperCase();
+      if (!isValidUpiUtr(bUtr)) {
+        showToast("Enter a valid 12-digit UPI UTR / Reference number");
+        if (bInp) bInp.focus();
+        return;
+      }
+      var bOrd = (state.orders || []).find(function (o) { return o.orderId === bOid; });
+      if (!bOrd) return;
+      var bParsed = parsePaymentMeta(bOrd.notes, bOrd.total);
+      bParsed.payment.balanceUtr = bUtr;
+      var bNotes = serializeOrderNotes(bParsed.cleanNotes, bParsed.payment, "Final Balance UTR Submitted: " + bUtr, new Date().toISOString());
+      balBtn.disabled = true;
+      try {
+        var docId = await ensureCloudDocId(bOrd);
+        if (docId) {
+          await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + docId, "PATCH", { data: { notes: bNotes } });
+        }
+      } catch (_) {}
+      bOrd.notes = bNotes;
+      bOrd.payment = bParsed.payment;
+      safeWrite(SHARED_ORDERS_KEY, state.orders);
+      balBtn.disabled = false;
+      showToast("Final balance UTR submitted ✓");
+      renderOrderDetailModal(bOid, "customer");
+      return;
+    }
+
+    var revBtn = e.target.closest("[data-rev-send]");
+    if (revBtn) {
+      var rOid = revBtn.getAttribute("data-rev-send");
+      var tsInp = document.querySelector('[data-rev-ts-oid="' + rOid + '"]');
+      var txtInp = document.querySelector('[data-rev-txt-oid="' + rOid + '"]');
+      var tsVal = String((tsInp && tsInp.value) || "").trim() || "General";
+      var txtVal = String((txtInp && txtInp.value) || "").trim();
+      if (!txtVal) { showToast("Describe the revision tweak first"); if (txtInp) txtInp.focus(); return; }
+      await sendCustomerOrderMessage(rOid, "[REVISION @ " + tsVal + "] " + txtVal);
+      if (tsInp) tsInp.value = "";
+      if (txtInp) txtInp.value = "";
+      renderOrderDetailModal(rOid, "customer");
+      return;
+    }
+
+    var rateBtn = e.target.closest("[data-rate-oid]");
+    if (rateBtn) {
+      var rtOid = rateBtn.getAttribute("data-rate-oid");
+      var rtVal = Number(rateBtn.getAttribute("data-rate-val")) || 5;
+      var rtOrd = (state.orders || []).find(function (o) { return o.orderId === rtOid; });
+      if (!rtOrd) return;
+      var rtParsed = parsePaymentMeta(rtOrd.notes, rtOrd.total);
+      rtParsed.payment.rating = rtVal;
+      var rtNotes = serializeOrderNotes(rtParsed.cleanNotes, rtParsed.payment, rtParsed.customerMessage, rtParsed.customerMessageAt);
+      rtOrd.notes = rtNotes;
+      rtOrd.payment = rtParsed.payment;
+      safeWrite(SHARED_ORDERS_KEY, state.orders);
+      try {
+        var rtDocId = await ensureCloudDocId(rtOrd);
+        if (rtDocId) {
+          await awFetch("/databases/" + APPWRITE.databaseId + "/collections/" + APPWRITE.collectionId + "/documents/" + rtDocId, "PATCH", { data: { notes: rtNotes } });
+        }
+      } catch (_) {}
+      pvTapFeedback("tap");
+      showToast("Thanks for rating Paradoverse " + rtVal + "/5 ★");
+      renderOrderDetailModal(rtOid, "customer");
+      return;
+    }
+  });
+
+  window.pvOpenOverlay = openOverlay;
+  window.pvCloseAllOverlays = closeAllOverlays;
+  window.pvShowToast = showToast;
+  window.pvOpenOrderDetail = openOrderDetailModal;
+  window.pvSwitchTab = switchTab;
+
 })();
 </script>
 
@@ -12549,7 +13874,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   var latestDetectedFp = '';
 
   var LIVE_INDEX_URL = 'https://paradoverse.github.io/index.html';
-  var DOWNLOAD_APK_URL = 'https://paradoverse.github.io/download.html';
+  var DOWNLOAD_APK_URL = 'https://paradoverse.github.io/Paradoverse-v1.apk';
   var KNOWN_FP_KEY = 'pv_known_gh_fp_v1';
   var NOTIFIED_FP_KEY = 'pv_notified_update_fp_v1';
   var metaVerEl = document.querySelector('meta[name="pv-app-version"]');
@@ -12987,7 +14312,9 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   var frameIdx = 0;
   var phProgress = 0;
   var audioCtx = null;
-  var fxShake = 0, fxChroma = 0, fxFlare = 0, fxRamp = 0, fxZoom = 0;
+  var fxShake = 0, fxChroma = 0, fxFlare = 0, fxRamp = 0, fxZoom = 0, fxGlitch = 0;
+  var customBpm = 128;
+  var customHookLine1 = "", customHookLine2 = "";
   var beatEnergy = 0;
   var lastBeatTime = 0;
   var simFrameCount = 0;
@@ -13049,6 +14376,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     else if (kind === "shake") { fxShake = 1; if (badge) badge.textContent = "FX: IMPACT CAMERA SHAKE"; }
     else if (kind === "flare") { fxFlare = 1; if (badge) badge.textContent = "FX: ANAMORPHIC LENS FLARE"; }
     else if (kind === "ramp") { fxRamp = 1; frameIdx = (frameIdx + 1) % EDIT_PRESETS[curPreset].frames.length; if (badge) badge.textContent = "FX: VELOCITY SPEED RAMP"; }
+    else if (kind === "glitch") { fxGlitch = 1; fxChroma = 0.9; fxShake = 0.45; if (badge) badge.textContent = "FX: RGB GLITCH SLICE"; }
     if (soundOn) playStudioFx(kind);
     if (navigator.vibrate) { try { navigator.vibrate(10); } catch (_) {} }
     if (btnEl) {
@@ -13065,6 +14393,11 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     var hold = document.getElementById("pvEditHold");
     var rhy = document.getElementById("pvEditRhythm");
     var eta = document.getElementById("pvEditEta");
+    customBpm = cfg.bpm;
+    var bpmSl = document.getElementById("pvEditBpmSlider");
+    var bpmVl = document.getElementById("pvEditBpmVal");
+    if (bpmSl) bpmSl.value = String(cfg.bpm);
+    if (bpmVl) bpmVl.textContent = String(cfg.bpm);
     if (tag) tag.textContent = cfg.tag;
     if (hold) hold.textContent = cfg.hold;
     if (rhy) rhy.textContent = cfg.rhythm;
@@ -13094,7 +14427,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     }
 
     var cfg = EDIT_PRESETS[curPreset];
-    var beatInterval = 60000 / cfg.bpm;
+    var beatInterval = 60000 / (customBpm || cfg.bpm);
     if (playing) {
       simFrameCount++;
       var speedMult = 1 + fxRamp * 3.2;
@@ -13128,6 +14461,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     fxFlare *= 0.91;
     fxRamp *= 0.92;
     fxZoom *= 0.87;
+    fxGlitch *= 0.84;
 
     var ctx = dirCtx;
     ctx.save();
@@ -13196,7 +14530,9 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     }
 
     // Kinetic Typography with Real Chromatic RGB Split on Bass Drop
-    var pair = cfg.frames[frameIdx] || cfg.frames[0];
+    var pair = (customHookLine1 || customHookLine2)
+      ? [customHookLine1 || "PARADOVERSE", customHookLine2 || "VIRAL EDIT"]
+      : (cfg.frames[frameIdx] || cfg.frames[0]);
     var fSize = Math.max(16, Math.min(30, W * 0.056));
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
@@ -13255,9 +14591,91 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       ctx.fillRect(0, H - barH, W, barH);
     }
 
+    // Glitch Slice Horizontal RGB Scanlines
+    if (fxGlitch > 0.06) {
+      for (var gl = 0; gl < 6; gl++) {
+        var gy = Math.random() * H;
+        var gh = 4 + Math.random() * 14;
+        var gxOff = (Math.random() - 0.5) * 28 * fxGlitch;
+        ctx.fillStyle = gl % 2 === 0 ? "rgba(56,189,248," + (0.28 * fxGlitch).toFixed(2) + ")" : "rgba(236,72,153," + (0.28 * fxGlitch).toFixed(2) + ")";
+        ctx.fillRect(gxOff, gy, W, gh);
+      }
+    }
+
     ctx.restore();
   }
   if (dirCtx) requestAnimationFrame(drawDirectorFrame);
+
+  // Director Console 2.0: Custom Hook Text, BPM Slider & Scrubbable Timeline
+  var customTxtEl = document.getElementById("pvEditCustomText");
+  if (customTxtEl) {
+    customTxtEl.addEventListener("input", function () {
+      var raw = customTxtEl.value.trim().toUpperCase();
+      if (!raw) { customHookLine1 = ""; customHookLine2 = ""; return; }
+      if (raw.indexOf("|") !== -1) {
+        var parts = raw.split("|");
+        customHookLine1 = parts[0].trim().slice(0, 22);
+        customHookLine2 = (parts[1] || "").trim().slice(0, 22);
+      } else {
+        var words = raw.split(/\s+/);
+        var mid = Math.ceil(words.length / 2);
+        customHookLine1 = words.slice(0, mid).join(" ").slice(0, 22);
+        customHookLine2 = words.slice(mid).join(" ").slice(0, 22) || "PARADOVERSE";
+      }
+      fxChroma = 0.65;
+    });
+  }
+  var bpmSliderEl = document.getElementById("pvEditBpmSlider");
+  var bpmValEl = document.getElementById("pvEditBpmVal");
+  if (bpmSliderEl) {
+    bpmSliderEl.addEventListener("input", function () {
+      customBpm = Number(bpmSliderEl.value) || 128;
+      if (bpmValEl) bpmValEl.textContent = String(customBpm);
+      var tagEl = document.getElementById("pvEditStyleTag");
+      if (tagEl) tagEl.textContent = EDIT_PRESETS[curPreset].tag.replace(/\d+\s*BPM/i, customBpm + " BPM");
+    });
+  }
+  var tlBar = document.getElementById("pvEditTimelineBar");
+  if (tlBar) {
+    var tlScrubbing = false;
+    function scrubTimeline(clientX) {
+      var rect = tlBar.getBoundingClientRect();
+      if (!rect.width) return;
+      var ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+      phProgress = ratio * 100;
+      var ph = document.getElementById("pvEditPlayhead");
+      if (ph) ph.style.left = phProgress.toFixed(1) + "%";
+      tlBar.setAttribute("aria-valuenow", String(Math.round(phProgress)));
+      var framesLen = EDIT_PRESETS[curPreset].frames.length;
+      frameIdx = Math.min(framesLen - 1, Math.floor(ratio * framesLen));
+    }
+    tlBar.addEventListener("pointerdown", function (e) { tlScrubbing = true; try { tlBar.setPointerCapture(e.pointerId); } catch (_) {} scrubTimeline(e.clientX); });
+    tlBar.addEventListener("pointermove", function (e) { if (tlScrubbing) scrubTimeline(e.clientX); });
+    tlBar.addEventListener("pointerup", function () { tlScrubbing = false; });
+    tlBar.addEventListener("pointercancel", function () { tlScrubbing = false; });
+  }
+
+  // Interactive Retention Curve Milestones
+  var RET_DATA = [
+    { x: 152, y: 34, text: "<strong>0–3s Visual Pattern Interrupt:</strong> Fast 0.8s zoom-punch + kinetic captions lock scrolling thumbs in the first second so Instagram &amp; YouTube algorithms push the clip to wider feeds." },
+    { x: 224, y: 40, text: "<strong>7s Beat Switch + SFX Hit:</strong> Layered bass drop, camera shake, and color-temperature shift reset viewer attention right where raw clips lose 60% of their audience." },
+    { x: 326, y: 35, text: "<strong>15s VFX &amp; Speed Ramp Peak:</strong> Velocity curve + 3D kinetic callouts drive replays and saves—the #1 engagement signal for viral distribution." },
+    { x: 560, y: 52, text: "<strong>28s Seamless CTA Loop:</strong> Audio tail and visual cut loop cleanly back to frame 0, boosting average watch-time above 100%." }
+  ];
+  var retWrap = document.getElementById("pvRetMilestones");
+  if (retWrap) {
+    retWrap.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-ret-idx]");
+      if (!btn) return;
+      var idx = Number(btn.getAttribute("data-ret-idx")) || 0;
+      var d = RET_DATA[idx] || RET_DATA[0];
+      retWrap.querySelectorAll(".pv-ret-pill").forEach(function (x) { x.classList.toggle("active", x === btn); });
+      var dot = document.getElementById("pvRetActiveDot");
+      if (dot) { dot.setAttribute("cx", String(d.x)); dot.setAttribute("cy", String(d.y)); }
+      var ins = document.getElementById("pvRetInsight");
+      if (ins) ins.innerHTML = d.text;
+    });
+  }
 
   var playBtn = document.getElementById("pvEditPlayBtn");
   if (playBtn) {
@@ -13378,24 +14796,29 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     }
   };
 
+  function escSafe(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
   var curNiche = "creator", curTone = "bold";
   function renderHooks() {
     var box = document.getElementById("pvHookResults");
     if (!box) return;
     var list = (HOOK_DB[curNiche] && HOOK_DB[curNiche][curTone]) || HOOK_DB.creator.bold;
     box.innerHTML = list.map(function (item, i) {
-      return '<div class="pv-hook-card"><div class="pv-hook-text">"' + item.h + '"</div><div class="pv-hook-meta">' + item.m + '</div><div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" class="btn ghost sm" data-copy-hook="' + i + '" style="flex:1;">Copy Hook</button><button type="button" class="btn sm" data-use-hook="' + i + '" style="flex:1.3;">Edit This Reel &rarr;</button></div></div>';
+      return '<div class="pv-hook-card"><div class="pv-hook-text">"' + escSafe(item.h) + '"</div><div class="pv-hook-meta">' + escSafe(item.m) + '</div><div style="display:flex;gap:7px;flex-wrap:wrap;"><button type="button" class="btn ghost sm" data-copy-hook="' + i + '" style="flex:1;">Copy Hook</button><button type="button" class="btn sm" data-use-hook="' + i + '" style="flex:1.3;">Edit This Reel &rarr;</button></div></div>';
     }).join("");
   }
   function openHookLab() {
+    renderHooks();
+    if (window.pvOpenOverlay) { window.pvOpenOverlay("pvHookLabBackdrop"); return; }
     var bd = document.getElementById("pvHookLabBackdrop");
     if (!bd) return;
-    renderHooks();
     document.querySelectorAll(".backdrop.open").forEach(function (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); });
     bd.classList.add("open"); bd.setAttribute("aria-hidden", "false");
     document.body.classList.add("pv-modal-open");
   }
   function closeHookLab() {
+    if (window.pvCloseAllOverlays) { window.pvCloseAllOverlays(); return; }
     var bd = document.getElementById("pvHookLabBackdrop");
     if (!bd) return;
     bd.classList.remove("open"); bd.setAttribute("aria-hidden", "true");
@@ -13432,12 +14855,8 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         var idx = Number(cp.getAttribute("data-copy-hook"));
         var txt = list[idx] ? list[idx].h : "";
         if (txt && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(function () {});
-        var tEl = document.getElementById("toastEl");
-        if (tEl) {
-          tEl.textContent = "Hook copied to clipboard ✓";
-          tEl.classList.add("show");
-          clearTimeout(window.__pvHookToastT);
-          window.__pvHookToastT = setTimeout(function () { tEl.classList.remove("show"); }, 2200);
+        if (window.pvShowToast) {
+          window.pvShowToast("Hook copied to clipboard ✓");
         }
         return;
       }
@@ -13456,6 +14875,12 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   var liveIsland = document.getElementById("pvAppLiveOrderBar");
   if (liveIsland) {
     liveIsland.addEventListener("click", function () {
+      var oid = liveIsland.getAttribute("data-live-oid");
+      if (oid && window.pvOpenOrderDetail) {
+        window.pvOpenOrderDetail(oid, "customer");
+        return;
+      }
+      if (window.pvSwitchTab) { window.pvSwitchTab("orders"); return; }
       var ordTab = document.querySelector('.bottom-nav [data-tab="orders"]') || document.querySelector('.top-tab[data-tab="orders"]');
       if (ordTab) ordTab.click();
     });
@@ -13480,7 +14905,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       return;
     }
     listEl.innerHTML = orders.slice(0, 4).map(function (o) {
-      return '<div class="pv-off-order-mini"><div style="min-width:0;"><strong style="color:#7DD3FC;">' + String(o.orderId || "PV-ORDER") + '</strong><div style="font-size:10.8px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + String(o.clientName || "Order") + ' &bull; ₹' + Number(o.total || 0).toLocaleString("en-IN") + '</div></div><span class="status-pill status-' + String(o.status || "Ordered").replace(/[^A-Za-z]/g, "") + '">' + String(o.status || "Ordered") + '</span></div>';
+      return '<div class="pv-off-order-mini"><div style="min-width:0;"><strong style="color:#7DD3FC;">' + escSafe(o.orderId || "PV-ORDER") + '</strong><div style="font-size:10.8px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">' + escSafe(o.clientName || "Order") + ' &bull; ₹' + Number(o.total || 0).toLocaleString("en-IN") + '</div></div><span class="status-pill status-' + escSafe(String(o.status || "Ordered").replace(/[^A-Za-z]/g, "")) + '">' + escSafe(o.status || "Ordered") + '</span></div>';
     }).join("");
   }
 
