@@ -1,17 +1,28 @@
-const CACHE_NAME = 'paradoverse-v15';
+/* ParadoVerse Studio Service Worker v2.5 — Bulletproof Offline Fallback & Fast Cache */
+const CACHE_NAME = 'paradoverse-cache-v2.5';
+const OFFLINE_URL = './offline.html';
 const CORE_ASSETS = [
   './',
   './index.html',
-  './manifest.json?v=15',
-  './favicon.png?v=15',
-  './icon-192.png?v=15',
-  './icon-512.png?v=15'
+  './offline.html',
+  './manifest.json',
+  './favicon.ico',
+  './favicon.png',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        CORE_ASSETS.map((url) =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
+        )
+      )
+    )
   );
+  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
@@ -28,53 +39,69 @@ self.addEventListener('message', (event) => {
   }
 });
 
-// Network-first for HTML pages so updates & SEO pages are always fresh; cache fallback when offline
-self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+function fetchWithTimeout(req, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('timeout')), ms);
+    fetch(req).then((res) => {
+      clearTimeout(timer);
+      resolve(res);
+    }, (err) => {
+      clearTimeout(timer);
+      reject(err);
+    });
+  });
+}
 
-  if (event.request.mode === 'navigate') {
-    event.respondWith(
-      fetch(event.request)
-        .then((res) => {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match(event.request).then((r) => r || caches.match('./index.html')))
-    );
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+
+  // Never intercept Appwrite API or third-party dynamic endpoints
+  if (url.hostname.includes('appwrite.io') || url.origin !== self.location.origin) {
     return;
   }
 
+  // Navigation requests (Opening App / Website)
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      // If user explicitly tapped "Open Cached App" from offline.html
+      if (url.searchParams.get('offline') === '1') {
+        const cachedApp = await caches.match('./index.html') || await caches.match('./');
+        if (cachedApp) return cachedApp;
+      }
+      try {
+        const networkRes = await fetchWithTimeout(req, 4500);
+        if (networkRes && networkRes.ok) {
+          const cache = await caches.open(CACHE_NAME);
+          cache.put('./index.html', networkRes.clone()).catch(() => {});
+        }
+        return networkRes;
+      } catch (_) {
+        // Data is OFF or server unreachable -> immediately serve flagship offline.html
+        const offlinePage = await caches.match(OFFLINE_URL);
+        if (offlinePage) return offlinePage;
+        const fallbackApp = await caches.match('./index.html') || await caches.match('./');
+        return fallbackApp || new Response('Offline — Please turn on mobile data or Wi-Fi.', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      }
+    })());
+    return;
+  }
+
+  // Static local assets: Cache-first with background refresh
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const fetchPromise = fetch(event.request).then((res) => {
-        if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone)).catch(() => {});
+    caches.match(req).then((cached) => {
+      const netFetch = fetch(req).then((res) => {
+        if (res && res.ok) {
+          caches.open(CACHE_NAME).then((c) => c.put(req, res.clone())).catch(() => {});
         }
         return res;
       }).catch(() => cached);
-      return cached || fetchPromise;
-    })
-  );
-});
-
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  const tab = (event.notification.data && event.notification.data.tab) || 'orders';
-  event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-      for (const client of clients) {
-        if (client.url.includes(self.location.origin) && 'focus' in client) {
-          client.postMessage({ type: 'OPEN_TAB', tab });
-          return client.focus();
-        }
-      }
-      if (self.clients.openWindow) {
-        return self.clients.openWindow('./#' + tab);
-      }
+      return cached || netFetch;
     })
   );
 });
