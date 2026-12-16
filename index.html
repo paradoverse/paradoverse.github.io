@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03060E">
-<meta name="pv-app-version" content="3.1">
+<meta name="pv-app-version" content="3.2">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -5859,6 +5859,61 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   transform: scale(1.06);
 }
 
+
+/* === PARADOVERSE v3.2 CHARM PRICING & STRIKETHROUGH ANCHORS === */
+.p-price-box {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.p-price-old-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1;
+}
+.p-price-was {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #94A3B8;
+  text-decoration: line-through;
+  text-decoration-color: rgba(248, 113, 113, 0.8);
+  text-decoration-thickness: 1.5px;
+}
+.p-price-off {
+  font-size: 9.8px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: #34D399;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  padding: 2px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pv-svc-was-inline {
+  font-size: 14px;
+  font-weight: 600;
+  color: #94A3B8;
+  text-decoration: line-through;
+  text-decoration-color: rgba(248, 113, 113, 0.85);
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.pv-svc-off-inline {
+  font-size: 11px;
+  font-weight: 800;
+  color: #34D399;
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+
 </style>
 </head>
 <body>
@@ -6906,7 +6961,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
 <div class="backdrop left" id="menuBackdrop" aria-hidden="true">
   <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="panel-head">
-      <h3 style="display:inline-flex;align-items:center;gap:8px;">PARADOVERSE <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(125,211,252,0.38);color:#BAE6FD;letter-spacing:0.03em;">v3.1</span></h3>
+      <h3 style="display:inline-flex;align-items:center;gap:8px;">PARADOVERSE <span style="font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(56,189,248,0.16);border:1px solid rgba(125,211,252,0.38);color:#BAE6FD;letter-spacing:0.03em;">v3.2</span></h3>
       <button type="button" class="close-x" id="closeMenuBtn" aria-label="Close menu">&times;</button>
     </div>
     <div class="panel-body">
@@ -7097,7 +7152,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         <div class="co-card" id="coCouponCard" style="margin-top:10px;">
           <div class="co-card-title">Promo Code &amp; Multi-Order Savings</div>
           <div class="pv-co-coupon-row">
-            <input type="text" id="coCouponInput" placeholder="Try FIRST10 or CREATOR15" maxlength="20">
+            <input type="text" id="coCouponInput" placeholder="First order? Try FIRST10 or FIRST20" maxlength="20">
             <button type="button" class="btn ghost sm" id="coApplyCouponBtn">Apply</button>
             <button type="button" class="btn ghost sm" id="coClearCouponBtn" hidden>&times;</button>
           </div>
@@ -7683,19 +7738,19 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   var STATUSES = ["Ordered", "Accepted", "Proceeding", "Done 👍", "Cancelled"];
 
   var SERVICES = [
-    { id: "svc-reels", cat: "editing", tagClass: "", tag: "Vertical Viral", name: "Reels & Shorts Editing", price: 500, eta: "24–48h", desc: "Fast vertical edits with dynamic captions, beat-synced cuts, SFX & retention hooks." },
-    { id: "svc-yt", cat: "editing", tagClass: "", tag: "Long-Form", name: "Cinematic & YouTube Edits", price: 1500, eta: "2–4 days", desc: "Story-driven YouTube videos, music cuts, teasers & trailers with color grading." },
-    { id: "svc-vfx", cat: "vfx", tagClass: "vfx", tag: "Visual Effects", name: "Motion Graphics & VFX", price: 2000, eta: "2–5 days", desc: "Animated titles, kinetic typography, logo reveals & high-impact VFX compositing." },
-    { id: "svc-promo", cat: "promo", tagClass: "promo", tag: "Mass Reach", name: "Song & Movie Promotion", price: 5000, eta: "Scheduled", desc: "Targeted paid distribution across our Instagram pages & YouTube channels." },
-    { id: "svc-campaign", cat: "promo", tagClass: "promo", tag: "Full Scale", name: "Brand & Creator Campaigns", price: 10000, eta: "Custom", desc: "Complete campaign combining custom video edits, seeding & launch waves." },
-    { id: "svc-lyric", cat: "editing", tagClass: "", tag: "Music Visuals", name: "Lyric Videos & Audio Edits", price: 1000, eta: "24–48h", desc: "Aesthetic animated lyric videos, visualizers & beat-matched music cuts." }
+    { id: "svc-reels", cat: "editing", tagClass: "", tag: "Vertical Viral", name: "Reels & Shorts Editing", wasPrice: 799, price: 499, eta: "24–48h", desc: "Fast vertical edits with dynamic captions, beat-synced cuts, SFX & retention hooks." },
+    { id: "svc-yt", cat: "editing", tagClass: "", tag: "Long-Form", name: "Cinematic & YouTube Edits", wasPrice: 2299, price: 1499, eta: "2–4 days", desc: "Story-driven YouTube videos, music cuts, teasers & trailers with color grading." },
+    { id: "svc-vfx", cat: "vfx", tagClass: "vfx", tag: "Visual Effects", name: "Motion Graphics & VFX", wasPrice: 2999, price: 1999, eta: "2–5 days", desc: "Animated titles, kinetic typography, logo reveals & high-impact VFX compositing." },
+    { id: "svc-promo", cat: "promo", tagClass: "promo", tag: "Mass Reach", name: "Song & Movie Promotion", wasPrice: 6999, price: 4999, eta: "Scheduled", desc: "Targeted paid distribution across our Instagram pages & YouTube channels." },
+    { id: "svc-campaign", cat: "promo", tagClass: "promo", tag: "Full Scale", name: "Brand & Creator Campaigns", wasPrice: 13999, price: 9999, eta: "Custom", desc: "Complete campaign combining custom video edits, seeding & launch waves." },
+    { id: "svc-lyric", cat: "editing", tagClass: "", tag: "Music Visuals", name: "Lyric Videos & Audio Edits", wasPrice: 1499, price: 999, eta: "24–48h", desc: "Aesthetic animated lyric videos, visualizers & beat-matched music cuts." }
   ];
 
   var BUNDLES = [
-    { id: "plan-starter", tagClass: "bundle", tag: "Single Edit", name: "Starter Reel / Short Plan", price: 500, eta: "24–48h", desc: "Up to 60s vertical cut, captions, sound effects, transitions & 1 revision." },
-    { id: "plan-provfx", tagClass: "vfx", tag: "Most Popular", name: "Pro VFX & Creator Pack", price: 2500, eta: "Priority", desc: "Advanced motion graphics, custom VFX compositing, color grade & priority delivery." },
-    { id: "plan-wave", tagClass: "promo", tag: "Multi-Page Promo", name: "Promotion Wave Bundle", price: 5000, eta: "Multi-Post", desc: "Promo edits + scheduled Reels & Shorts posts across IG & YT entertainment pages." },
-    { id: "plan-agency", tagClass: "bundle", tag: "Studio / Label", name: "Full Agency Campaign", price: 25000, eta: "Dedicated", desc: "Full creative production, multiple trailer/reel cuts, VFX assets & full-network rollout." }
+    { id: "plan-starter", tagClass: "bundle", tag: "Single Edit", name: "Starter Reel / Short Plan", wasPrice: 799, price: 499, eta: "24–48h", desc: "Up to 60s vertical cut, captions, sound effects, transitions & 1 revision." },
+    { id: "plan-provfx", tagClass: "vfx", tag: "Most Popular", name: "Pro VFX & Creator Pack", wasPrice: 3499, price: 2499, eta: "Priority", desc: "Advanced motion graphics, custom VFX compositing, color grade & priority delivery." },
+    { id: "plan-wave", tagClass: "promo", tag: "Multi-Page Promo", name: "Promotion Wave Bundle", wasPrice: 6999, price: 4999, eta: "Multi-Post", desc: "Promo edits + scheduled Reels & Shorts posts across IG & YT entertainment pages." },
+    { id: "plan-agency", tagClass: "bundle", tag: "Studio / Label", name: "Full Agency Campaign", wasPrice: 34999, price: 24999, eta: "Dedicated", desc: "Full creative production, multiple trailer/reel cuts, VFX assets & full-network rollout." }
   ];
 
   var TEAM = [
@@ -8774,10 +8829,28 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   }
 
   var VALID_COUPONS = {
-    "FIRST10": { pct: 10, label: "FIRST10 (10% OFF)" },
-    "CREATOR15": { pct: 15, label: "CREATOR15 (15% OFF)" },
-    "WAVE10": { pct: 10, label: "WAVE10 (10% OFF)" }
+    "FIRST10": { pct: 10, firstOnly: true, label: "FIRST10 (10% OFF • First Order)" },
+    "FIRST20": { pct: 20, firstOnly: true, label: "FIRST20 (20% OFF • First Order)" },
+    "WAVE10": { pct: 10, firstOnly: false, label: "WAVE10 (10% OFF)" }
   };
+
+  function hasPreviousNonCancelledOrder(phoneOverride, emailOverride) {
+    var list = state.orders || [];
+    if (!list.length) return false;
+    var pDig = String(phoneOverride || (document.getElementById("coPhone") && document.getElementById("coPhone").value) || state.clientPhone || "").replace(/\D/g, "");
+    var emLow = String(emailOverride || (document.getElementById("coEmail") && document.getElementById("coEmail").value) || state.clientEmail || (state.user && state.user.email) || "").trim().toLowerCase();
+    return list.some(function (o) {
+      if (mapStatus(o.status) === "Cancelled") return false;
+      if (state.isAdmin) {
+        var oPhone = String(o.clientContact || "").replace(/\D/g, "");
+        var oEmail = String(o.clientEmail || "").trim().toLowerCase();
+        if (pDig && pDig.length >= 10 && oPhone.slice(-10) === pDig.slice(-10)) return true;
+        if (emLow && oEmail && oEmail === emLow) return true;
+        return false;
+      }
+      return true;
+    });
+  }
 
   function cartStats() {
     var count = 0, subtotal = 0;
@@ -8785,6 +8858,9 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     var volPct = count >= 5 ? 15 : (count >= 3 ? 10 : 0);
     var cKey = String(state.couponCode || "").trim().toUpperCase();
     var cObj = VALID_COUPONS[cKey] || null;
+    if (cObj && cObj.firstOnly && hasPreviousNonCancelledOrder()) {
+      cObj = null;
+    }
     var bestPct = Math.max(volPct, cObj ? cObj.pct : 0);
     var discount = bestPct > 0 ? Math.round((subtotal * bestPct) / 100) : 0;
     var total = Math.max(0, subtotal - discount);
@@ -8854,7 +8930,13 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     return (
       '<article class="p-card' + (inCart ? ' in-cart' : '') + '">' +
         '<div>' +
-          '<div class="p-top"><span class="p-tag ' + esc(it.tagClass || "") + '">' + esc(it.tag) + '</span><span class="p-price">' + inr(it.price) + '</span></div>' +
+          (function () {
+            var offPct = (it.wasPrice && it.wasPrice > it.price) ? Math.round(((it.wasPrice - it.price) / it.wasPrice) * 100) : 0;
+            var priceHtml = offPct > 0
+              ? '<div class="p-price-box"><div class="p-price-old-row"><span class="p-price-was">' + inr(it.wasPrice) + '</span><span class="p-price-off">' + offPct + '% OFF</span></div><span class="p-price">' + inr(it.price) + '</span></div>'
+              : '<span class="p-price">' + inr(it.price) + '</span>';
+            return '<div class="p-top"><span class="p-tag ' + esc(it.tagClass || "") + '">' + esc(it.tag) + '</span>' + priceHtml + '</div>';
+          })() +
           '<h3 data-inspect-id="' + esc(it.id) + '" title="Tap for deliverables">' + esc(it.name) + '</h3>' +
           '<p>' + esc(it.desc) + '</p>' +
           '<div class="p-meta" style="display:flex;align-items:center;justify-content:space-between;gap:8px;"><span>Delivery: ' + esc(it.eta) + '</span><button type="button" class="p-card-details-btn" data-inspect-id="' + esc(it.id) + '">Details ↗</button></div>' +
@@ -13606,7 +13688,8 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     var tagEl = document.getElementById("pvSvcModalTag");
     if (tagEl) { tagEl.textContent = it.tag; tagEl.className = "p-tag " + (it.tagClass || ""); }
     document.getElementById("pvSvcModalTitle").textContent = it.name;
-    document.getElementById("pvSvcModalPrice").textContent = inr(it.price);
+    var mOff = (it.wasPrice && it.wasPrice > it.price) ? Math.round(((it.wasPrice - it.price) / it.wasPrice) * 100) : 0;
+    document.getElementById("pvSvcModalPrice").innerHTML = inr(it.price) + (mOff > 0 ? '<span class="pv-svc-was-inline">' + inr(it.wasPrice) + '</span><span class="pv-svc-off-inline">' + mOff + '% OFF</span>' : '');
     document.getElementById("pvSvcModalAdv").textContent = "30% Advance: " + inr(adv.minAdvance) + " • Balance " + inr(Math.max(0, it.price - adv.minAdvance)) + " on delivery";
     document.getElementById("pvSvcModalEta").textContent = it.eta;
     document.getElementById("pvSvcModalDesc").textContent = it.desc;
@@ -13696,9 +13779,12 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
         : "Zero Advance Required";
     }
     if (noteEl) {
+      var isRepeat = hasPreviousNonCancelledOrder();
       noteEl.textContent = st.discount > 0
         ? ("✓ " + st.discountLabel + " (Subtotal " + inr(st.subtotal) + " → " + inr(st.total) + ")")
-        : "Tip: Order 3+ items for automatic 10% OFF (5+ items = 15% OFF), or apply FIRST10 / CREATOR15.";
+        : (isRepeat
+            ? "Repeat Creator Perks: Order 3+ items for 10% OFF (5+ items = 15% OFF) or use WAVE10."
+            : "First Order Exclusive: Use FIRST10 (10% OFF) or FIRST20 (20% OFF) — valid on your 1st order only!");
     }
     var clearBtn = document.getElementById("coClearCouponBtn");
     if (clearBtn) clearBtn.hidden = !state.couponCode;
@@ -13712,7 +13798,14 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     applyCouponBtn.addEventListener("click", function () {
       var code = String(couponInput.value || "").trim().toUpperCase();
       if (!code) { showToast("Enter a promo code first"); return; }
-      if (!VALID_COUPONS[code]) { showToast("Invalid code — try FIRST10 or CREATOR15"); return; }
+      var rule = VALID_COUPONS[code];
+      if (!rule) { showToast("Invalid code — use FIRST10 / FIRST20 (1st order) or WAVE10"); return; }
+      if (rule.firstOnly && hasPreviousNonCancelledOrder()) {
+        state.couponCode = "";
+        refreshCheckoutTotalsUI();
+        showToast(code + " is valid for 1st order only! Use WAVE10 or 3+ items for auto-discount.");
+        return;
+      }
       state.couponCode = code;
       refreshCheckoutTotalsUI();
       showToast("Promo " + code + " applied ✓");
