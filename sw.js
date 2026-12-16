@@ -1,5 +1,5 @@
 /* ParadoVerse Studio Service Worker v2.5 — Bulletproof Offline Fallback & Fast Cache */
-const CACHE_NAME = 'paradoverse-cache-v2.0';
+const CACHE_NAME = 'paradoverse-cache-v03.00';
 const OFFLINE_URL = './offline.html';
 const CORE_ASSETS = [
   './',
