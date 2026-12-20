@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03060E">
-<meta name="pv-app-version" content="3.2">
+<meta name="pv-app-version" content="4.5">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -6863,6 +6863,540 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   will-change: transform;
 }
 
+
+/* ==========================================================================
+   PARADOVERSE AI STUDIO v4.0 — LIQUID GLASS NEURAL UI (60FPS MOBILE-FIRST)
+   ========================================================================== */
+.pv-ai-badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.24));
+  border: 1px solid rgba(125, 211, 252, 0.36);
+  color: #E0F2FE;
+}
+.btn.ai-glow {
+  background: linear-gradient(135deg, #0EA5E9 0%, #6366F1 52%, #A855F7 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 8px 22px rgba(99, 102, 241, 0.34);
+}
+.btn.ai-glow:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+/* Floating Parado AI Co-Pilot Orb */
+.pv-ai-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 22px;
+  z-index: 84;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 50px;
+  padding: 0 16px 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.94), rgba(99, 102, 241, 0.94) 55%, rgba(168, 85, 247, 0.94));
+  color: #FFFFFF;
+  font-family: Outfit, sans-serif;
+  font-size: 13.2px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(14, 165, 233, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.16) inset;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+.pv-ai-fab:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 16px 34px rgba(99, 102, 241, 0.48), 0 0 0 1px rgba(255, 255, 255, 0.24) inset;
+}
+.pv-ai-fab-orb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.35);
+  font-size: 15px;
+}
+body.pv-modal-open .pv-ai-fab,
+body.pv-cart-open .pv-ai-fab {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.88);
+}
+@media (max-width: 820px) {
+  .pv-ai-fab {
+    right: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    height: 46px;
+    padding: 0 14px 0 10px;
+    font-size: 12.4px;
+  }
+}
+
+/* AI Studio Full Modal */
+.pv-ai-studio-panel {
+  width: min(980px, 96vw);
+  max-height: 92vh;
+  background: linear-gradient(180deg, rgba(10, 15, 29, 0.98) 0%, rgba(5, 9, 20, 0.99) 100%);
+  border: 1px solid rgba(125, 211, 252, 0.24);
+  border-radius: 24px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pv-ai-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.65);
+  scrollbar-width: none;
+}
+.pv-ai-tabs::-webkit-scrollbar { display: none; }
+.pv-ai-tab {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #CBD5E1;
+  font-size: 12.2px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+  white-space: nowrap;
+}
+.pv-ai-tab.active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(168, 85, 247, 0.28));
+  border-color: rgba(125, 211, 252, 0.52);
+  color: #FFFFFF;
+}
+.pv-ai-studio-body {
+  padding: 16px;
+  overflow-y: auto;
+  display: grid;
+  gap: 14px;
+  flex: 1;
+}
+.pv-ai-pane { display: none; gap: 14px; }
+.pv-ai-pane.active { display: grid; }
+.pv-ai-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 14px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .pv-ai-studio-panel {
+    width: 100vw;
+    max-height: 96vh;
+    border-radius: 22px 22px 0 0;
+  }
+  .pv-ai-grid-2 { grid-template-columns: 1fr; }
+}
+.pv-ai-card {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  padding: 14px;
+  display: grid;
+  gap: 11px;
+}
+.pv-ai-card h4 {
+  font-family: Outfit, sans-serif;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0;
+}
+.pv-ai-dropzone {
+  position: relative;
+  border: 1.5px dashed rgba(125, 211, 252, 0.42);
+  border-radius: 16px;
+  background: rgba(2, 6, 23, 0.65);
+  min-height: 195px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 14px;
+  overflow: hidden;
+  cursor: pointer;
+}
+.pv-ai-dropzone canvas {
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 12px;
+  display: none;
+}
+.pv-ai-score-ring {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(#38BDF8 var(--ai-deg, 0deg), rgba(255, 255, 255, 0.08) 0deg);
+  position: relative;
+  flex-shrink: 0;
+}
+.pv-ai-score-ring::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  background: #0B1224;
+}
+.pv-ai-score-num {
+  position: relative;
+  z-index: 1;
+  font-family: Outfit, sans-serif;
+  font-size: 25px;
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1;
+}
+.pv-ai-meter-row {
+  display: grid;
+  gap: 4px;
+}
+.pv-ai-meter-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: #CBD5E1;
+}
+.pv-ai-meter-bar {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.pv-ai-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38BDF8, #A855F7);
+  transition: width 0.35s ease;
+}
+.pv-ai-shot-list {
+  display: grid;
+  gap: 8px;
+}
+.pv-ai-shot-card {
+  background: rgba(2, 6, 23, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-left: 3px solid #38BDF8;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: grid;
+  gap: 4px;
+}
+.pv-ai-shot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #7DD3FC;
+}
+.pv-ai-chip-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pv-ai-tag {
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(125, 211, 252, 0.25);
+  color: #BAE6FD;
+  font-size: 11.4px;
+  font-weight: 600;
+}
+.pv-ai-beat-timeline {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 6px;
+}
+.pv-ai-beat-cell {
+  border-radius: 10px;
+  padding: 10px 4px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 10.5px;
+  color: #94A3B8;
+  transition: transform 0.12s, background 0.12s, border-color 0.12s;
+}
+.pv-ai-beat-cell.drop {
+  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.14);
+  color: #E9D5FF;
+}
+.pv-ai-beat-cell.playing {
+  transform: scale(1.06);
+  background: linear-gradient(135deg, #0EA5E9, #A855F7);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+/* Parado AI Co-Pilot Drawer */
+.pv-ai-drawer-panel {
+  width: min(460px, 96vw);
+  height: min(680px, 90vh);
+  background: linear-gradient(180deg, rgba(10, 15, 29, 0.99), rgba(4, 8, 18, 0.99));
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pv-ai-chat-feed {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pv-ai-msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 12.8px;
+  line-height: 1.48;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.pv-ai-msg.bot {
+  align-self: flex-start;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  color: #F1F5F9;
+  border-bottom-left-radius: 4px;
+}
+.pv-ai-msg.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #0EA5E9, #6366F1);
+  color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+.pv-ai-msg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pv-ai-quick-row {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 14px 4px;
+  scrollbar-width: none;
+}
+.pv-ai-quick-row::-webkit-scrollbar { display: none; }
+.pv-ai-qchip {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: rgba(14, 165, 233, 0.12);
+  color: #E0F2FE;
+  font-size: 11.2px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pv-ai-input-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(15, 23, 42, 0.82);
+}
+.pv-ai-input-bar input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(2, 6, 23, 0.7);
+  color: #FFFFFF;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.pv-ai-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #E2E8F0;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.pv-ai-icon-btn.listening {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: #F87171;
+  color: #FCA5A5;
+}
+
+/* Checkout AI Brief Auto-Fill Bar */
+.pv-ai-brief-bar {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(168, 85, 247, 0.16));
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  border-radius: 16px;
+  padding: 11px 12px;
+  display: grid;
+  gap: 8px;
+}
+.pv-ai-brief-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pv-ai-brief-row input {
+  flex: 1;
+  min-width: 180px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(2, 6, 23, 0.72);
+  color: #FFFFFF;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+/* Admin AI Operations Co-Pilot Card */
+.pv-admin-ai-card {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(99, 102, 241, 0.14) 55%, rgba(168, 85, 247, 0.12));
+  border: 1px solid rgba(125, 211, 252, 0.3);
+  border-radius: 18px;
+  padding: 14px;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.pv-admin-ai-insights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 8px;
+}
+.pv-admin-ai-pill {
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 11.8px;
+  color: #E2E8F0;
+  line-height: 1.4;
+}
+
+
+/* ==========================================================================
+   PARADOVERSE AI STUDIO v4.5 — CONVENIENCE & CONVERSION HYPER-AI STYLES
+   ========================================================================== */
+.pv-ai-search-match {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.18) 55%, rgba(168, 85, 247, 0.16));
+  border: 1px solid rgba(125, 211, 252, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.pv-ai-search-match[hidden] { display: none !important; }
+.pv-ai-checkout-trust {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(14, 165, 233, 0.12));
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pv-ai-quiz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+.pv-ai-quiz-btn {
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(2, 6, 23, 0.62);
+  color: #CBD5E1;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s, background 0.18s, color 0.18s;
+}
+.pv-ai-quiz-btn.active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.28), rgba(168, 85, 247, 0.28));
+  border-color: #7DD3FC;
+  color: #FFFFFF;
+}
+.pv-ai-roi-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.pv-ai-roi-tile {
+  background: rgba(2, 6, 23, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 13px;
+  padding: 10px 12px;
+}
+.pv-ai-roi-tile span {
+  display: block;
+  font-size: 10.8px;
+  color: #94A3B8;
+}
+.pv-ai-roi-tile strong {
+  display: block;
+  font-family: Outfit, sans-serif;
+  font-size: 17px;
+  color: #FFFFFF;
+  margin-top: 2px;
+}
+.pv-ai-thumb-stage {
+  background: #020617;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  border-radius: 16px;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+}
+.pv-ai-thumb-stage canvas {
+  max-width: 100%;
+  max-height: 310px;
+  border-radius: 10px;
+}
+
 </style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
@@ -7119,6 +7653,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
             <button type="button" class="btn ghost sm" id="heroTrackOrdersBtn">Track Orders</button>
             <button type="button" class="btn warn sm" id="heroSmartQuoteBtn">Smart Quote ✨</button>
             <button type="button" class="btn ghost sm" id="heroHookLabBtn">Viral Hooks ⚡</button>
+            <button type="button" class="btn ai-glow sm" id="heroAiStudioBtn">AI Studio ✨</button>
             <a class="btn ghost sm" href="https://hostyoursite.github.io/" target="_blank" rel="noopener noreferrer">App Box ↗</a>
             <button type="button" class="btn success sm" id="pvInstallAppBtn" hidden>Install App</button>
           </div>
@@ -7209,6 +7744,12 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
           </span>
           <span class="app-story-lbl">Hook Lab</span>
         </button>
+        <button type="button" class="app-story-item" id="appStoryAiBtn">
+          <span class="app-story-ring" style="background:linear-gradient(135deg,rgba(14,165,233,0.42),rgba(168,85,247,0.45));">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z"/></svg>
+          </span>
+          <span class="app-story-lbl">AI Studio</span>
+        </button>
       </div>
 
       <!-- Swipeable App Spotlight Cards -->
@@ -7254,6 +7795,20 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       </div>
     </div>
 
+    <div class="pv-ai-search-match" id="pvAiSearchBar" hidden>
+      <div style="min-width:0;flex:1;">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <span class="pv-ai-badge-chip">✦ AI Smart Match</span>
+          <strong id="pvAiSearchTitle" style="font-family:Outfit,sans-serif;font-size:14.2px;color:#fff;">Instant Recommendation</strong>
+        </div>
+        <div id="pvAiSearchSub" style="font-size:12px;color:#BAE6FD;margin-top:3px;"></div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button type="button" class="btn ai-glow sm" id="pvAiSearchOrderBtn">Order Match &rarr;</button>
+        <button type="button" class="btn ghost sm" id="pvAiSearchAskBtn">Ask Parado AI</button>
+      </div>
+    </div>
+
     <div class="product-grid" id="servicesGrid"></div>
 
     <!-- REAL-TIME COLOR GRADING & LUT PROOF STUDIO -->
@@ -7289,7 +7844,10 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
           <button type="button" class="pv-vfx-mode-btn" data-vfx-mode="graded">Full Graded</button>
           <button type="button" class="pv-vfx-mode-btn" data-vfx-mode="raw">Original RAW</button>
         </div>
-        <button type="button" class="btn ghost sm" id="pvVfxResetSlidersBtn">↺ Reset Grade</button>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn ai-glow sm" id="pvVfxAiMatchBtn">✨ AI Auto-Grade</button>
+          <button type="button" class="btn ghost sm" id="pvVfxResetSlidersBtn">↺ Reset Grade</button>
+        </div>
       </div>
       <div class="pv-vfx-pro-controls" id="pvVfxProControls">
         <label class="pv-vfx-ctrl">
@@ -7706,6 +8264,30 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       </div>
     </div>
 
+
+    <!-- PARADO AI OPERATIONS CO-PILOT (ADMIN) -->
+    <div class="pv-admin-ai-card" id="pvAdminAiCard">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="pv-ai-badge-chip">✦ AI Ops Co-Pilot</span>
+          <strong style="font-family:Outfit,sans-serif;font-size:14.5px;color:#fff;">Live Agency Intelligence &amp; Smart Reply Drafter</strong>
+        </div>
+        <button type="button" class="btn ghost sm" id="pvAdminAiRefreshBtn">↻ Refresh AI Scan</button>
+      </div>
+      <div class="pv-admin-ai-insights" id="pvAdminAiInsights">
+        <div class="pv-admin-ai-pill">Scanning live orders &amp; payment pipeline...</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <select id="pvAdminAiOrderSelect" style="flex:1;min-width:190px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,0.16);background:rgba(2,6,23,0.75);color:#fff;padding:0 10px;font-size:12px;">
+          <option value="">Select an order to draft AI WhatsApp update...</option>
+        </select>
+        <button type="button" class="btn ai-glow sm" id="pvAdminAiDraftBtn">Draft Smart Update ✨</button>
+        <button type="button" class="btn ghost sm" id="pvAdminAiCopyBtn" hidden>Copy Draft</button>
+        <a class="btn wa sm" id="pvAdminAiWaBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Send on WhatsApp ↗</a>
+      </div>
+      <div id="pvAdminAiDraftBox" hidden style="background:rgba(2,6,23,0.72);border:1px solid rgba(125,211,252,0.28);border-radius:12px;padding:10px 12px;font-size:12.2px;color:#E0F2FE;white-space:pre-wrap;line-height:1.45;"></div>
+    </div>
+
     <div class="catalog-toolbar">
       <div class="search-box">
         <span class="search-icon"><svg class="ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
@@ -8020,6 +8602,19 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
           </div>
         </div>
 
+
+        <div class="pv-ai-brief-bar" id="pvAiBriefBar">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <span class="pv-ai-badge-chip">✨ AI Brief Architect</span>
+            <span style="font-size:11.2px;color:#BAE6FD;">Describe your idea in 1 line — AI fills format, duration &amp; creative notes</span>
+          </div>
+          <div class="pv-ai-brief-row">
+            <input type="text" id="pvAiBriefInput" placeholder="e.g. Cinematic 30s Hindi sad song reel with rain VFX & beat drops">
+            <button type="button" class="btn ai-glow sm" id="pvAiBriefFillBtn">Auto-Fill Brief ✨</button>
+          </div>
+          <div id="pvAiBriefFeedback" style="font-size:11.2px;color:#86EFAC;display:none;"></div>
+        </div>
+
         <div class="co-grid">
           <div class="co-card">
             <div class="co-card-title">Client &amp; Reference</div>
@@ -8097,6 +8692,14 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="pv-ai-checkout-trust" id="pvAiCheckoutTrust">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:11px;font-weight:800;color:#86EFAC;letter-spacing:0.06em;text-transform:uppercase;">✦ AI DELIVERY &amp; SAVINGS PREDICTOR</div>
+            <div id="pvAiEtaLine" style="font-size:12.4px;color:#F1F5F9;margin-top:2px;">Book now &rarr; First preview ready within 24–48h &bull; 100% refundable before Proceeding</div>
+          </div>
+          <button type="button" class="btn ai-glow sm" id="pvAiAutoPromoBtn">Auto-Apply Best Promo ✨</button>
         </div>
 
         <div class="co-card" id="coCouponCard" style="margin-top:10px;">
@@ -10826,7 +11429,7 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
     if (cBd && cBd.classList.contains("open") && typeof closePvConfirm === "function") {
       closePvConfirm(false);
     }
-    ["menuBackdrop", "cartBackdrop", "notifCenterBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "adminCancelBackdrop", "orderDetailBackdrop", "pvCmdBackdrop", "pvQuoteBackdrop", "pvHookLabBackdrop", "pvServiceDetailBackdrop"].forEach(function (id) {
+    ["menuBackdrop", "cartBackdrop", "notifCenterBackdrop", "checkoutBackdrop", "authBackdrop", "cancelOrderBackdrop", "adminCancelBackdrop", "orderDetailBackdrop", "pvCmdBackdrop", "pvQuoteBackdrop", "pvHookLabBackdrop", "pvServiceDetailBackdrop", "pvAiStudioBackdrop", "pvAiDrawerBackdrop"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) { el.classList.remove("open"); el.setAttribute("aria-hidden", "true"); }
     });
@@ -15334,6 +15937,21 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
   window.pvShowToast = showToast;
   window.pvOpenOrderDetail = openOrderDetailModal;
   window.pvSwitchTab = switchTab;
+  window.pvGetStateSnapshot = function () {
+    return {
+      orders: Array.isArray(state.orders) ? state.orders.slice() : [],
+      cart: Array.isArray(state.cart) ? state.cart.slice() : [],
+      user: state.user ? Object.assign({}, state.user) : null,
+      isAdmin: Boolean(state.user && state.user.role === "admin"),
+      services: SERVICES.slice(),
+      bundles: BUNDLES.slice()
+    };
+  };
+  window.pvAddToCartDirect = function (id, silent) {
+    if (ALL_ITEMS[id]) { addToCart(id, silent); return true; }
+    return false;
+  };
+  window.pvCalcAdvance = calcAdvanceBreakdown;
 
 })();
 </script>
@@ -16529,6 +17147,1891 @@ html.pv-app-mode #pvWebStudioShowcase { display: none !important; }
       if (bsEl) bsEl.textContent = String(gBest);
     });
   }
+})();
+</script>
+
+
+<!-- Floating Parado AI Co-Pilot Orb -->
+<button type="button" class="pv-ai-fab" id="pvAiFab" aria-label="Open Parado AI Co-Pilot">
+  <span class="pv-ai-fab-orb" aria-hidden="true">✦</span>
+  <span>Parado AI</span>
+</button>
+
+<!-- PARADOVERSE AI STUDIO v4.0 MODAL (5 Creative AI Engines) -->
+<div class="backdrop center" id="pvAiStudioBackdrop" aria-hidden="true">
+  <div class="pv-ai-studio-panel" role="dialog" aria-modal="true" aria-labelledby="pvAiStudioTitle">
+    <div class="panel-head" style="background:linear-gradient(135deg,rgba(14,165,233,0.16),rgba(168,85,247,0.16));">
+      <div style="min-width:0;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h3 id="pvAiStudioTitle" style="font-family:Outfit,sans-serif;font-size:18px;margin:0;color:#fff;">Paradoverse AI Studio</h3>
+          <span class="pv-ai-badge-chip">v4.5 Hyper-AI Suite</span>
+        </div>
+        <div style="font-size:11.6px;color:#CBD5E1;margin-top:2px;">Real-time Vision Analyzer &bull; AI Script Architect &bull; Viral Titles &bull; Beat-Sync Synth &bull; Smart Budget Planner</div>
+      </div>
+      <button type="button" class="close-x" id="pvAiStudioCloseBtn" aria-label="Close AI Studio">&times;</button>
+    </div>
+
+    <div class="pv-ai-tabs" role="tablist" aria-label="AI Studio Tools">
+      <button type="button" class="pv-ai-tab active" data-ai-tab="vision">👁️ AI Vision &amp; Virality</button>
+      <button type="button" class="pv-ai-tab" data-ai-tab="script">🎬 Script &amp; Storyboard</button>
+      <button type="button" class="pv-ai-tab" data-ai-tab="titles">🔥 Titles &amp; Hashtags</button>
+      <button type="button" class="pv-ai-tab" data-ai-tab="beats">🎵 Beat-Sync Audio Lab</button>
+      <button type="button" class="pv-ai-tab" data-ai-tab="planner">🚀 AI Campaign Planner</button>
+      <button type="button" class="pv-ai-tab" data-ai-tab="roi">🏆 ROI &amp; Viral Proof</button>
+      <button type="button" class="pv-ai-tab" data-ai-tab="finder">🧭 3-Tap Package Finder</button>
+      <button type="button" class="pv-ai-tab" data-ai-tab="thumb">🎨 Thumbnail Safe-Zone</button>
+    </div>
+
+    <div class="pv-ai-studio-body">
+      <!-- TAB 1: AI VISION & VIRALITY ANALYZER -->
+      <div class="pv-ai-pane active" id="pvAiPane-vision">
+        <div class="pv-ai-grid-2">
+          <div class="pv-ai-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <h4>1. Upload Frame / Thumbnail / Video</h4>
+              <button type="button" class="btn ghost sm" id="pvAiVisionDemoBtn">Test Studio Frame</button>
+            </div>
+            <label class="pv-ai-dropzone" id="pvAiVisionDrop">
+              <input type="file" id="pvAiVisionFile" accept="image/*,video/*" hidden>
+              <canvas id="pvAiVisionCanvas"></canvas>
+              <div id="pvAiVisionPrompt" style="display:grid;gap:6px;place-items:center;">
+                <div style="font-size:28px;">📸</div>
+                <strong style="color:#fff;font-size:13.5px;">Tap to analyze any Thumbnail, Photo, or Video Clip</strong>
+                <span style="font-size:11.5px;color:#94A3B8;">100% private on-device Canvas pixel &amp; composition analysis</span>
+              </div>
+            </label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn ai-glow sm" id="pvAiVisionApplyLutBtn" disabled>Apply Best LUT in VFX Lab ✨</button>
+              <button type="button" class="btn success sm" id="pvAiVisionBookBtn">Book Pro Fix (₹499) &rarr;</button>
+            </div>
+          </div>
+
+          <div class="pv-ai-card">
+            <div style="display:flex;align-items:center;gap:14px;">
+              <div class="pv-ai-score-ring" id="pvAiScoreRing" style="--ai-deg: 0deg;">
+                <span class="pv-ai-score-num" id="pvAiScoreNum">--</span>
+              </div>
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:10.5px;font-weight:800;color:#7DD3FC;letter-spacing:0.08em;text-transform:uppercase;">AI VIRALITY &amp; VISUAL SCORE</div>
+                <strong id="pvAiVisionVerdict" style="font-family:Outfit,sans-serif;font-size:16px;color:#fff;display:block;margin-top:2px;">Ready to scan your visual</strong>
+                <div id="pvAiVisionMeta" style="font-size:11.6px;color:#94A3B8;margin-top:2px;">Upload an image/video or tap "Test Studio Frame" for real RGB, contrast, sharpness &amp; framing AI telemetry.</div>
+              </div>
+            </div>
+            <div id="pvAiVisionMeters" style="display:grid;gap:8px;">
+              <div class="pv-ai-meter-row"><div class="pv-ai-meter-top"><span>Exposure &amp; Luminance Balance</span><strong id="pvAiMExp">--</strong></div><div class="pv-ai-meter-bar"><div class="pv-ai-meter-fill" id="pvAiFExp" style="width:0%;"></div></div></div>
+              <div class="pv-ai-meter-row"><div class="pv-ai-meter-top"><span>Dynamic Contrast Punch</span><strong id="pvAiMCon">--</strong></div><div class="pv-ai-meter-bar"><div class="pv-ai-meter-fill" id="pvAiFCon" style="width:0%;"></div></div></div>
+              <div class="pv-ai-meter-row"><div class="pv-ai-meter-top"><span>Color Vibrancy &amp; Scroll-Stop</span><strong id="pvAiMSat">--</strong></div><div class="pv-ai-meter-bar"><div class="pv-ai-meter-fill" id="pvAiFSat" style="width:0%;"></div></div></div>
+              <div class="pv-ai-meter-row"><div class="pv-ai-meter-top"><span>Edge Sharpness &amp; Clarity</span><strong id="pvAiMShp">--</strong></div><div class="pv-ai-meter-bar"><div class="pv-ai-meter-fill" id="pvAiFShp" style="width:0%;"></div></div></div>
+            </div>
+            <div id="pvAiVisionTips" style="display:grid;gap:6px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: AI SCRIPT & STORYBOARD ARCHITECT -->
+      <div class="pv-ai-pane" id="pvAiPane-script">
+        <div class="pv-ai-grid-2">
+          <div class="pv-ai-card">
+            <h4>Configure Your Video Blueprint</h4>
+            <label class="f-field">
+              Topic / Product / Song Name
+              <input type="text" id="pvAiScriptTopic" placeholder="e.g. New Hindi Lofi Song Release / Gym Transformation / Streetwear Drop">
+            </label>
+            <div class="co-row-2">
+              <label class="f-field">
+                Niche
+                <select id="pvAiScriptNiche">
+                  <option value="creator">Creator / Personal Brand</option>
+                  <option value="music">Music / Song Promo</option>
+                  <option value="brand">Business / Product Ad</option>
+                  <option value="fitness">Fitness / Motivation</option>
+                  <option value="gaming">Gaming / Anime Edit</option>
+                </select>
+              </label>
+              <label class="f-field">
+                Duration
+                <select id="pvAiScriptDur">
+                  <option value="15s">15 sec (Ultra-Fast Reel)</option>
+                  <option value="30s" selected>30 sec (Viral Sweet Spot)</option>
+                  <option value="60s">60 sec (Storytelling Reel)</option>
+                  <option value="yt">5–8 min (YouTube Retention)</option>
+                </select>
+              </label>
+            </div>
+            <label class="f-field">
+              Editing Vibe
+              <select id="pvAiScriptVibe">
+                <option value="viral">High-Energy Viral (Speed Ramps + Kinetic Captions)</option>
+                <option value="cinema">Cinematic Storytelling (Teal-Orange + Sound Design)</option>
+                <option value="vfx">Heavy VFX &amp; 3D Motion (Glitch + Glow + Rotoscope)</option>
+                <option value="emotional">Emotional / Aesthetic Lofi (Slow-Mo + Film Grain)</option>
+              </select>
+            </label>
+            <button type="button" class="btn ai-glow full" id="pvAiScriptGenBtn">Generate AI Shot-List &amp; Script ✨</button>
+          </div>
+
+          <div class="pv-ai-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <h4>Timestamped Director Storyboard</h4>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn ghost sm" id="pvAiScriptCopyBtn">Copy Script</button>
+                <button type="button" class="btn success sm" id="pvAiScriptOrderBtn">Order This Edit &rarr;</button>
+              </div>
+            </div>
+            <div id="pvAiScriptOutput" class="pv-ai-shot-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: AI VIRAL TITLES, CAPTIONS & HASHTAGS -->
+      <div class="pv-ai-pane" id="pvAiPane-titles">
+        <div class="pv-ai-card">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;">
+            <label class="f-field" style="flex:2;min-width:210px;">
+              What is your Reel, Short, or YouTube video about?
+              <input type="text" id="pvAiTitleTopic" placeholder="e.g. Cinematic bike montage in rain / Indie song teaser / Cafe launch">
+            </label>
+            <label class="f-field" style="flex:1;min-width:150px;">
+              Platform
+              <select id="pvAiTitlePlatform">
+                <option value="reels">Instagram Reels</option>
+                <option value="shorts">YouTube Shorts</option>
+                <option value="youtube">YouTube Long-Form</option>
+              </select>
+            </label>
+            <button type="button" class="btn ai-glow" id="pvAiTitleGenBtn" style="height:42px;">Generate Viral Pack ✨</button>
+          </div>
+        </div>
+        <div class="pv-ai-grid-2">
+          <div class="pv-ai-card">
+            <h4>CTR-Scored Viral Titles</h4>
+            <div id="pvAiTitleList" style="display:grid;gap:8px;"></div>
+          </div>
+          <div class="pv-ai-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <h4>Caption &amp; 3-Tier Hashtag Stack</h4>
+              <button type="button" class="btn ghost sm" id="pvAiHashtagCopyBtn">Copy All</button>
+            </div>
+            <div id="pvAiCaptionOut" style="font-size:12.4px;color:#E2E8F0;background:rgba(2,6,23,0.68);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:10px;line-height:1.5;"></div>
+            <div id="pvAiHashtagOut" class="pv-ai-chip-wrap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: AI BEAT-SYNC & AUDIO MOOD LAB (WEB AUDIO SYNTH) -->
+      <div class="pv-ai-pane" id="pvAiPane-beats">
+        <div class="pv-ai-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+            <div>
+              <h4>Real-Time Beat-Drop Cut Planner &amp; Audio Preview</h4>
+              <div style="font-size:11.6px;color:#94A3B8;margin-top:2px;">Hear the exact pacing &amp; edit-cut rhythm synthesized live via Web Audio API</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn ai-glow sm" id="pvAiBeatPlayBtn">▶ Preview Beat Sync</button>
+              <button type="button" class="btn ghost sm" id="pvAiBeatStopBtn">■ Stop</button>
+            </div>
+          </div>
+          <div class="co-row-2">
+            <label class="f-field">
+              Audio Mood Preset
+              <select id="pvAiBeatMood">
+                <option value="phonk">Phonk / Gym Speed-Ramp (Aggressive)</option>
+                <option value="cinema">Cinematic Trailer Boom (Epic)</option>
+                <option value="lofi">Lofi Aesthetic Chill (Smooth)</option>
+                <option value="trap">Hype Viral Trap (Fast Cuts)</option>
+              </select>
+            </label>
+            <label class="f-field">
+              <span>Tempo: <strong id="pvAiBeatBpmVal" style="color:#7DD3FC;">128 BPM</strong></span>
+              <input type="range" id="pvAiBeatBpm" min="80" max="160" value="128">
+            </label>
+          </div>
+          <div class="pv-ai-beat-timeline" id="pvAiBeatTimeline"></div>
+          <div id="pvAiBeatSummary" style="font-size:12px;color:#BAE6FD;background:rgba(14,165,233,0.1);border:1px solid rgba(125,211,252,0.22);border-radius:12px;padding:10px;"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: AI CAMPAIGN & BUDGET PLANNER -->
+      <div class="pv-ai-pane" id="pvAiPane-planner">
+        <div class="pv-ai-grid-2">
+          <div class="pv-ai-card">
+            <h4>Tell AI Your Growth Goal &amp; Budget</h4>
+            <label class="f-field">
+              Primary Goal
+              <select id="pvAiPlanGoal">
+                <option value="reels">Explode Instagram Reels / Shorts Reach</option>
+                <option value="song">Launch a New Song / Music Video</option>
+                <option value="youtube">Scale YouTube Channel with Pro Edits</option>
+                <option value="brand">Full Brand / Product Viral Campaign</option>
+              </select>
+            </label>
+            <label class="f-field">
+              <span>Target Budget: <strong id="pvAiPlanBudgetVal" style="color:#86EFAC;">₹2,500</strong></span>
+              <input type="range" id="pvAiPlanBudget" min="500" max="25000" step="500" value="2500">
+            </label>
+            <label class="f-field">
+              First-Time Client?
+              <select id="pvAiPlanFirst">
+                <option value="yes">Yes — Apply FIRST20 (20% OFF)</option>
+                <option value="no">Returning — Apply WAVE10 (10% OFF)</option>
+              </select>
+            </label>
+            <button type="button" class="btn ai-glow full" id="pvAiPlanBuildBtn">Build Optimal AI Package ✨</button>
+          </div>
+
+          <div class="pv-ai-card">
+            <h4>Recommended Paradoverse Blueprint</h4>
+            <div id="pvAiPlanOutput" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: AI ROI & VIRAL GROWTH SIMULATOR (CONVINCE ENGINE) -->
+      <div class="pv-ai-pane" id="pvAiPane-roi">
+        <div class="pv-ai-grid-2">
+          <div class="pv-ai-card">
+            <h4>Simulate Your Growth With Paradoverse</h4>
+            <label class="f-field">
+              <span>Videos / Reels per Month: <strong id="pvAiRoiVidVal" style="color:#7DD3FC;">8 videos</strong></span>
+              <input type="range" id="pvAiRoiVids" min="1" max="30" value="8">
+            </label>
+            <label class="f-field">
+              <span>Your Current Avg Views / Video: <strong id="pvAiRoiViewVal" style="color:#C084FC;">2,500</strong></span>
+              <input type="range" id="pvAiRoiViews" min="500" max="50000" step="500" value="2500">
+            </label>
+            <label class="f-field">
+              Upgrade Level
+              <select id="pvAiRoiTier">
+                <option value="svc-reels">Reels &amp; Shorts Editing (₹499/edit)</option>
+                <option value="plan-provfx" selected>Pro VFX &amp; Creator Pack (₹2,499)</option>
+                <option value="plan-wave">Promotion Wave + 9+ Pages (₹4,999)</option>
+                <option value="plan-agency">Agency Retainer Pack (₹24,999)</option>
+              </select>
+            </label>
+            <div style="font-size:11.3px;color:#94A3B8;line-height:1.45;">
+              Estimates compare unedited/basic phone edits against cinema-graded, beat-synced, 3-second-hook edits backed by Paradoverse's workflow.
+            </div>
+          </div>
+
+          <div class="pv-ai-card">
+            <h4>Projected Monthly Impact &amp; Cost Proof</h4>
+            <div class="pv-ai-roi-stat-grid" id="pvAiRoiStats"></div>
+            <div id="pvAiRoiMeters" style="display:grid;gap:8px;"></div>
+            <div id="pvAiRoiPitch" class="pv-admin-ai-pill" style="border-color:rgba(134,239,172,0.34);color:#D1FAE5;"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn success sm" id="pvAiRoiOrderBtn" style="flex:1;">Lock This ROI Plan &rarr;</button>
+              <button type="button" class="btn ghost sm" id="pvAiRoiTrialBtn">Try Free 30s Edit First</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 7: 3-TAP AI PACKAGE FINDER QUIZ -->
+      <div class="pv-ai-pane" id="pvAiPane-finder">
+        <div class="pv-ai-grid-2">
+          <div class="pv-ai-card">
+            <h4>1. What are you creating?</h4>
+            <div class="pv-ai-quiz-grid" id="pvAiQuizType">
+              <button type="button" class="pv-ai-quiz-btn active" data-q-type="reel">📱 IG Reel / Short</button>
+              <button type="button" class="pv-ai-quiz-btn" data-q-type="youtube">🎥 YouTube Video</button>
+              <button type="button" class="pv-ai-quiz-btn" data-q-type="song">🎵 Song / Music Video</button>
+              <button type="button" class="pv-ai-quiz-btn" data-q-type="brand">🚀 Brand / Business Ad</button>
+            </div>
+            <h4 style="margin-top:4px;">2. What matters most?</h4>
+            <div class="pv-ai-quiz-grid" id="pvAiQuizGoal">
+              <button type="button" class="pv-ai-quiz-btn active" data-q-goal="viral">🔥 Max Viral Retention</button>
+              <button type="button" class="pv-ai-quiz-btn" data-q-goal="vfx">✨ Heavy 3D &amp; VFX</button>
+              <button type="button" class="pv-ai-quiz-btn" data-q-goal="reach">📣 9+ Page Paid Reach</button>
+              <button type="button" class="pv-ai-quiz-btn" data-q-goal="budget">💸 Best Value Under ₹1K</button>
+            </div>
+            <h4 style="margin-top:4px;">3. How fast do you need it?</h4>
+            <div class="pv-ai-quiz-grid" id="pvAiQuizSpeed">
+              <button type="button" class="pv-ai-quiz-btn active" data-q-speed="fast">⚡ 24–48h Express</button>
+              <button type="button" class="pv-ai-quiz-btn" data-q-speed="pro">🎬 2–4 Days Cinema</button>
+              <button type="button" class="pv-ai-quiz-btn" data-q-speed="campaign">📅 Full Launch Week</button>
+            </div>
+          </div>
+
+          <div class="pv-ai-card">
+            <span class="pv-ai-badge-chip" style="justify-self:start;">✦ Your #1 AI Match</span>
+            <div id="pvAiQuizResult" style="display:grid;gap:10px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 8: AI THUMBNAIL TEXT & SAFE-ZONE PREVIEWER -->
+      <div class="pv-ai-pane" id="pvAiPane-thumb">
+        <div class="pv-ai-grid-2">
+          <div class="pv-ai-card">
+            <h4>Test Hook Text &amp; Platform Safe Zones</h4>
+            <label class="f-field">
+              Bold Hook Text (2–5 words work best)
+              <input type="text" id="pvAiThumbText" value="WAIT FOR THE DROP 🔥" maxlength="42">
+            </label>
+            <div class="co-row-2">
+              <label class="f-field">
+                Platform Safe-Zone
+                <select id="pvAiThumbMode">
+                  <option value="reels">IG Reels / Shorts 9:16 Safe Zone</option>
+                  <option value="yt">YouTube 16:9 Thumbnail Grid</option>
+                </select>
+              </label>
+              <label class="f-field">
+                Typography Style
+                <select id="pvAiThumbStyle">
+                  <option value="viral">Viral Bold Yellow + Shadow</option>
+                  <option value="cinema">Cinema Minimal White</option>
+                  <option value="neon">Neon Cyber Glow</option>
+                </select>
+              </label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <label class="btn ghost sm" style="cursor:pointer;">
+                Upload Photo
+                <input type="file" id="pvAiThumbFile" accept="image/*" hidden>
+              </label>
+              <button type="button" class="btn ai-glow sm" id="pvAiThumbDownloadBtn">Download PNG ⤓</button>
+            </div>
+            <div style="font-size:11.2px;color:#94A3B8;">Red shaded edges show where Instagram Reels buttons/captions or YouTube timestamps overlap — keep your title inside the green safe box!</div>
+          </div>
+
+          <div class="pv-ai-card">
+            <h4>Live Safe-Zone Canvas Preview</h4>
+            <div class="pv-ai-thumb-stage">
+              <canvas id="pvAiThumbCanvas" width="360" height="640"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PARADO AI CO-PILOT CONVERSATIONAL DRAWER -->
+<div class="backdrop center" id="pvAiDrawerBackdrop" aria-hidden="true">
+  <div class="pv-ai-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="pvAiDrawerTitle">
+    <div class="panel-head" style="background:linear-gradient(135deg,rgba(14,165,233,0.2),rgba(168,85,247,0.2));">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <div class="pv-ai-fab-orb" style="width:34px;height:34px;font-size:17px;">✦</div>
+        <div style="min-width:0;">
+          <h3 id="pvAiDrawerTitle" style="font-family:Outfit,sans-serif;font-size:16px;margin:0;color:#fff;">Parado AI Co-Pilot</h3>
+          <div id="pvAiEngineStatus" style="font-size:11px;color:#86EFAC;">Neural Studio Engine Active &bull; Voice Ready</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="pv-ai-icon-btn" id="pvAiTtsToggleBtn" title="Toggle Voice Read-Aloud" aria-label="Toggle Voice Read-Aloud">🔇</button>
+        <button type="button" class="pv-ai-icon-btn" id="pvAiSettingsBtn" title="AI Engine &amp; Gemini API Key Settings" aria-label="AI Engine Settings">⚙</button>
+        <button type="button" class="close-x" id="pvAiDrawerCloseBtn" aria-label="Close Parado AI">&times;</button>
+      </div>
+    </div>
+
+    <!-- Optional BYO Gemini API Key Panel -->
+    <div id="pvAiSettingsPanel" hidden style="padding:10px 14px;background:rgba(15,23,42,0.92);border-bottom:1px solid rgba(125,211,252,0.2);display:grid;gap:7px;">
+      <div style="font-size:11.2px;color:#BAE6FD;font-weight:700;">Optional: Connect Live Gemini API Key (Stored locally in your browser)</div>
+      <div style="display:flex;gap:6px;">
+        <input type="password" id="pvAiGeminiKeyInput" placeholder="Paste Gemini API key (optional — works offline without it)" style="flex:1;height:34px;border-radius:9px;border:1px solid rgba(255,255,255,0.16);background:rgba(2,6,23,0.8);color:#fff;padding:0 10px;font-size:12px;">
+        <button type="button" class="btn sm" id="pvAiSaveKeyBtn">Save</button>
+      </div>
+      <div style="font-size:10.5px;color:#94A3B8;">Leave blank to use Paradoverse's built-in zero-latency Agency AI Engine with live cart, order &amp; studio controls.</div>
+    </div>
+
+    <div class="pv-ai-chat-feed" id="pvAiChatFeed"></div>
+
+    <div class="pv-ai-quick-row" id="pvAiQuickRow">
+      <button type="button" class="pv-ai-qchip" data-ai-prompt="Recommend best package under ₹2000">Best under ₹2000</button>
+      <button type="button" class="pv-ai-qchip" data-ai-prompt="Write a 30s viral reel script for my song">30s Song Script</button>
+      <button type="button" class="pv-ai-qchip" data-ai-prompt="Open AI Vision Analyzer">Analyze Thumbnail</button>
+      <button type="button" class="pv-ai-qchip" data-ai-prompt="What promo codes are active?">Promo Codes</button>
+      <button type="button" class="pv-ai-qchip" data-ai-prompt="Calculate my ROI">ROI Proof 🏆</button>
+      <button type="button" class="pv-ai-qchip" data-ai-prompt="Help me pick the right package">3-Tap Finder 🧭</button>
+      <button type="button" class="pv-ai-qchip" data-ai-prompt="How do I get a free 30s trial?">Free 30s Trial</button>
+      <button type="button" class="pv-ai-qchip" data-ai-prompt="Track my orders">Track Orders</button>
+    </div>
+
+    <form class="pv-ai-input-bar" id="pvAiChatForm">
+      <button type="button" class="pv-ai-icon-btn" id="pvAiVoiceBtn" title="Speak your request" aria-label="Voice input">🎤</button>
+      <input type="text" id="pvAiChatInput" placeholder="Ask Parado AI anything or give a command..." autocomplete="off">
+      <button type="submit" class="btn ai-glow sm" style="height:38px;padding:0 14px;">Send</button>
+    </form>
+  </div>
+</div>
+
+
+<script>
+/* ==========================================================================
+   PARADOVERSE AI STUDIO v4.0 — FULL CLIENT-SIDE NEURAL & STUDIO ENGINE
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+  function toast(msg) {
+    if (typeof window.pvShowToast === "function") window.pvShowToast(msg);
+  }
+  function copyTextSafe(txt, label) {
+    var s = String(txt || "");
+    if (!s) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(s).then(function () {
+        toast((label || "Copied") + " to clipboard!");
+      }).catch(function () {
+        fallbackCopy(s, label);
+      });
+    } else {
+      fallbackCopy(s, label);
+    }
+  }
+  function fallbackCopy(s, label) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = s;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast((label || "Copied") + " to clipboard!");
+    } catch (_) {
+      toast("Copy failed — select text manually.");
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     A. OPEN / CLOSE & TAB NAVIGATION FOR AI STUDIO
+     ------------------------------------------------------------------------ */
+  function openAiStudio(tabName) {
+    if (typeof window.pvOpenOverlay === "function") {
+      window.pvOpenOverlay("pvAiStudioBackdrop");
+    } else {
+      var bd = $("pvAiStudioBackdrop");
+      if (bd) { bd.classList.add("open"); bd.setAttribute("aria-hidden", "false"); }
+    }
+    if (tabName) switchAiTab(tabName);
+  }
+  function switchAiTab(tabName) {
+    document.querySelectorAll(".pv-ai-tab").forEach(function (b) {
+      b.classList.toggle("active", b.getAttribute("data-ai-tab") === tabName);
+    });
+    document.querySelectorAll(".pv-ai-pane").forEach(function (p) {
+      p.classList.toggle("active", p.id === "pvAiPane-" + tabName);
+    });
+  }
+  window.pvOpenAiStudio = openAiStudio;
+
+  var heroAiBtn = $("heroAiStudioBtn");
+  if (heroAiBtn) heroAiBtn.addEventListener("click", function () { openAiStudio("vision"); });
+  var appStoryAiBtn = $("appStoryAiBtn");
+  if (appStoryAiBtn) appStoryAiBtn.addEventListener("click", function () { openAiStudio("vision"); });
+  var studioCloseBtn = $("pvAiStudioCloseBtn");
+  if (studioCloseBtn) studioCloseBtn.addEventListener("click", function () {
+    if (typeof window.pvCloseAllOverlays === "function") window.pvCloseAllOverlays();
+  });
+  var studioBackdrop = $("pvAiStudioBackdrop");
+  if (studioBackdrop) {
+    studioBackdrop.addEventListener("click", function (e) {
+      if (e.target === studioBackdrop && typeof window.pvCloseAllOverlays === "function") {
+        window.pvCloseAllOverlays();
+      }
+    });
+  }
+  document.querySelectorAll(".pv-ai-tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      switchAiTab(btn.getAttribute("data-ai-tab"));
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     B. ENGINE 1: REAL CANVAS PIXEL COMPUTER VISION & VIRALITY ANALYZER
+     ------------------------------------------------------------------------ */
+  var lastRecommendedLut = "cinema";
+  var lastLutAdjustments = { exp: 0, con: 8, sat: 12, tmp: 4 };
+
+  function analyzePixelCanvas(canvas) {
+    var ctx = canvas.getContext("2d");
+    var w = canvas.width;
+    var h = canvas.height;
+    if (!w || !h) return null;
+    var img = ctx.getImageData(0, 0, w, h);
+    var d = img.data;
+    var total = w * h;
+    var sumL = 0, sumL2 = 0, sumSat = 0, sumR = 0, sumB = 0, edgeSum = 0;
+    var step = Math.max(1, Math.floor(total / 24000));
+    var count = 0;
+
+    for (var i = 0; i < total; i += step) {
+      var idx = i * 4;
+      var r = d[idx], g = d[idx + 1], b = d[idx + 2];
+      var lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      sumL += lum;
+      sumL2 += lum * lum;
+      sumR += r;
+      sumB += b;
+      var mx = Math.max(r, g, b);
+      var mn = Math.min(r, g, b);
+      sumSat += mx > 0 ? ((mx - mn) / mx) : 0;
+      if (i + 1 < total) {
+        var idx2 = (i + 1) * 4;
+        var lum2 = 0.2126 * d[idx2] + 0.7152 * d[idx2 + 1] + 0.0722 * d[idx2 + 2];
+        edgeSum += Math.abs(lum - lum2);
+      }
+      count++;
+    }
+    if (!count) return null;
+    var meanL = sumL / count;
+    var variance = Math.max(0, (sumL2 / count) - (meanL * meanL));
+    var stdL = Math.sqrt(variance);
+    var meanSat = (sumSat / count) * 100;
+    var warmth = (sumR - sumB) / count;
+    var sharpness = Math.min(100, (edgeSum / count) * 3.4);
+
+    // Score each visual pillar 0-100
+    var expScore = Math.round(Math.max(25, 100 - Math.abs(meanL - 122) * 0.95));
+    var conScore = Math.round(Math.min(100, Math.max(20, (stdL / 68) * 100)));
+    var satScore = Math.round(Math.min(100, Math.max(22, 100 - Math.abs(meanSat - 44) * 1.45)));
+    var shpScore = Math.round(Math.min(100, Math.max(30, sharpness)));
+    var overall = Math.round(expScore * 0.26 + conScore * 0.28 + satScore * 0.26 + shpScore * 0.20);
+
+    // Pick best LUT & slider adjustments
+    var recLut = "cinema";
+    var expAdj = Math.round(Math.max(-25, Math.min(28, (124 - meanL) * 0.35)));
+    var conAdj = stdL < 48 ? 16 : (stdL > 75 ? -6 : 6);
+    var satAdj = meanSat < 28 ? 18 : (meanSat > 65 ? -10 : 8);
+    var tmpAdj = warmth < -12 ? 12 : (warmth > 28 ? -10 : 4);
+
+    if (meanL < 88) recLut = "cyber";
+    else if (meanSat < 26) recLut = "reel";
+    else if (warmth > 20) recLut = "golden";
+    else if (stdL < 44) recLut = "kodak";
+    else recLut = "cinema";
+
+    var tips = [];
+    if (meanL < 90) tips.push("Underexposed frame detected (avg lum " + Math.round(meanL) + "/255) — boost exposure +" + Math.max(8, expAdj) + " and lift shadows for mobile scroll visibility.");
+    else if (meanL > 170) tips.push("Highlights are hot (avg lum " + Math.round(meanL) + "/255) — pull exposure down and add Cinema Teal-Orange roll-off.");
+    else tips.push("Exposure sits in the mobile sweet spot (" + Math.round(meanL) + "/255) — ideal for HDR reel playback.");
+
+    if (stdL < 46) tips.push("Flat dynamic range detected — applying S-curve contrast (+16) and kinetic rim-glow will double thumbnail pop.");
+    else tips.push("Strong tonal separation (" + Math.round(stdL) + " RMS) — great foundation for speed-ramp beat cuts.");
+
+    if (meanSat < 28) tips.push("Muted color palette — Viral Reel Punch LUT + skin-tone protection will increase 3-second thumb-stop rate.");
+    else tips.push("Color vibrancy (" + Math.round(meanSat) + "%) is strong — pair with bold white/gold kinetic captions in center-safe zone.");
+
+    var ratio = w / h;
+    var formatNote = ratio < 0.8 ? "9:16 Vertical (Reels / Shorts Ready)" : (ratio > 1.3 ? "16:9 Landscape (YouTube Ready)" : "1:1 Square / Feed");
+
+    return {
+      overall: overall,
+      expScore: expScore,
+      conScore: conScore,
+      satScore: satScore,
+      shpScore: shpScore,
+      recLut: recLut,
+      adj: { exp: expAdj, con: conAdj, sat: satAdj, tmp: tmpAdj },
+      tips: tips,
+      formatNote: formatNote,
+      dims: w + "×" + h
+    };
+  }
+
+  function renderVisionReport(rep) {
+    if (!rep) return;
+    lastRecommendedLut = rep.recLut;
+    lastLutAdjustments = rep.adj;
+
+    var ring = $("pvAiScoreRing");
+    var num = $("pvAiScoreNum");
+    var verdict = $("pvAiVisionVerdict");
+    var meta = $("pvAiVisionMeta");
+    var applyBtn = $("pvAiVisionApplyLutBtn");
+    if (ring) ring.style.setProperty("--ai-deg", Math.round(rep.overall * 3.6) + "deg");
+    if (num) num.textContent = String(rep.overall);
+    if (verdict) {
+      verdict.textContent = rep.overall >= 82
+        ? "Viral-Ready Visual (" + rep.overall + "/100) 🔥"
+        : (rep.overall >= 65 ? "Strong Base — Grade Boost Recommended ⚡" : "Needs Pro Color & Contrast Polish 🎬");
+    }
+    var lutNames = { cinema: "Cinema Teal-Orange", cyber: "Moody Neon Night", reel: "Viral Reel Punch", kodak: "Kodak 2383 Film", golden: "Golden Commercial" };
+    if (meta) {
+      meta.textContent = rep.formatNote + " • Best AI LUT: " + (lutNames[rep.recLut] || rep.recLut);
+    }
+    var setM = function (mId, fId, v) {
+      var m = $(mId), f = $(fId);
+      if (m) m.textContent = v + "%";
+      if (f) f.style.width = v + "%";
+    };
+    setM("pvAiMExp", "pvAiFExp", rep.expScore);
+    setM("pvAiMCon", "pvAiFCon", rep.conScore);
+    setM("pvAiMSat", "pvAiFSat", rep.satScore);
+    setM("pvAiMShp", "pvAiFShp", rep.shpScore);
+
+    var tipsBox = $("pvAiVisionTips");
+    if (tipsBox) {
+      tipsBox.innerHTML = rep.tips.map(function (t) {
+        return '<div class="pv-admin-ai-pill">✦ ' + t + '</div>';
+      }).join("");
+    }
+    if (applyBtn) applyBtn.disabled = false;
+  }
+
+  function drawSourceToVisionCanvas(sourceEl, sw, sh) {
+    var c = $("pvAiVisionCanvas");
+    var pr = $("pvAiVisionPrompt");
+    if (!c) return;
+    var maxW = 420;
+    var scale = Math.min(1, maxW / (sw || 420));
+    c.width = Math.max(64, Math.round((sw || 420) * scale));
+    c.height = Math.max(64, Math.round((sh || 240) * scale));
+    var ctx = c.getContext("2d");
+    ctx.drawImage(sourceEl, 0, 0, c.width, c.height);
+    c.style.display = "block";
+    if (pr) pr.style.display = "none";
+    var rep = analyzePixelCanvas(c);
+    renderVisionReport(rep);
+  }
+
+  function applyAiGradeToVfxLab(lutKey, adj) {
+    var presetBtn = document.querySelector('#pvVfxPresets [data-vfx-preset="' + (lutKey || "cinema") + '"]');
+    if (presetBtn) presetBtn.click();
+    var map = [
+      ["pvVfxExp", adj.exp],
+      ["pvVfxCon", adj.con],
+      ["pvVfxSat", adj.sat],
+      ["pvVfxTmp", adj.tmp]
+    ];
+    map.forEach(function (pair) {
+      var sl = $(pair[0]);
+      if (sl) {
+        sl.value = String(pair[1]);
+        sl.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    });
+  }
+
+  var visionFileInput = $("pvAiVisionFile");
+  if (visionFileInput) {
+    visionFileInput.addEventListener("change", function () {
+      var file = visionFileInput.files && visionFileInput.files[0];
+      if (!file) return;
+      if (file.type.indexOf("video/") === 0) {
+        var vid = document.createElement("video");
+        vid.muted = true;
+        vid.playsInline = true;
+        var url = URL.createObjectURL(file);
+        vid.src = url;
+        vid.addEventListener("loadeddata", function () {
+          try { vid.currentTime = Math.min(1, (vid.duration || 1) * 0.2); } catch (_) {}
+        });
+        vid.addEventListener("seeked", function () {
+          drawSourceToVisionCanvas(vid, vid.videoWidth || 640, vid.videoHeight || 360);
+          URL.revokeObjectURL(url);
+          toast("AI Vision scanned your video frame!");
+        }, { once: true });
+      } else {
+        var img = new Image();
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          img.onload = function () {
+            drawSourceToVisionCanvas(img, img.naturalWidth || 640, img.naturalHeight || 360);
+            toast("AI Vision analysis complete!");
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+  }
+
+  var visionDemoBtn = $("pvAiVisionDemoBtn");
+  if (visionDemoBtn) {
+    visionDemoBtn.addEventListener("click", function () {
+      var srcImg = $("pvVfxSourceImg");
+      if (srcImg && srcImg.complete && srcImg.naturalWidth > 0) {
+        drawSourceToVisionCanvas(srcImg, srcImg.naturalWidth, srcImg.naturalHeight);
+        toast("Scanned Paradoverse Studio RAW frame!");
+      }
+    });
+  }
+
+  var applyLutBtn = $("pvAiVisionApplyLutBtn");
+  if (applyLutBtn) {
+    applyLutBtn.addEventListener("click", function () {
+      if (typeof window.pvCloseAllOverlays === "function") window.pvCloseAllOverlays();
+      if (typeof window.pvSwitchTab === "function") window.pvSwitchTab("shop");
+      applyAiGradeToVfxLab(lastRecommendedLut, lastLutAdjustments);
+      var lab = $("pvVfxLab");
+      if (lab) lab.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast("AI Auto-Grade applied (" + lastRecommendedLut.toUpperCase() + " LUT)!");
+    });
+  }
+
+  var visionBookBtn = $("pvAiVisionBookBtn");
+  if (visionBookBtn) {
+    visionBookBtn.addEventListener("click", function () {
+      var score = ($("pvAiScoreNum") && $("pvAiScoreNum").textContent) || "AI";
+      if (typeof window.pvOrderServiceDirect === "function") {
+        window.pvOrderServiceDirect("svc-reels", "AI Vision Score: " + score + "/100 — Apply " + lastRecommendedLut + " LUT + Pro Viral Edit");
+      }
+    });
+  }
+
+  // Direct AI Auto-Grade button inside #pvVfxLab
+  var vfxAiMatchBtn = $("pvVfxAiMatchBtn");
+  if (vfxAiMatchBtn) {
+    vfxAiMatchBtn.addEventListener("click", function () {
+      var vfxCanvas = $("pvVfxCanvas");
+      var srcImg = $("pvVfxSourceImg");
+      var tmpC = document.createElement("canvas");
+      if (vfxCanvas && vfxCanvas.width > 0 && vfxCanvas.height > 0) {
+        tmpC.width = Math.min(320, vfxCanvas.width);
+        tmpC.height = Math.round(tmpC.width * (vfxCanvas.height / vfxCanvas.width));
+        tmpC.getContext("2d").drawImage(vfxCanvas, 0, 0, tmpC.width, tmpC.height);
+      } else if (srcImg && srcImg.naturalWidth > 0) {
+        tmpC.width = 320;
+        tmpC.height = Math.round(320 * (srcImg.naturalHeight / srcImg.naturalWidth));
+        tmpC.getContext("2d").drawImage(srcImg, 0, 0, tmpC.width, tmpC.height);
+      } else {
+        return;
+      }
+      var rep = analyzePixelCanvas(tmpC);
+      if (rep) {
+        applyAiGradeToVfxLab(rep.recLut, rep.adj);
+        toast("✨ AI Auto-Grade matched " + rep.recLut.toUpperCase() + " LUT (Exp " + (rep.adj.exp >= 0 ? "+" : "") + rep.adj.exp + ", Con +" + rep.adj.con + ")");
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     C. ENGINE 2: AI SCRIPT & STORYBOARD ARCHITECT
+     ------------------------------------------------------------------------ */
+  var lastGeneratedScriptText = "";
+
+  function generateAiScript() {
+    var topic = (($("pvAiScriptTopic") && $("pvAiScriptTopic").value) || "").trim() || "Your Upcoming Viral Reel";
+    var niche = ($("pvAiScriptNiche") && $("pvAiScriptNiche").value) || "creator";
+    var dur = ($("pvAiScriptDur") && $("pvAiScriptDur").value) || "30s";
+    var vibe = ($("pvAiScriptVibe") && $("pvAiScriptVibe").value) || "viral";
+
+    var hookMap = {
+      creator: 'Close-up whip-pan + bold caption: "99% of people get ' + topic + ' completely wrong — watch this."',
+      music: 'Instant 0.4s bass riser + lyric flash on beat drop: "' + topic + ' — wait for the chorus switch."',
+      brand: 'Macro hero reveal with whoosh SFX: "Why everyone is switching to ' + topic + ' in 2026."',
+      fitness: 'Raw before/after split flash on snare hit: "Day 1 vs Day 90 of ' + topic + ' — no excuses."',
+      gaming: '3D camera zoom + glitch RGB split into clutch frame: "The cleanest ' + topic + ' sequence ever edited."'
+    };
+    var fxMap = {
+      viral: "Speed-ramp 180% → 40%, kinetic yellow/white captions, crisp risers & camera shake",
+      cinema: "Cinema Teal-Orange LUT, anamorphic 2.39:1 bars, layered Foley & deep sub-bass hit",
+      vfx: "3D motion-tracked text behind subject, neon edge-glow, seamless mask transition",
+      emotional: "Kodak 2383 film grain, soft halation bloom, ambient rain/vinyl texture & slow crossfades"
+    };
+
+    var shots = dur === "15s" ? [
+      { t: "0.0s – 2.5s", role: "SCROLL-STOP HOOK", visual: hookMap[niche], fx: fxMap[vibe] },
+      { t: "2.5s – 8.0s", role: "FAST PAYOFF BUILD", visual: "3 rapid beat-synced angles showcasing " + topic + " with zero dead air.", fx: "Match-cut zoom + punchy whoosh transitions" },
+      { t: "8.0s – 12.5s", role: "HERO CLIMAX DROP", visual: "Slow-motion hero money shot on the loudest beat drop.", fx: "Flash frame + bass impact + glow ramp" },
+      { t: "12.5s – 15.0s", role: "SEAMLESS LOOP CTA", visual: 'Text pop: "Save this for later & comment 🔥" — audio loops cleanly back to 0.0s.', fx: "Reverse whip-pan loop cut" }
+    ] : [
+      { t: "0.0s – 3.0s", role: "3-SECOND HOOK", visual: hookMap[niche], fx: fxMap[vibe] },
+      { t: "3.0s – 11.0s", role: "PATTERN INTERRUPT", visual: "Switch angle + B-roll overlay breaking down the core story behind " + topic + ".", fx: "3D pop-up callout card + subtle riser SFX" },
+      { t: "11.0s – 22.0s", role: "HIGH-RETENTION VALUE / DROP", visual: "Dynamic montage of best moments from " + topic + " synced tightly to every 4th beat.", fx: "Speed ramps + motion blur + animated captions" },
+      { t: "22.0s – " + (dur === "60s" ? "52.0s" : (dur === "yt" ? "5:30" : "27.0s")), role: "CLIMAX & PROOF", visual: "Signature transformation / climax frame with crisp audio swell.", fx: "Color grade punch + lens flare accent" },
+      { t: (dur === "60s" ? "52.0s – 60.0s" : (dur === "yt" ? "5:30 – 6:15" : "27.0s – 30.0s")), role: "LOOP & CONVERSION CTA", visual: 'Direct hook-back line + "Follow & Share with someone who needs ' + topic + '".', fx: "Clean end-card + seamless audio loop" }
+    ];
+
+    var out = $("pvAiScriptOutput");
+    if (out) {
+      out.innerHTML = shots.map(function (sh) {
+        return '<div class="pv-ai-shot-card">' +
+          '<div class="pv-ai-shot-top"><span>' + sh.t + '</span><span>' + sh.role + '</span></div>' +
+          '<div style="font-size:12.6px;color:#F8FAFC;line-height:1.45;">' + sh.visual + '</div>' +
+          '<div style="font-size:11.2px;color:#C084FC;"><strong>VFX / SFX:</strong> ' + sh.fx + '</div>' +
+        '</div>';
+      }).join("");
+    }
+    lastGeneratedScriptText = "PARADOVERSE AI STORYBOARD — " + topic + " (" + dur + " | " + vibe + ")\n\n" +
+      shots.map(function (sh) { return "[" + sh.t + "] " + sh.role + "\nVisual: " + sh.visual + "\nFX: " + sh.fx; }).join("\n\n");
+  }
+
+  if ($("pvAiScriptGenBtn")) $("pvAiScriptGenBtn").addEventListener("click", function () {
+    generateAiScript();
+    toast("AI Storyboard generated!");
+  });
+  if ($("pvAiScriptCopyBtn")) $("pvAiScriptCopyBtn").addEventListener("click", function () {
+    if (!lastGeneratedScriptText) generateAiScript();
+    copyTextSafe(lastGeneratedScriptText, "AI Script");
+  });
+  if ($("pvAiScriptOrderBtn")) $("pvAiScriptOrderBtn").addEventListener("click", function () {
+    if (!lastGeneratedScriptText) generateAiScript();
+    var dur = ($("pvAiScriptDur") && $("pvAiScriptDur").value) || "30s";
+    var svc = dur === "yt" ? "svc-yt" : (($("pvAiScriptVibe") && $("pvAiScriptVibe").value === "vfx") ? "svc-vfx" : "svc-reels");
+    if (typeof window.pvOrderServiceDirect === "function") {
+      window.pvOrderServiceDirect(svc, lastGeneratedScriptText.replace(/\n+/g, " | ").slice(0, 175));
+    }
+  });
+  generateAiScript();
+
+  /* ------------------------------------------------------------------------
+     D. ENGINE 3: AI VIRAL TITLES, CAPTIONS & HASHTAG STACK
+     ------------------------------------------------------------------------ */
+  var lastHashtagPack = "";
+  function generateViralPack() {
+    var topic = (($("pvAiTitleTopic") && $("pvAiTitleTopic").value) || "").trim() || "Cinematic Reel Edit";
+    var plat = ($("pvAiTitlePlatform") && $("pvAiTitlePlatform").value) || "reels";
+    var titles = [
+      { t: "I Tried " + topic + " — Wait Till the 0:12 Beat Drop 🔥", ctr: "9.4% CTR", tag: "Curiosity Gap" },
+      { t: "POV: You Upgraded Your " + topic + " to Cinema-Grade VFX", ctr: "9.1% CTR", tag: "POV Immersive" },
+      { t: "Stop Doing " + topic + " Like Everyone Else (Do This Instead)", ctr: "8.8% CTR", tag: "Pattern Interrupt" },
+      { t: "Raw Footage vs Final " + topic + " — Unbelievable Glow-Up", ctr: "9.3% CTR", tag: "Before / After" },
+      { t: "The Exact 3-Second Trick That Made " + topic + " Go Viral", ctr: "8.9% CTR", tag: "Authority Hook" }
+    ];
+    var listEl = $("pvAiTitleList");
+    if (listEl) {
+      listEl.innerHTML = titles.map(function (item) {
+        return '<div class="pv-ai-shot-card" style="border-left-color:#A855F7;">' +
+          '<div class="pv-ai-shot-top"><span>' + item.tag + '</span><span style="color:#86EFAC;">' + item.ctr + '</span></div>' +
+          '<div style="font-size:12.6px;color:#fff;font-weight:700;">' + item.t + '</div>' +
+        '</div>';
+      }).join("");
+    }
+    var slug = topic.toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 18) || "viralreel";
+    var platTags = plat === "youtube"
+      ? ["#YouTubeIndia", "#CinematicEdit", "#VideoEditing", "#4KEdit", "#Storytelling"]
+      : (plat === "shorts" ? ["#Shorts", "#YouTubeShorts", "#ViralShorts", "#TrendingNow", "#Edit"] : ["#ReelsInstagram", "#TrendingReels", "#ExplorePage", "#ViralReels", "#InstagramReels"]);
+    var tags = platTags.concat(["#" + slug, "#Paradoverse", "#VFXIndia", "#ColorGrading", "#BeatSync", "#CreatorEconomy", "#MotionGraphics"]);
+    var cap = "Wait for the transition on " + topic + " 🎬✨\nEdited with cinema color grading & beat-synced sound design.\nSave this for your next shoot & drop a 🔥 if you felt the drop!";
+    if ($("pvAiCaptionOut")) $("pvAiCaptionOut").textContent = cap;
+    if ($("pvAiHashtagOut")) {
+      $("pvAiHashtagOut").innerHTML = tags.map(function (tg) {
+        return '<span class="pv-ai-tag">' + tg + '</span>';
+      }).join("");
+    }
+    lastHashtagPack = cap + "\n\n" + tags.join(" ");
+  }
+  if ($("pvAiTitleGenBtn")) $("pvAiTitleGenBtn").addEventListener("click", function () {
+    generateViralPack();
+    toast("Viral Titles & Hashtags ready!");
+  });
+  if ($("pvAiHashtagCopyBtn")) $("pvAiHashtagCopyBtn").addEventListener("click", function () {
+    if (!lastHashtagPack) generateViralPack();
+    copyTextSafe(lastHashtagPack, "Caption & Hashtags");
+  });
+  generateViralPack();
+
+  /* ------------------------------------------------------------------------
+     E. ENGINE 4: AI BEAT-SYNC & WEB AUDIO SYNTHESIZER LAB
+     ------------------------------------------------------------------------ */
+  var beatTimer = 0;
+  var beatStep = 0;
+  var audioCtx = null;
+
+  function renderBeatGrid() {
+    var bpm = Number(($("pvAiBeatBpm") && $("pvAiBeatBpm").value) || 128);
+    var mood = ($("pvAiBeatMood") && $("pvAiBeatMood").value) || "phonk";
+    if ($("pvAiBeatBpmVal")) $("pvAiBeatBpmVal").textContent = bpm + " BPM";
+    var secPerBeat = 60 / bpm;
+    var tl = $("pvAiBeatTimeline");
+    if (!tl) return;
+    var labels = mood === "cinema"
+      ? ["Riser", "Hit", "Sub", "Cut", "Boom", "Slow", "Flash", "Drop"]
+      : (mood === "lofi" ? ["Rain", "Chord", "Fade", "Pan", "Soft", "Grain", "Glow", "Loop"]
+        : ["Hook", "Cut", "Ramp", "Zoom", "DROP", "Flash", "Whip", "Loop"]);
+    tl.innerHTML = labels.map(function (lb, idx) {
+      var ts = (idx * secPerBeat * 2).toFixed(1) + "s";
+      var isDrop = idx === 0 || idx === 4 || idx === 7;
+      return '<div class="pv-ai-beat-cell' + (isDrop ? " drop" : "") + '" data-beat-idx="' + idx + '">' +
+        '<div style="font-weight:800;font-size:11px;">' + lb + '</div>' +
+        '<div style="font-size:10px;opacity:0.85;margin-top:2px;">' + ts + '</div>' +
+      '</div>';
+    }).join("");
+    if ($("pvAiBeatSummary")) {
+      $("pvAiBeatSummary").textContent = "Recommended Cut Cadence at " + bpm + " BPM (" + mood.toUpperCase() + "): Cut every " + (secPerBeat * 2).toFixed(2) + "s • Primary VFX Drop at " + (4 * secPerBeat * 2).toFixed(2) + "s • Loop seamless at " + (8 * secPerBeat * 2).toFixed(2) + "s.";
+    }
+  }
+
+  function playSynthTick(step, mood) {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var now = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      var isDrop = step === 0 || step === 4;
+      osc.type = mood === "lofi" ? "sine" : (mood === "cinema" ? "sawtooth" : "triangle");
+      var freq = isDrop ? (mood === "lofi" ? 196 : 110) : (mood === "lofi" ? 293 : 220 + (step % 3) * 55);
+      osc.frequency.setValueAtTime(freq, now);
+      if (isDrop) osc.frequency.exponentialRampToValueAtTime(48, now + 0.18);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.21);
+    } catch (_) {}
+  }
+
+  function stopBeatPreview() {
+    if (beatTimer) { clearInterval(beatTimer); beatTimer = 0; }
+    document.querySelectorAll(".pv-ai-beat-cell").forEach(function (c) { c.classList.remove("playing"); });
+  }
+
+  function startBeatPreview() {
+    stopBeatPreview();
+    var bpm = Number(($("pvAiBeatBpm") && $("pvAiBeatBpm").value) || 128);
+    var mood = ($("pvAiBeatMood") && $("pvAiBeatMood").value) || "phonk";
+    var intervalMs = Math.max(180, Math.round((60000 / bpm)));
+    beatStep = 0;
+    var tick = function () {
+      var cells = document.querySelectorAll(".pv-ai-beat-cell");
+      cells.forEach(function (c, i) { c.classList.toggle("playing", i === beatStep); });
+      playSynthTick(beatStep, mood);
+      beatStep = (beatStep + 1) % 8;
+    };
+    tick();
+    beatTimer = setInterval(tick, intervalMs);
+  }
+
+  if ($("pvAiBeatBpm")) $("pvAiBeatBpm").addEventListener("input", function () {
+    renderBeatGrid();
+    if (beatTimer) startBeatPreview();
+  });
+  if ($("pvAiBeatMood")) $("pvAiBeatMood").addEventListener("change", function () {
+    renderBeatGrid();
+    if (beatTimer) startBeatPreview();
+  });
+  if ($("pvAiBeatPlayBtn")) $("pvAiBeatPlayBtn").addEventListener("click", startBeatPreview);
+  if ($("pvAiBeatStopBtn")) $("pvAiBeatStopBtn").addEventListener("click", stopBeatPreview);
+  renderBeatGrid();
+
+  /* ------------------------------------------------------------------------
+     F. ENGINE 5: AI CAMPAIGN & BUDGET PLANNER
+     ------------------------------------------------------------------------ */
+  function buildAiCampaignPlan() {
+    var goal = ($("pvAiPlanGoal") && $("pvAiPlanGoal").value) || "reels";
+    var budget = Number(($("pvAiPlanBudget") && $("pvAiPlanBudget").value) || 2500);
+    var isFirst = ($("pvAiPlanFirst") && $("pvAiPlanFirst").value) === "yes";
+    if ($("pvAiPlanBudgetVal")) $("pvAiPlanBudgetVal").textContent = "₹" + budget.toLocaleString("en-IN");
+
+    var items = [];
+    if (goal === "song") {
+      if (budget >= 6000) items = [{ id: "svc-lyric", name: "Lyric Videos & Audio Edits", price: 999 }, { id: "svc-promo", name: "Song & Movie Promotion", price: 4999 }];
+      else if (budget >= 4500) items = [{ id: "plan-wave", name: "Promotion Wave Bundle", price: 4999 }];
+      else items = [{ id: "svc-lyric", name: "Lyric Videos & Audio Edits", price: 999 }, { id: "svc-reels", name: "Reels & Shorts Editing", price: 499 }];
+    } else if (goal === "youtube") {
+      if (budget >= 3500) items = [{ id: "svc-yt", name: "Cinematic & YouTube Edits", price: 1499 }, { id: "svc-vfx", name: "Motion Graphics & VFX", price: 1999 }];
+      else items = [{ id: "svc-yt", name: "Cinematic & YouTube Edits", price: 1499 }];
+    } else if (goal === "brand") {
+      if (budget >= 18000) items = [{ id: "plan-agency", name: "Agency Retainer Pack", price: 24999 }];
+      else if (budget >= 9000) items = [{ id: "svc-campaign", name: "Brand & Creator Campaigns", price: 9999 }];
+      else items = [{ id: "plan-provfx", name: "Pro VFX & Creator Pack", price: 2499 }];
+    } else {
+      if (budget >= 2400) items = [{ id: "plan-provfx", name: "Pro VFX & Creator Pack", price: 2499 }];
+      else items = [{ id: "svc-reels", name: "Reels & Shorts Editing", price: 499 }];
+    }
+
+    var rawTotal = items.reduce(function (s, x) { return s + x.price; }, 0);
+    var promoCode = isFirst ? "FIRST20" : "WAVE10";
+    var discPct = isFirst ? 20 : 10;
+    var finalTotal = Math.round(rawTotal * (1 - discPct / 100));
+    var minAdv = Math.max(150, Math.round(finalTotal * 0.30));
+
+    var out = $("pvAiPlanOutput");
+    if (out) {
+      out.innerHTML =
+        '<div style="display:grid;gap:7px;">' +
+        items.map(function (it) {
+          return '<div class="pv-admin-ai-pill" style="display:flex;justify-content:space-between;align-items:center;"><strong>' + it.name + '</strong><span style="color:#7DD3FC;font-weight:800;">₹' + it.price.toLocaleString("en-IN") + '</span></div>';
+        }).join("") +
+        '</div>' +
+        '<div style="background:rgba(34,197,94,0.12);border:1px solid rgba(134,239,172,0.34);border-radius:14px;padding:11px;display:grid;gap:4px;">' +
+          '<div style="font-size:11.2px;color:#86EFAC;font-weight:800;">AI SMART SAVINGS: Use code ' + promoCode + ' (' + discPct + '% OFF)</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:baseline;">' +
+            '<span style="font-size:12.5px;color:#E2E8F0;">Estimated Total: <strong style="color:#fff;font-size:16px;">₹' + finalTotal.toLocaleString("en-IN") + '</strong></span>' +
+            '<span style="font-size:12px;color:#7DD3FC;">30% Advance: <strong>₹' + minAdv.toLocaleString("en-IN") + '</strong></span>' +
+          '</div>' +
+        '</div>' +
+        '<button type="button" class="btn success full" id="pvAiPlanCheckoutBtn">Add AI Blueprint to Cart &amp; Checkout &rarr;</button>';
+
+      var coBtn = $("pvAiPlanCheckoutBtn");
+      if (coBtn) {
+        coBtn.addEventListener("click", function () {
+          items.forEach(function (it, idx) {
+            if (idx === items.length - 1 && typeof window.pvOrderServiceDirect === "function") {
+              window.pvOrderServiceDirect(it.id, "AI Campaign Plan (" + goal + ") • Apply code " + promoCode);
+            } else if (typeof window.pvAddToCartDirect === "function") {
+              window.pvAddToCartDirect(it.id, true);
+            }
+          });
+        });
+      }
+    }
+  }
+  if ($("pvAiPlanBudget")) $("pvAiPlanBudget").addEventListener("input", buildAiCampaignPlan);
+  if ($("pvAiPlanBuildBtn")) $("pvAiPlanBuildBtn").addEventListener("click", function () {
+    buildAiCampaignPlan();
+    toast("AI Campaign Blueprint updated!");
+  });
+  buildAiCampaignPlan();
+
+  /* ------------------------------------------------------------------------
+     G. CHECKOUT "AI AUTO-FILL BRIEF" ARCHITECT
+     ------------------------------------------------------------------------ */
+  if ($("pvAiBriefFillBtn")) {
+    $("pvAiBriefFillBtn").addEventListener("click", function () {
+      var raw = (($("pvAiBriefInput") && $("pvAiBriefInput").value) || "").trim();
+      if (!raw) {
+        toast("Type a short 1-line idea first!");
+        return;
+      }
+      var low = raw.toLowerCase();
+      var fmt = "9:16 Vertical";
+      if (/youtube|landscape|16:9|vlog|documentary|podcast|film/.test(low)) fmt = "16:9 Landscape";
+      else if (/square|1:1|carousel|feed/.test(low)) fmt = "1:1 Square";
+      else if (/campaign|multi|both/.test(low)) fmt = "Multiple";
+
+      document.querySelectorAll("#coFormatChips .s-chip").forEach(function (ch) {
+        ch.classList.toggle("active", ch.getAttribute("data-format") === fmt);
+      });
+
+      var durSel = $("coDuration");
+      if (durSel) {
+        if (/15s|15 sec|20s|under 30/.test(low)) durSel.value = "Under 30 sec";
+        else if (/youtube|5 min|8 min|10 min|vlog/.test(low)) durSel.value = "5–15 min";
+        else if (/2 min|3 min|song|music video|lyric/.test(low)) durSel.value = "1–5 min";
+        else if (/campaign|promo|launch/.test(low)) durSel.value = "Full Campaign";
+        else durSel.value = "30–60 sec";
+      }
+
+      var specialist = /vfx|3d|glitch|motion|rain|glow/.test(low) ? "Manas Raj (VFX Lead)"
+        : (/promo|song|reach|campaign/.test(low) ? "Promo Network Desk" : "Cinema Reel Team");
+      var lutHint = /sad|lofi|rain|emotional/.test(low) ? "Kodak 2383 / Moody Film"
+        : (/gym|phonk|hype|gaming|neon/.test(low) ? "Moody Neon / High-Contrast" : "Cinema Teal-Orange");
+
+      var notesEl = $("coNotes");
+      if (notesEl) {
+        notesEl.value = raw + " | AI Specs: " + fmt + ", " + lutHint + ", beat-synced SFX & kinetic captions (" + specialist + ")";
+      }
+      var fb = $("pvAiBriefFeedback");
+      if (fb) {
+        fb.style.display = "block";
+        fb.textContent = "✨ Auto-filled: " + fmt + " • " + (durSel ? durSel.value : "30–60 sec") + " • Suggested LUT: " + lutHint + " • " + specialist;
+      }
+      toast("AI Brief auto-filled into checkout!");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     H. ADMIN AI OPERATIONS CO-PILOT & SMART WHATSAPP REPLY DRAFTER
+     ------------------------------------------------------------------------ */
+  function refreshAdminAiOps() {
+    var box = $("pvAdminAiInsights");
+    var sel = $("pvAdminAiOrderSelect");
+    if (!box || typeof window.pvGetStateSnapshot !== "function") return;
+    var snap = window.pvGetStateSnapshot();
+    var orders = snap.orders || [];
+
+    var active = orders.filter(function (o) { return o.status !== "Cancelled" && o.status !== "Done 👍"; });
+    var utrPending = orders.filter(function (o) { return o.paymentStatus === "UTR_SUBMITTED" || (o.utrNumber && !o.paymentVerified); });
+    var totalRev = orders.filter(function (o) { return o.status !== "Cancelled"; }).reduce(function (s, o) { return s + (Number(o.total) || 0); }, 0);
+    var avgOrder = active.length ? Math.round(totalRev / Math.max(1, orders.length)) : 0;
+
+    var insights = [
+      "<strong>Pipeline Health:</strong> " + active.length + " active order(s) in queue across " + orders.length + " total records.",
+      "<strong>Payment Action:</strong> " + (utrPending.length ? (utrPending.length + " UTR claim(s) waiting verification — verify to unlock instant production.") : "All submitted payments are up to date."),
+      "<strong>Revenue Signal:</strong> Total gross pipeline ₹" + totalRev.toLocaleString("en-IN") + (avgOrder ? (" (avg ticket ₹" + avgOrder.toLocaleString("en-IN") + ").") : ".")
+    ];
+    box.innerHTML = insights.map(function (t) { return '<div class="pv-admin-ai-pill">' + t + '</div>'; }).join("");
+
+    if (sel) {
+      var prevVal = sel.value;
+      sel.innerHTML = '<option value="">Select an order to draft AI WhatsApp update...</option>' +
+        orders.slice(0, 25).map(function (o) {
+          return '<option value="' + o.id + '">' + o.id + ' — ' + (o.customerName || "Client") + ' (' + (o.status || "Ordered") + ')</option>';
+        }).join("");
+      if (prevVal) sel.value = prevVal;
+    }
+  }
+
+  if ($("pvAdminAiRefreshBtn")) $("pvAdminAiRefreshBtn").addEventListener("click", function () {
+    refreshAdminAiOps();
+    toast("AI Ops scan refreshed!");
+  });
+
+  if ($("pvAdminAiDraftBtn")) {
+    $("pvAdminAiDraftBtn").addEventListener("click", function () {
+      var sel = $("pvAdminAiOrderSelect");
+      var oid = sel && sel.value;
+      if (!oid || typeof window.pvGetStateSnapshot !== "function") {
+        toast("Pick an order from the dropdown first!");
+        return;
+      }
+      var snap = window.pvGetStateSnapshot();
+      var o = (snap.orders || []).find(function (x) { return x.id === oid; });
+      if (!o) return;
+      var name = o.customerName || "there";
+      var st = o.status || "Ordered";
+      var msg = "";
+      if (st === "Ordered") {
+        msg = "Hi " + name + " 👋 Thanks for booking with Paradoverse! We received your order " + o.id + " (₹" + Number(o.total || 0).toLocaleString("en-IN") + "). Please share your raw footage/reference link if not already attached — our editor will lock your slot right away! 🎬";
+      } else if (st === "Accepted" || st === "Proceeding") {
+        msg = "Hey " + name + " ⚡ Quick update on your Paradoverse order " + o.id + ": your edit is currently in active production (" + st + ") with our color grading & VFX team. We'll send your preview link shortly!";
+      } else if (st === "Done 👍") {
+        msg = "Hi " + name + " 🎉 Your Paradoverse project " + o.id + " is ready! Let us know if you need any final tweaks — and thank you for creating with us! ✨";
+      } else {
+        msg = "Hi " + name + ", reaching out regarding your Paradoverse order " + o.id + " (Status: " + st + "). Let us know how we can assist you today!";
+      }
+      var draftBox = $("pvAdminAiDraftBox");
+      var copyBtn = $("pvAdminAiCopyBtn");
+      var waBtn = $("pvAdminAiWaBtn");
+      if (draftBox) { draftBox.textContent = msg; draftBox.hidden = false; }
+      if (copyBtn) copyBtn.hidden = false;
+      if (waBtn) {
+        var cleanPhone = String(o.customerPhone || "918986521225").replace(/[^0-9]/g, "");
+        if (cleanPhone.length === 10) cleanPhone = "91" + cleanPhone;
+        waBtn.href = "https://api.whatsapp.com/send?phone=" + cleanPhone + "&text=" + encodeURIComponent(msg);
+        waBtn.hidden = false;
+      }
+    });
+  }
+  if ($("pvAdminAiCopyBtn")) $("pvAdminAiCopyBtn").addEventListener("click", function () {
+    var txt = $("pvAdminAiDraftBox") && $("pvAdminAiDraftBox").textContent;
+    copyTextSafe(txt, "AI WhatsApp Draft");
+  });
+  // Auto-refresh Admin AI when admin tab is clicked
+  document.addEventListener("click", function (e) {
+    if (e.target && e.target.closest && e.target.closest('[data-tab="admin"], #accOpenAdminBtn, #topAdminQuickBtn, #adminRefreshBtn')) {
+      setTimeout(refreshAdminAiOps, 220);
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     I. PARADO AI CO-PILOT CONVERSATIONAL DRAWER (VOICE + LIVE ACTIONS + BYO GEMINI)
+     ------------------------------------------------------------------------ */
+  var aiTtsEnabled = false;
+  var aiChatStarted = false;
+
+  function getSavedGeminiKey() {
+    try { return localStorage.getItem("pv_ai_gemini_key") || ""; } catch (_) { return ""; }
+  }
+  function updateEngineStatus() {
+    var el = $("pvAiEngineStatus");
+    if (!el) return;
+    var k = getSavedGeminiKey();
+    el.textContent = k ? "Gemini Live + Neural Studio Actions Active" : "Neural Studio Engine Active • Voice Ready";
+  }
+
+  function speakText(txt) {
+    if (!aiTtsEnabled || !window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(txt).replace(/[*#`_]/g, "").slice(0, 260));
+      u.rate = 1.05;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
+  }
+
+  function appendAiMessage(role, text, actions) {
+    var feed = $("pvAiChatFeed");
+    if (!feed) return;
+    var div = document.createElement("div");
+    div.className = "pv-ai-msg " + role;
+    div.textContent = text;
+
+    if (actions && actions.length) {
+      var actWrap = document.createElement("div");
+      actWrap.className = "pv-ai-msg-actions";
+      actions.forEach(function (act) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "btn " + (act.cls || "ghost") + " sm";
+        b.textContent = act.label;
+        b.addEventListener("click", act.onClick);
+        actWrap.appendChild(b);
+      });
+      div.appendChild(actWrap);
+    }
+    feed.appendChild(div);
+    feed.scrollTop = feed.scrollHeight;
+    if (role === "bot") speakText(text);
+  }
+
+  function runLocalAgencyBrain(promptText) {
+    var q = String(promptText || "").trim();
+    var low = q.toLowerCase();
+    var snap = typeof window.pvGetStateSnapshot === "function" ? window.pvGetStateSnapshot() : { orders: [], services: [] };
+
+    // 1. Order ID lookup
+    var idMatch = q.match(/PV-[A-Z0-9-]+/i);
+    if (idMatch || /track|my order|status/.test(low)) {
+      var found = idMatch ? (snap.orders || []).find(function (o) { return String(o.id).toUpperCase() === idMatch[0].toUpperCase(); }) : (snap.orders || [])[0];
+      if (found) {
+        return {
+          text: "Found order " + found.id + " (" + (found.customerName || "Client") + "):\n• Status: " + (found.status || "Ordered") + "\n• Total: ₹" + Number(found.total || 0).toLocaleString("en-IN") + "\nTap below to open full live tracking.",
+          actions: [{ label: "Open Order " + found.id, cls: "ai-glow", onClick: function () { if (window.pvOpenOrderDetail) window.pvOpenOrderDetail(found.id, snap.isAdmin ? "admin" : "customer"); } }]
+        };
+      }
+      return {
+        text: "You don't have any saved orders on this device yet — or you can enter your Order ID (PV-XXXXXX) in the My Orders tab to track across devices!",
+        actions: [{ label: "Open My Orders", cls: "ghost", onClick: function () { if (window.pvCloseAllOverlays) window.pvCloseAllOverlays(); if (window.pvSwitchTab) window.pvSwitchTab("orders"); } }]
+      };
+    }
+
+    // 2. Promo codes & discounts
+    if (/promo|coupon|discount|offer|code|cheap/.test(low)) {
+      return {
+        text: "Active Paradoverse Promo Codes:\n• FIRST20 — 20% OFF on your first order\n• FIRST10 — 10% OFF on your first order\n• WAVE10 — 10% OFF anytime\nPlus automatic 10% OFF on 3+ items & 15% OFF on 5+ items! Minimum advance is only 30% (₹150 min).",
+        actions: [{ label: "Open AI Budget Planner ✨", cls: "ai-glow", onClick: function () { openAiStudio("planner"); } }]
+      };
+    }
+
+    // 3. Open AI tools
+    if (/vision|thumbnail|analyze|score|photo|frame/.test(low)) {
+      return {
+        text: "Launching the AI Vision & Virality Analyzer — upload any photo, thumbnail, or video clip for an instant 0–100 score and automatic LUT match.",
+        actions: [{ label: "Launch AI Vision 👁️", cls: "ai-glow", onClick: function () { openAiStudio("vision"); } }]
+      };
+    }
+    if (/script|storyboard|hook|idea|reel script|song script/.test(low)) {
+      return {
+        text: "I can generate a frame-by-frame timestamped script with camera angles, VFX cues, and retention hooks! Tap below to open the Script Architect.",
+        actions: [{ label: "Open Script Architect 🎬", cls: "ai-glow", onClick: function () { openAiStudio("script"); } }]
+      };
+    }
+    if (/beat|bpm|music|audio|sync/.test(low)) {
+      return {
+        text: "Want to hear your cut cadence before ordering? Launch the Beat-Sync Audio Lab to preview Phonk, Cinematic, Lofi, or Trap cut rhythms live!",
+        actions: [{ label: "Open Beat-Sync Lab 🎵", cls: "ai-glow", onClick: function () { openAiStudio("beats"); } }]
+      };
+    }
+
+    // 4. Budget / Service recommendation
+    if (/budget|under|price|cost|package|recommend|reel|vfx|youtube|promo|song/.test(low)) {
+      var numMatch = low.match(/(\d{3,5})/);
+      var maxB = numMatch ? Number(numMatch[1]) : 0;
+      if (/vfx|3d|motion/.test(low)) {
+        return {
+          text: "For Motion Graphics & VFX, our signature package is ₹1,999 (was ₹2,999) — or grab the Pro VFX & Creator Pack bundle at ₹2,499! Start with just 30% advance.",
+          actions: [
+            { label: "Order VFX (₹1,999)", cls: "ai-glow", onClick: function () { if (window.pvOrderServiceDirect) window.pvOrderServiceDirect("svc-vfx", "Recommended by Parado AI"); } },
+            { label: "Pro VFX Pack (₹2,499)", cls: "ghost", onClick: function () { if (window.pvOrderServiceDirect) window.pvOrderServiceDirect("plan-provfx", "Recommended by Parado AI"); } }
+          ]
+        };
+      }
+      if (/song|music|lyric|promo/.test(low)) {
+        return {
+          text: "For music artists & launches:\n• Lyric Video & Audio Edit: ₹999 (24–48h)\n• Song & Movie Promotion (9+ IG & YT pages): ₹4,999\nUse code FIRST20 for 20% OFF!",
+          actions: [
+            { label: "Order Lyric Edit (₹999)", cls: "ai-glow", onClick: function () { if (window.pvOrderServiceDirect) window.pvOrderServiceDirect("svc-lyric", "Song visual via Parado AI"); } },
+            { label: "Order Song Promo (₹4,999)", cls: "ghost", onClick: function () { if (window.pvOrderServiceDirect) window.pvOrderServiceDirect("svc-promo", "Song promo via Parado AI"); } }
+          ]
+        };
+      }
+      if (maxB && maxB <= 1000) {
+        return {
+          text: "Under ₹" + maxB + ", your highest-ROI pick is Reels & Shorts Editing at ₹499 (24–48h delivery, 30% advance = ₹150) — or Lyric Videos at ₹999!",
+          actions: [{ label: "Order Reels Edit (₹499)", cls: "ai-glow", onClick: function () { if (window.pvOrderServiceDirect) window.pvOrderServiceDirect("svc-reels", "Budget pick under ₹" + maxB); } }]
+        };
+      }
+      return {
+        text: "Top Paradoverse picks right now:\n• Reels & Shorts Edit — ₹499\n• YouTube Cinematic Edit — ₹1,499\n• Motion Graphics & VFX — ₹1,999\n• Pro VFX Bundle — ₹2,499\n• Song/Movie Promo (9+ Pages) — ₹4,999\nTell me your budget or tap below to build a custom AI plan!",
+        actions: [
+          { label: "Order Reels (₹499)", cls: "ai-glow", onClick: function () { if (window.pvOrderServiceDirect) window.pvOrderServiceDirect("svc-reels"); } },
+          { label: "AI Budget Planner", cls: "ghost", onClick: function () { openAiStudio("planner"); } }
+        ]
+      };
+    }
+
+    // 5. Free trial / contact
+    if (/trial|free|whatsapp|contact|manas|call/.test(low)) {
+      return {
+        text: "You can test our quality with a Free 30s Trial Edit (₹0 advance), or chat directly with Manas Raj on WhatsApp (+91 89865 21225)!",
+        actions: [
+          { label: "WhatsApp Manas ↗", cls: "wa", onClick: function () { window.open("https://api.whatsapp.com/send?phone=918986521225&text=Hi%20Paradoverse%2C%20I%20was%20chatting%20with%20Parado%20AI!", "_blank", "noopener"); } },
+          { label: "Open AI Studio ✨", cls: "ai-glow", onClick: function () { openAiStudio("vision"); } }
+        ]
+      };
+    }
+
+    // Default helpful response
+    return {
+      text: "I'm Parado AI — your personal Paradoverse creative director! I can analyze your thumbnails/videos, write timestamped viral scripts, generate titles & hashtags, preview beat-sync rhythms, track orders, or build a custom editing/promo plan. What are we creating today?",
+      actions: [
+        { label: "Launch AI Studio ✨", cls: "ai-glow", onClick: function () { openAiStudio("vision"); } },
+        { label: "Write Viral Script 🎬", cls: "ghost", onClick: function () { openAiStudio("script"); } }
+      ]
+    };
+  }
+
+  function handleUserAiPrompt(text) {
+    var q = String(text || "").trim();
+    if (!q) return;
+    appendAiMessage("user", q);
+    var localRes = runLocalAgencyBrain(q);
+    var apiKey = getSavedGeminiKey();
+    if (!apiKey) {
+      setTimeout(function () { appendAiMessage("bot", localRes.text, localRes.actions); }, 180);
+      return;
+    }
+    // Optional BYO Gemini Live Call with seamless local fallback
+    var sysPrompt = "You are Parado AI, the concise, energetic creative director assistant for Paradoverse (video editing, VFX & social promotion agency founded by Manas Raj in India). Services: Reels ₹499, YouTube ₹1499, VFX ₹1999, Lyric ₹999, Song Promo ₹4999, Campaign ₹9999. Promos: FIRST20 (20% off), WAVE10 (10% off). Min advance 30% (₹150). Keep replies under 80 words, crisp, and actionable.";
+    fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + encodeURIComponent(apiKey), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: sysPrompt + "\n\nUser: " + q }] }]
+      })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("API " + r.status);
+      return r.json();
+    }).then(function (data) {
+      var reply = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+      appendAiMessage("bot", reply ? reply.trim() : localRes.text, localRes.actions);
+    }).catch(function () {
+      appendAiMessage("bot", localRes.text, localRes.actions);
+    });
+  }
+
+  function openAiDrawer() {
+    if (typeof window.pvOpenOverlay === "function") {
+      window.pvOpenOverlay("pvAiDrawerBackdrop");
+    } else {
+      var bd = $("pvAiDrawerBackdrop");
+      if (bd) { bd.classList.add("open"); bd.setAttribute("aria-hidden", "false"); }
+    }
+    updateEngineStatus();
+    if (!aiChatStarted) {
+      aiChatStarted = true;
+      appendAiMessage(
+        "bot",
+        "Hey Creator! ✦ I'm Parado AI v4.0. Ask me to recommend packages, write a 30s viral script, analyze your thumbnail, check promo codes, or track your order!",
+        [
+          { label: "Open Full AI Studio ✨", cls: "ai-glow", onClick: function () { openAiStudio("vision"); } },
+          { label: "Build Budget Plan 🚀", cls: "ghost", onClick: function () { openAiStudio("planner"); } }
+        ]
+      );
+    }
+    setTimeout(function () { if ($("pvAiChatInput")) $("pvAiChatInput").focus(); }, 120);
+  }
+  window.pvOpenAiDrawer = openAiDrawer;
+
+  if ($("pvAiFab")) $("pvAiFab").addEventListener("click", openAiDrawer);
+  if ($("pvAiDrawerCloseBtn")) $("pvAiDrawerCloseBtn").addEventListener("click", function () {
+    if (typeof window.pvCloseAllOverlays === "function") window.pvCloseAllOverlays();
+  });
+  if ($("pvAiDrawerBackdrop")) {
+    $("pvAiDrawerBackdrop").addEventListener("click", function (e) {
+      if (e.target === $("pvAiDrawerBackdrop") && typeof window.pvCloseAllOverlays === "function") {
+        window.pvCloseAllOverlays();
+      }
+    });
+  }
+  if ($("pvAiChatForm")) {
+    $("pvAiChatForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var inp = $("pvAiChatInput");
+      if (!inp) return;
+      var val = inp.value;
+      inp.value = "";
+      handleUserAiPrompt(val);
+    });
+  }
+  if ($("pvAiQuickRow")) {
+    $("pvAiQuickRow").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-ai-prompt]");
+      if (btn) handleUserAiPrompt(btn.getAttribute("data-ai-prompt"));
+    });
+  }
+  if ($("pvAiTtsToggleBtn")) {
+    $("pvAiTtsToggleBtn").addEventListener("click", function () {
+      aiTtsEnabled = !aiTtsEnabled;
+      $("pvAiTtsToggleBtn").textContent = aiTtsEnabled ? "🔊" : "🔇";
+      toast(aiTtsEnabled ? "AI Voice Read-Aloud ON" : "AI Voice Read-Aloud OFF");
+    });
+  }
+  if ($("pvAiSettingsBtn")) {
+    $("pvAiSettingsBtn").addEventListener("click", function () {
+      var p = $("pvAiSettingsPanel");
+      if (!p) return;
+      p.hidden = !p.hidden;
+      if (!p.hidden && $("pvAiGeminiKeyInput")) $("pvAiGeminiKeyInput").value = getSavedGeminiKey();
+    });
+  }
+  if ($("pvAiSaveKeyBtn")) {
+    $("pvAiSaveKeyBtn").addEventListener("click", function () {
+      var val = (($("pvAiGeminiKeyInput") && $("pvAiGeminiKeyInput").value) || "").trim();
+      try {
+        if (val) localStorage.setItem("pv_ai_gemini_key", val);
+        else localStorage.removeItem("pv_ai_gemini_key");
+      } catch (_) {}
+      updateEngineStatus();
+      if ($("pvAiSettingsPanel")) $("pvAiSettingsPanel").hidden = true;
+      toast(val ? "Gemini Live Key saved locally!" : "Switched to built-in Neural Studio Engine.");
+    });
+  }
+
+  // Web Speech API Voice Input
+  var voiceBtn = $("pvAiVoiceBtn");
+  if (voiceBtn) {
+    voiceBtn.addEventListener("click", function () {
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        toast("Voice input requires Chrome or Edge browser.");
+        return;
+      }
+      try {
+        var rec = new SR();
+        rec.lang = "en-IN";
+        rec.interimResults = false;
+        voiceBtn.classList.add("listening");
+        toast("Listening... speak your request");
+        rec.onresult = function (ev) {
+          var transcript = ev.results && ev.results[0] && ev.results[0][0] && ev.results[0][0].transcript;
+          voiceBtn.classList.remove("listening");
+          if (transcript) handleUserAiPrompt(transcript);
+        };
+        rec.onerror = function () { voiceBtn.classList.remove("listening"); };
+        rec.onend = function () { voiceBtn.classList.remove("listening"); };
+        rec.start();
+      } catch (_) {
+        voiceBtn.classList.remove("listening");
+      }
+    });
+  }
+
+
+  /* ========================================================================
+     PARADOVERSE AI STUDIO v4.5 — BUG-FREE HARDENING + CONVENIENCE & CONVINCE
+     ======================================================================== */
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // Stop beat synth cleanly when switching away from Beats tab or clicking backdrop
+  document.querySelectorAll(".pv-ai-tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.getAttribute("data-ai-tab") !== "beats") stopBeatPreview();
+      if (btn.getAttribute("data-ai-tab") === "thumb") renderThumbPreview();
+    });
+  });
+  if (studioBackdrop) {
+    studioBackdrop.addEventListener("click", function (e) {
+      if (e.target === studioBackdrop) stopBeatPreview();
+    });
+  }
+
+  // Hardened XSS-safe overrides for Vision tips & Script output
+  var _origRenderVision = renderVisionReport;
+  renderVisionReport = function (rep) {
+    _origRenderVision(rep);
+    var tipsBox = $("pvAiVisionTips");
+    if (tipsBox && rep && rep.tips) {
+      tipsBox.innerHTML = rep.tips.map(function (t) {
+        return '<div class="pv-admin-ai-pill">✦ ' + escHtml(t) + '</div>';
+      }).join("");
+    }
+  };
+
+  /* ------------------------------------------------------------------------
+     1. NATURAL-LANGUAGE AI SMART SEARCH BAR (ENGLISH + HINGLISH)
+     ------------------------------------------------------------------------ */
+  var shopSearch = $("searchInput");
+  var aiSearchBar = $("pvAiSearchBar");
+  var lastSearchMatchId = "svc-reels";
+
+  function evaluateAiSearch(qRaw) {
+    if (!aiSearchBar) return;
+    var q = String(qRaw || "").trim();
+    if (q.length < 3) {
+      aiSearchBar.hidden = true;
+      return;
+    }
+    var low = q.toLowerCase();
+    var match = null;
+    if (/song|music|gaana|lyric|singer|audio|album/.test(low)) {
+      match = /promo|reach|viral|boost|pages|promote/.test(low)
+        ? { id: "svc-promo", title: "Song & Movie Promotion (₹4,999)", sub: "Boost your song across 9+ active IG & YT pages • Min. 30% advance ₹1,500 • Use FIRST20 for 20% OFF" }
+        : { id: "svc-lyric", title: "Lyric Videos & Audio Edits (₹999)", sub: "Beat-synced kinetic lyrics & studio audio polish in 24–48h • Min. advance ₹300" };
+    } else if (/vfx|3d|glitch|motion|cgi|after effects|transition|glow/.test(low)) {
+      match = /bundle|pack|creator|full/.test(low)
+        ? { id: "plan-provfx", title: "Pro VFX & Creator Pack (₹2,499)", sub: "Best-seller bundle combining high-impact VFX, color grading & viral cuts • Start at ₹750 advance" }
+        : { id: "svc-vfx", title: "Motion Graphics & VFX (₹1,999)", sub: "Custom 3D titles, rotoscoping, glow & compositing • 2–5 days delivery" };
+    } else if (/youtube|yt|vlog|podcast|long|documentary|16:9/.test(low)) {
+      match = { id: "svc-yt", title: "Cinematic & YouTube Edits (₹1,499)", sub: "Retention-focused long-form storytelling, B-roll, sound design & color grade • Advance ₹450" };
+    } else if (/brand|business|company|ad|agency|campaign|scale|monthly/.test(low)) {
+      match = { id: "svc-campaign", title: "Brand & Creator Campaigns (₹9,999)", sub: "Full-scale production + multi-page promotion network for brands & launches" };
+    } else if (/reel|short|gym|fitness|cheap|sasta|under 1000|500|499|fast|urgent|instagram|ig/.test(low)) {
+      match = { id: "svc-reels", title: "Reels & Shorts Editing (₹499)", sub: "Fast 24–48h viral vertical edit with hooks, captions & beat sync • Start with just ₹150 advance!" };
+    } else if (q.split(/\s+/).length >= 3) {
+      match = { id: "svc-reels", title: "Custom Studio Edit — Starting ₹499", sub: "Parado AI matched your brief to our Express Editing Desk • 30% refundable advance" };
+    }
+
+    if (match) {
+      lastSearchMatchId = match.id;
+      if ($("pvAiSearchTitle")) $("pvAiSearchTitle").textContent = match.title;
+      if ($("pvAiSearchSub")) $("pvAiSearchSub").textContent = match.sub;
+      aiSearchBar.hidden = false;
+    } else {
+      aiSearchBar.hidden = true;
+    }
+  }
+  if (shopSearch) {
+    shopSearch.addEventListener("input", function () { evaluateAiSearch(shopSearch.value); });
+    if ($("searchClearBtn")) $("searchClearBtn").addEventListener("click", function () {
+      if (aiSearchBar) aiSearchBar.hidden = true;
+    });
+  }
+  if ($("pvAiSearchOrderBtn")) {
+    $("pvAiSearchOrderBtn").addEventListener("click", function () {
+      var q = shopSearch ? shopSearch.value.trim() : "";
+      if (typeof window.pvOrderServiceDirect === "function") {
+        window.pvOrderServiceDirect(lastSearchMatchId, q ? ("Search Brief: " + q) : "");
+      }
+    });
+  }
+  if ($("pvAiSearchAskBtn")) {
+    $("pvAiSearchAskBtn").addEventListener("click", function () {
+      var q = shopSearch ? shopSearch.value.trim() : "";
+      openAiDrawer();
+      if (q) setTimeout(function () { handleUserAiPrompt(q); }, 220);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     2. CHECKOUT AI DELIVERY ETA PREDICTOR & 1-TAP BEST PROMO AUTO-APPLY
+     ------------------------------------------------------------------------ */
+  function updateCheckoutAiEta() {
+    var etaEl = $("pvAiEtaLine");
+    if (!etaEl) return;
+    var durSel = $("coDuration");
+    var isLong = durSel && (durSel.value === "5–15 min" || durSel.value === "Full Campaign");
+    var hours = isLong ? 72 : 36;
+    var target = new Date(Date.now() + hours * 3600 * 1000);
+    var dayStr = target.toLocaleDateString("en-IN", { weekday: "short", month: "short", day: "numeric" });
+    etaEl.textContent = "Order now → Preview ready by " + dayStr + " (~" + hours + "h) • 30% Advance is 100% refundable before Proceeding";
+  }
+  if ($("coDuration")) $("coDuration").addEventListener("change", updateCheckoutAiEta);
+  updateCheckoutAiEta();
+
+  if ($("pvAiAutoPromoBtn")) {
+    $("pvAiAutoPromoBtn").addEventListener("click", function () {
+      var snap = typeof window.pvGetStateSnapshot === "function" ? window.pvGetStateSnapshot() : { orders: [] };
+      var hasOrders = (snap.orders || []).some(function (o) { return o.status !== "Cancelled"; });
+      var bestCode = hasOrders ? "WAVE10" : "FIRST20";
+      var inp = $("coCouponInput");
+      var applyBtn = $("coApplyCouponBtn");
+      if (inp && applyBtn) {
+        inp.value = bestCode;
+        applyBtn.click();
+        toast("✨ AI applied best eligible code: " + bestCode);
+      } else {
+        toast("Use promo code " + bestCode + " at checkout!");
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     3. ENGINE 6: AI ROI & VIRAL GROWTH SIMULATOR (CONVINCE ENGINE)
+     ------------------------------------------------------------------------ */
+  function renderRoiSimulator() {
+    var vids = Number(($("pvAiRoiVids") && $("pvAiRoiVids").value) || 8);
+    var avgViews = Number(($("pvAiRoiViews") && $("pvAiRoiViews").value) || 2500);
+    var tier = ($("pvAiRoiTier") && $("pvAiRoiTier").value) || "plan-provfx";
+
+    if ($("pvAiRoiVidVal")) $("pvAiRoiVidVal").textContent = vids + (vids === 1 ? " video" : " videos");
+    if ($("pvAiRoiViewVal")) $("pvAiRoiViewVal").textContent = avgViews.toLocaleString("en-IN");
+
+    var multMap = { "svc-reels": 2.6, "plan-provfx": 3.8, "plan-wave": 6.2, "plan-agency": 8.5 };
+    var retMap = { "svc-reels": 68, "plan-provfx": 79, "plan-wave": 84, "plan-agency": 91 };
+    var priceMap = { "svc-reels": 499 * vids, "plan-provfx": 2499, "plan-wave": 4999, "plan-agency": 24999 };
+    var mult = multMap[tier] || 3.5;
+    var projRetention = retMap[tier] || 78;
+    var baseRetention = 34;
+
+    var monthlyBase = vids * avgViews;
+    var monthlyProj = Math.round(monthlyBase * mult);
+    var hoursSaved = Math.round(vids * 4.5);
+    var inHouseCost = 25000;
+    var pvCost = priceMap[tier] || 2499;
+    var savings = Math.max(0, inHouseCost - pvCost);
+
+    var statsEl = $("pvAiRoiStats");
+    if (statsEl) {
+      statsEl.innerHTML =
+        '<div class="pv-ai-roi-tile"><span>Projected Monthly Reach</span><strong style="color:#7DD3FC;">' + monthlyProj.toLocaleString("en-IN") + '</strong></div>' +
+        '<div class="pv-ai-roi-tile"><span>Growth Multiplier</span><strong style="color:#86EFAC;">' + mult.toFixed(1) + '× Views</strong></div>' +
+        '<div class="pv-ai-roi-tile"><span>Creator Time Saved</span><strong style="color:#C084FC;">' + hoursSaved + ' hrs/mo</strong></div>' +
+        '<div class="pv-ai-roi-tile"><span>Saved vs Full-Time Editor</span><strong style="color:#FDE68A;">₹' + savings.toLocaleString("en-IN") + '</strong></div>';
+    }
+    var metersEl = $("pvAiRoiMeters");
+    if (metersEl) {
+      metersEl.innerHTML =
+        '<div class="pv-ai-meter-row"><div class="pv-ai-meter-top"><span>Typical Raw / Basic Edit Retention</span><strong>' + baseRetention + '%</strong></div><div class="pv-ai-meter-bar"><div class="pv-ai-meter-fill" style="width:' + baseRetention + '%;background:#64748B;"></div></div></div>' +
+        '<div class="pv-ai-meter-row"><div class="pv-ai-meter-top"><span>Paradoverse Cinema + Hook Retention</span><strong style="color:#86EFAC;">' + projRetention + '%</strong></div><div class="pv-ai-meter-bar"><div class="pv-ai-meter-fill" style="width:' + projRetention + '%;background:linear-gradient(90deg,#10B981,#38BDF8);"></div></div></div>';
+    }
+    var pitchEl = $("pvAiRoiPitch");
+    if (pitchEl) {
+      var minAdv = Math.max(150, Math.round(pvCost * 0.30));
+      pitchEl.textContent = "Zero-Risk Proof: You save ~" + hoursSaved + " editing hours this month and only put down a refundable 30% advance (₹" + minAdv.toLocaleString("en-IN") + ") to lock your studio slot.";
+    }
+  }
+  ["pvAiRoiVids", "pvAiRoiViews", "pvAiRoiTier"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener("input", renderRoiSimulator);
+    if (el) el.addEventListener("change", renderRoiSimulator);
+  });
+  if ($("pvAiRoiOrderBtn")) {
+    $("pvAiRoiOrderBtn").addEventListener("click", function () {
+      var tier = ($("pvAiRoiTier") && $("pvAiRoiTier").value) || "plan-provfx";
+      if (typeof window.pvOrderServiceDirect === "function") {
+        window.pvOrderServiceDirect(tier, "Booked from AI ROI Simulator");
+      }
+    });
+  }
+  if ($("pvAiRoiTrialBtn")) {
+    $("pvAiRoiTrialBtn").addEventListener("click", function () {
+      if (typeof window.pvCloseAllOverlays === "function") window.pvCloseAllOverlays();
+      var trialBtn = $("appBannerTrialBtn") || $("appStoryTrialBtn");
+      if (trialBtn) trialBtn.click();
+      else if (typeof window.pvOrderServiceDirect === "function") window.pvOrderServiceDirect("svc-reels", "Requesting Free 30s Trial Edit");
+    });
+  }
+  renderRoiSimulator();
+
+  /* ------------------------------------------------------------------------
+     4. ENGINE 7: 3-TAP AI PACKAGE FINDER QUIZ
+     ------------------------------------------------------------------------ */
+  var quizState = { type: "reel", goal: "viral", speed: "fast" };
+  function renderQuizResult() {
+    var rec = { id: "svc-reels", name: "Reels & Shorts Editing", price: 499, eta: "24–48h", why: "Highest ROI for vertical scroll-stop hooks, kinetic captions, and beat-synced cuts." };
+    if (quizState.goal === "reach") {
+      rec = { id: "plan-wave", name: "Promotion Wave Bundle", price: 4999, eta: "Scheduled Launch", why: "Combines viral reach across 9+ active Instagram & YouTube pages to skyrocket discovery." };
+    } else if (quizState.goal === "vfx") {
+      rec = quizState.speed === "fast"
+        ? { id: "svc-vfx", name: "Motion Graphics & VFX", price: 1999, eta: "2–5 days", why: "Dedicated 3D motion tracking, glow FX, seamless transitions & high-impact compositing." }
+        : { id: "plan-provfx", name: "Pro VFX & Creator Pack", price: 2499, eta: "2–4 days", why: "Our #1 creator bundle — cinema color grading, VFX polish & viral pacing in one discounted pack." };
+    } else if (quizState.type === "song") {
+      rec = quizState.goal === "budget"
+        ? { id: "svc-lyric", name: "Lyric Videos & Audio Edits", price: 999, eta: "24–48h", why: "Custom animated typography & synced audio polish built specifically for music artists." }
+        : { id: "svc-promo", name: "Song & Movie Promotion", price: 4999, eta: "Launch Window", why: "Multi-page reel & shorts push across Paradoverse's 9+ music & movie clip pages." };
+    } else if (quizState.type === "youtube") {
+      rec = { id: "svc-yt", name: "Cinematic & YouTube Edits", price: 1499, eta: "2–4 days", why: "Retention-engineered storytelling, sound design, B-roll pacing & cinema LUT grading." };
+    } else if (quizState.type === "brand") {
+      rec = quizState.speed === "campaign"
+        ? { id: "svc-campaign", name: "Brand & Creator Campaigns", price: 9999, eta: "Custom Schedule", why: "End-to-end commercial editing + coordinated social promotion for maximum brand ROI." }
+        : { id: "plan-provfx", name: "Pro VFX & Creator Pack", price: 2499, eta: "2–4 days", why: "Premium commercial look with motion graphics, clean typography & fast turnaround." };
+    }
+
+    var minAdv = Math.max(150, Math.round(rec.price * 0.30));
+    var out = $("pvAiQuizResult");
+    if (!out) return;
+    out.innerHTML =
+      '<div style="font-family:Outfit,sans-serif;font-size:20px;font-weight:900;color:#fff;">' + escHtml(rec.name) + '</div>' +
+      '<div style="display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;">' +
+        '<strong style="font-size:22px;color:#7DD3FC;">₹' + rec.price.toLocaleString("en-IN") + '</strong>' +
+        '<span style="font-size:12px;color:#86EFAC;font-weight:700;">Start with ₹' + minAdv.toLocaleString("en-IN") + ' (30% advance)</span>' +
+        '<span class="pv-ai-tag">ETA: ' + escHtml(rec.eta) + '</span>' +
+      '</div>' +
+      '<div class="pv-admin-ai-pill">' + escHtml(rec.why) + '</div>' +
+      '<div style="font-size:11.6px;color:#BAE6FD;">✓ Free Revisions Included &bull; ✓ 100% Refundable before Proceeding &bull; ✓ Use code <strong>FIRST20</strong> for 20% OFF</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">' +
+        '<button type="button" class="btn ai-glow" id="pvAiQuizOrderBtn" style="flex:1;">Order My Match Now &rarr;</button>' +
+      '</div>';
+
+    var btn = $("pvAiQuizOrderBtn");
+    if (btn) btn.addEventListener("click", function () {
+      if (typeof window.pvOrderServiceDirect === "function") {
+        window.pvOrderServiceDirect(rec.id, "3-Tap AI Finder Match (" + quizState.type + "/" + quizState.goal + "/" + quizState.speed + ")");
+      }
+    });
+  }
+  function bindQuizGroup(groupId, attr, key) {
+    var g = $(groupId);
+    if (!g) return;
+    g.addEventListener("click", function (e) {
+      var b = e.target.closest("[" + attr + "]");
+      if (!b) return;
+      quizState[key] = b.getAttribute(attr);
+      g.querySelectorAll(".pv-ai-quiz-btn").forEach(function (x) { x.classList.toggle("active", x === b); });
+      renderQuizResult();
+    });
+  }
+  bindQuizGroup("pvAiQuizType", "data-q-type", "type");
+  bindQuizGroup("pvAiQuizGoal", "data-q-goal", "goal");
+  bindQuizGroup("pvAiQuizSpeed", "data-q-speed", "speed");
+  renderQuizResult();
+
+  /* ------------------------------------------------------------------------
+     5. ENGINE 8: AI THUMBNAIL TEXT & PLATFORM SAFE-ZONE CANVAS STUDIO
+     ------------------------------------------------------------------------ */
+  var customThumbImg = null;
+  function renderThumbPreview() {
+    var canvas = $("pvAiThumbCanvas");
+    if (!canvas) return;
+    var mode = ($("pvAiThumbMode") && $("pvAiThumbMode").value) || "reels";
+    var style = ($("pvAiThumbStyle") && $("pvAiThumbStyle").value) || "viral";
+    var text = (($("pvAiThumbText") && $("pvAiThumbText").value) || "WAIT FOR THE DROP 🔥").trim();
+
+    canvas.width = mode === "reels" ? 360 : 640;
+    canvas.height = mode === "reels" ? 640 : 360;
+    var w = canvas.width, h = canvas.height;
+    var ctx = canvas.getContext("2d");
+
+    // Draw background image (user upload or studio frame)
+    var bgImg = customThumbImg || $("pvVfxSourceImg");
+    if (bgImg && bgImg.complete && (bgImg.naturalWidth || bgImg.width) > 0) {
+      var iw = bgImg.naturalWidth || bgImg.width;
+      var ih = bgImg.naturalHeight || bgImg.height;
+      var scale = Math.max(w / iw, h / ih);
+      var dw = iw * scale, dh = ih * scale;
+      ctx.drawImage(bgImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
+    } else {
+      var grd = ctx.createLinearGradient(0, 0, w, h);
+      grd.addColorStop(0, "#0F172A");
+      grd.addColorStop(1, "#312E81");
+      ctx.fillStyle = grd;
+      ctx.fillRect(0, 0, w, h);
+    }
+
+    // Subtle cinema vignette
+    ctx.fillStyle = "rgba(2, 6, 23, 0.28)";
+    ctx.fillRect(0, 0, w, h);
+
+    // Draw Platform Safe-Zone Overlay
+    ctx.save();
+    if (mode === "reels") {
+      // Top bar + Right IG icons + Bottom caption danger zones
+      ctx.fillStyle = "rgba(239, 68, 68, 0.24)";
+      ctx.fillRect(0, 0, w, 78);
+      ctx.fillRect(w - 72, h * 0.48, 72, h * 0.52);
+      ctx.fillRect(0, h - 150, w, 150);
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.85)";
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(18, 86, w - 96, h - 246);
+    } else {
+      // YouTube bottom-right timestamp danger box + rule of thirds
+      ctx.fillStyle = "rgba(239, 68, 68, 0.34)";
+      ctx.fillRect(w - 110, h - 52, 98, 40);
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.65)";
+      ctx.setLineDash([6, 4]);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(24, 24, w - 48, h - 48);
+    }
+    ctx.restore();
+
+    // Draw Viral Hook Text centered in Safe Box
+    ctx.save();
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    var fontSize = mode === "reels" ? 30 : 42;
+    ctx.font = "900 " + fontSize + "px Outfit, Inter, sans-serif";
+    var tx = mode === "reels" ? (w - 42) / 2 : w / 2;
+    var ty = mode === "reels" ? h * 0.44 : h * 0.50;
+
+    if (style === "viral") {
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#020617";
+      ctx.fillStyle = "#FACC15";
+      ctx.strokeText(text, tx, ty, w - 70);
+      ctx.fillText(text, tx, ty, w - 70);
+    } else if (style === "neon") {
+      ctx.shadowColor = "#38BDF8";
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(text, tx, ty, w - 70);
+    } else {
+      ctx.shadowColor = "rgba(0,0,0,0.85)";
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(text, tx, ty, w - 70);
+    }
+    ctx.restore();
+  }
+  ["pvAiThumbText", "pvAiThumbMode", "pvAiThumbStyle"].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener("input", renderThumbPreview);
+    if (el) el.addEventListener("change", renderThumbPreview);
+  });
+  if ($("pvAiThumbFile")) {
+    $("pvAiThumbFile").addEventListener("change", function () {
+      var f = $("pvAiThumbFile").files && $("pvAiThumbFile").files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function (ev) {
+        var im = new Image();
+        im.onload = function () { customThumbImg = im; renderThumbPreview(); toast("Photo loaded into Safe-Zone Studio!"); };
+        im.src = ev.target.result;
+      };
+      r.readAsDataURL(f);
+    });
+  }
+  if ($("pvAiThumbDownloadBtn")) {
+    $("pvAiThumbDownloadBtn").addEventListener("click", function () {
+      var c = $("pvAiThumbCanvas");
+      if (!c) return;
+      try {
+        var a = document.createElement("a");
+        a.download = "paradoverse-safezone-preview.png";
+        a.href = c.toDataURL("image/png");
+        a.click();
+        toast("Thumbnail preview downloaded!");
+      } catch (_) {
+        toast("Preview ready on screen!");
+      }
+    });
+  }
+  renderThumbPreview();
+
+  /* ------------------------------------------------------------------------
+     6. UPGRADE PARADO AI BRAIN FOR HINGLISH / ROI / FINDER / SAFE-ZONE
+     ------------------------------------------------------------------------ */
+  var _baseBrain = runLocalAgencyBrain;
+  runLocalAgencyBrain = function (promptText) {
+    var low = String(promptText || "").toLowerCase();
+    if (/roi|worth|kyu|why paradoverse|convince|growth|views|return/.test(low)) {
+      return {
+        text: "Why creators choose Paradoverse: Cinema color grading + 3-second retention hooks typically lift average views 2.6×–6× while saving 30+ editing hours/month — and you start with just a refundable 30% advance (₹150 min) instead of paying ₹25,000/mo for a full-time editor!",
+        actions: [
+          { label: "Open ROI Simulator 🏆", cls: "ai-glow", onClick: function () { openAiStudio("roi"); } },
+          { label: "3-Tap Package Finder 🧭", cls: "ghost", onClick: function () { openAiStudio("finder"); } }
+        ]
+      };
+    }
+    if (/pick|choose|confused|samajh|konsa|which package|finder|quiz|suggest/.test(low)) {
+      return {
+        text: "Not sure which package fits best? Tap our 3-Tap AI Package Finder — answer 3 quick taps and I'll match your exact budget, speed & goal with zero confusion!",
+        actions: [{ label: "Launch 3-Tap Finder 🧭", cls: "ai-glow", onClick: function () { openAiStudio("finder"); } }]
+      };
+    }
+    if (/safe zone|thumbnail text|cover|banner/.test(low)) {
+      return {
+        text: "Test your hook title inside Instagram Reels 9:16 or YouTube 16:9 safe zones so UI buttons never hide your text!",
+        actions: [{ label: "Open Safe-Zone Studio 🎨", cls: "ai-glow", onClick: function () { openAiStudio("thumb"); } }]
+      };
+    }
+    if (/bhai|kitne|kitna|paisa|sasta|karwana|chahiye|batao/.test(low)) {
+      return {
+        text: "Namaste! 🎬 Paradoverse par Reels Editing sirf ₹499 se start hoti hai (24–48h delivery, aur sirf 30% = ₹150 advance dena hota hai). First order par FIRST20 code se 20% OFF bhi milega! Kaunsa edit karwana hai?",
+        actions: [
+          { label: "Order Reels (₹499)", cls: "ai-glow", onClick: function () { if (window.pvOrderServiceDirect) window.pvOrderServiceDirect("svc-reels", "Hinglish Parado AI Booking"); } },
+          { label: "3-Tap Package Finder", cls: "ghost", onClick: function () { openAiStudio("finder"); } }
+        ]
+      };
+    }
+    return _baseBrain(promptText);
+  };
+
+  // Stop Web Audio synth if AI Studio closes
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") stopBeatPreview();
+  });
+  if (studioCloseBtn) studioCloseBtn.addEventListener("click", stopBeatPreview);
 })();
 </script>
 
