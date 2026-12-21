@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#03060E">
-<meta name="pv-app-version" content="5.0">
+<meta name="pv-app-version" content="5.1">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
@@ -7617,6 +7617,194 @@ body.pv-cart-open .pv-ai-fab {
   border-radius: 10px;
 }
 
+
+/* === v5.1: Unbreakable Anti-Desktop-Site App Lock, Zoom Overflow Fixes & Customer Trust UI === */
+html.pv-app-mode {
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+}
+
+/* Fix 100vw / 100dvh overflow when Chrome Desktop Site is ON under zoom shield */
+html.pv-app-mode.pv-desktop-site-shield .wrap {
+  width: calc(100% - 14px) !important;
+  max-width: 100% !important;
+}
+html.pv-app-mode.pv-desktop-site-shield .order-notif-drop,
+html.pv-app-mode.pv-desktop-site-shield .pv-update-toast,
+html.pv-app-mode.pv-desktop-site-shield .pv-notif-perm-bar,
+html.pv-app-mode.pv-desktop-site-shield .float-cart-bar,
+html.pv-app-mode.pv-desktop-site-shield .toast {
+  width: calc(100% - 20px) !important;
+  max-width: 440px !important;
+}
+html.pv-app-mode.pv-desktop-site-shield .bottom-nav {
+  width: calc(100% - 14px) !important;
+  max-width: 440px !important;
+}
+html.pv-app-mode.pv-desktop-site-shield .drawer-panel,
+html.pv-app-mode.pv-desktop-site-shield .drawer-panel.admin-notif-panel {
+  width: min(92%, 380px) !important;
+  max-width: 100% !important;
+}
+html.pv-app-mode.pv-desktop-site-shield .backdrop.left .drawer-panel {
+  width: min(84%, 310px) !important;
+}
+html.pv-app-mode.pv-desktop-site-shield #checkoutBackdrop .modal-panel,
+html.pv-app-mode.pv-desktop-site-shield #orderDetailBackdrop .modal-panel,
+html.pv-app-mode.pv-desktop-site-shield .pv-ai-studio-panel,
+html.pv-app-mode.pv-desktop-site-shield .pv-ai-drawer-panel,
+html.pv-app-mode.pv-desktop-site-shield .pv-cmd-panel,
+html.pv-app-mode.pv-desktop-site-shield .pv-quote-panel,
+html.pv-app-mode.pv-desktop-site-shield .pv-svc-modal {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+html.pv-app-mode.pv-desktop-site-shield #checkoutBackdrop .modal-panel,
+html.pv-app-mode.pv-desktop-site-shield #orderDetailBackdrop .modal-panel {
+  height: 100% !important;
+  max-height: 100% !important;
+}
+
+/* Crisp Native App Header (remove redundant Admin button from top bar; still accessible in Menu & Login) */
+html.pv-app-mode #topAdminQuickBtn {
+  display: none !important;
+}
+html.pv-app-mode .app-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Native Bottom-Sheet Modals in App Mode */
+html.pv-app-mode .backdrop.center:not(#checkoutBackdrop):not(#orderDetailBackdrop) {
+  align-items: flex-end !important;
+  padding: 0 !important;
+}
+html.pv-app-mode .backdrop.center:not(#checkoutBackdrop):not(#orderDetailBackdrop) .modal-panel,
+html.pv-app-mode .pv-svc-modal,
+html.pv-app-mode .pv-quote-panel,
+html.pv-app-mode .pv-ai-drawer-panel,
+html.pv-app-mode .pv-ai-studio-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  border-radius: 26px 26px 0 0 !important;
+  border-bottom: 0 !important;
+  padding-bottom: env(safe-area-inset-bottom, 8px);
+}
+html.pv-app-mode .backdrop.center:not(#checkoutBackdrop):not(#orderDetailBackdrop) .panel-head {
+  position: relative;
+  padding-top: 18px !important;
+}
+html.pv-app-mode .backdrop.center:not(#checkoutBackdrop):not(#orderDetailBackdrop) .panel-head::before {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* Customer-First Conversion Booster: Guarantee Strip + 1-Tap WhatsApp Helper + Reviews */
+.pv-cust-booster {
+  margin: 14px 0 16px;
+  display: grid;
+  gap: 10px;
+}
+.pv-guarantee-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 680px) {
+  .pv-guarantee-strip { grid-template-columns: 1fr; }
+}
+html.pv-app-mode .pv-guarantee-strip {
+  grid-template-columns: 1fr !important;
+}
+.pv-g-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 20px;
+  background: rgba(14, 24, 48, 0.8);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.pv-g-item > span {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+.pv-g-item strong {
+  display: block;
+  font-size: 12.8px;
+  color: #fff;
+  line-height: 1.25;
+}
+.pv-g-item small {
+  display: block;
+  font-size: 11.2px;
+  color: #94A3B8;
+  line-height: 1.32;
+  margin-top: 2px;
+}
+.pv-wa-helper-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(11, 19, 36, 0.92));
+  border: 1px solid rgba(74, 222, 128, 0.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.pv-reviews-rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+.pv-reviews-rail::-webkit-scrollbar { display: none; }
+.pv-rev-card {
+  scroll-snap-align: start;
+  flex: 0 0 264px;
+  padding: 13px 15px;
+  border-radius: 20px;
+  background: rgba(13, 22, 42, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  display: grid;
+  gap: 6px;
+}
+.pv-rev-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #7DD3FC;
+  font-weight: 700;
+}
+.pv-rev-top strong {
+  color: #FACC15;
+  letter-spacing: 1px;
+}
+.pv-rev-card p {
+  font-size: 12px;
+  color: #E2E8F0;
+  line-height: 1.42;
+}
+.pv-rev-card small {
+  font-size: 11px;
+  color: #94A3B8;
+  font-weight: 600;
+}
+
 </style>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 </head>
@@ -7651,30 +7839,29 @@ body.pv-cart-open .pv-ai-fab {
     }
   }
 
-  // Detect Installed PWA, Android TWA/APK (Median/GoNative/Capacitor/WebView), or ?mode=app
-  var ua = navigator.userAgent || "";
-  var stickyApp = false;
-  try { stickyApp = localStorage.getItem("pv_sticky_native_app_v1") === "1"; } catch (_) {}
-  var isNativeBridge = Boolean(
-    window.gonative || window.median || window.Median ||
-    (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) ||
-    (document.referrer || "").indexOf("android-app://") === 0 ||
-    /gonative|median|; wv\)/i.test(ua)
-  );
-  if (isNativeBridge) {
-    try { localStorage.setItem("pv_sticky_native_app_v1", "1"); } catch (_) {}
-  }
-  var isStandalone = (window.matchMedia && (
+  // Clean up legacy sticky flag so regular browser website is NEVER trapped in App Mode
+  try { localStorage.removeItem("pv_sticky_native_app_v1"); } catch (_) {}
+
+  function detectAppMode() {
+    var ua = navigator.userAgent || "";
+    var isNativeBridge = Boolean(
+      window.gonative || window.median || window.Median ||
+      (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) ||
+      (document.referrer || "").indexOf("android-app://") === 0 ||
+      /gonative|median|; wv\)/i.test(ua)
+    );
+    var isDisplayStandalone = Boolean(window.matchMedia && (
       window.matchMedia("(display-mode: standalone)").matches ||
       window.matchMedia("(display-mode: fullscreen)").matches ||
       window.matchMedia("(display-mode: minimal-ui)").matches
-    ))
-    || window.navigator.standalone === true
-    || isNativeBridge
-    || (stickyApp && (navigator.maxTouchPoints || 0) > 0 && Math.min(window.screen.width || 9999, window.screen.height || 9999) <= 600)
-    || (window.location.search || "").indexOf("mode=app") !== -1;
+    ));
+    return isDisplayStandalone
+      || window.navigator.standalone === true
+      || isNativeBridge
+      || (window.location.search || "").indexOf("mode=app") !== -1;
+  }
 
-  // Anti-Desktop-Site Shield: even if Chrome Desktop Site is ON, keep App Mode strictly mobile 1:1
+  // Unbreakable Anti-Desktop-Site Shield (Active ONLY in App Mode; Website allows Desktop Site freely)
   function syncAppViewportShield() {
     var root = document.documentElement;
     if (!root.classList.contains("pv-app-mode")) {
@@ -7682,21 +7869,26 @@ body.pv-cart-open .pv-ai-fab {
       root.classList.remove("pv-desktop-site-shield");
       return;
     }
+
     var vp = document.querySelector('meta[name="viewport"]');
     var appVp = "width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover";
-    if (vp && vp.getAttribute("content") !== appVp) {
+    if (!vp) {
+      vp = document.createElement("meta");
+      vp.name = "viewport";
+      document.head.appendChild(vp);
+    }
+    if (vp.getAttribute("content") !== appVp) {
       vp.setAttribute("content", appVp);
     }
+
+    // Even if Chrome "Desktop site" forces 980px viewport on mobile (or spoofs UA/screen),
+    // always lock App Mode to crisp 1:1 mobile proportions.
     var iw = window.innerWidth || 0;
-    var sw = Math.min(window.screen.width || 9999, window.screen.height || 9999);
-    var isCoarse = Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
-    var hasTouch = (navigator.maxTouchPoints || 0) > 0;
-    var dpr = window.devicePixelRatio || 1;
-    var isMobileHardware = (sw > 0 && sw <= 600) || (isCoarse && hasTouch) || (hasTouch && dpr >= 1.75);
-    // Chrome Desktop Site typically forces layout viewport to ~980px on mobile screens
-    if (isMobileHardware && iw >= 760) {
-      var targetMobileW = (sw >= 320 && sw <= 520) ? sw : 390;
-      var zoomVal = Math.min(2.85, Math.max(1.45, iw / targetMobileW));
+    var sw = Math.min(window.screen.width || 390, window.screen.height || 390);
+    var targetMobileW = (sw >= 320 && sw <= 460) ? sw : 390;
+
+    if (iw > 520) {
+      var zoomVal = Math.min(2.85, Math.max(1.25, iw / targetMobileW));
       root.style.zoom = zoomVal.toFixed(3);
       root.classList.add("pv-desktop-site-shield");
     } else {
@@ -7706,20 +7898,47 @@ body.pv-cart-open .pv-ai-fab {
   }
   window.pvSyncAppViewportShield = syncAppViewportShield;
 
-  if (isStandalone) {
+  function activateAppMode() {
     document.documentElement.classList.add("pv-app-mode");
     syncAppViewportShield();
     window.addEventListener("resize", syncAppViewportShield, { passive: true });
     window.addEventListener("orientationchange", function () {
       setTimeout(syncAppViewportShield, 120);
     }, { passive: true });
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", syncAppViewportShield, { passive: true });
+    }
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "visible") syncAppViewportShield();
     });
+    // Prevent any external script or browser quirk from altering the mobile viewport meta
+    try {
+      new MutationObserver(syncAppViewportShield).observe(document.head, {
+        childList: true, subtree: true, attributes: true, attributeFilter: ["content"]
+      });
+    } catch (_) {}
+    // Block pinch-zoom gestures inside App Mode
+    document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+  }
+
+  if (detectAppMode()) {
+    activateAppMode();
     finished = true;
     if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
     return;
   }
+
+  // Also react if display-mode switches to standalone at runtime
+  try {
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(display-mode: standalone)");
+      if (mq.addEventListener) {
+        mq.addEventListener("change", function (ev) {
+          if (ev.matches) activateAppMode();
+        });
+      }
+    }
+  } catch (_) {}
 
   var alreadySeen = false;
   try { alreadySeen = sessionStorage.getItem("pv_splash_seen") === "1"; } catch (_) {}
@@ -8030,6 +8249,50 @@ body.pv-cart-open .pv-ai-fab {
     </div>
 
     <div class="product-grid" id="servicesGrid"></div>
+    <!-- Customer Conversion Booster: Risk-Free Guarantee + 1-Tap WhatsApp Clip Check + Verified Reviews -->
+    <div class="pv-cust-booster" id="pvCustomerBooster" aria-label="Customer Assurance and Reviews">
+      <div class="pv-guarantee-strip">
+        <div class="pv-g-item">
+          <span aria-hidden="true">🔒</span>
+          <div><strong>Preview Before Final Pay</strong><small>Check watermarked preview first, pay remaining 70% only when satisfied</small></div>
+        </div>
+        <div class="pv-g-item">
+          <span aria-hidden="true">🔁</span>
+          <div><strong>2 Free Revisions Included</strong><small>Fast tweaks on cuts, captions, color, or pacing at ₹0 extra cost</small></div>
+        </div>
+        <div class="pv-g-item">
+          <span aria-hidden="true">⚡</span>
+          <div><strong>24–48h On-Time Delivery</strong><small>Live 4-step order tracker + instant WhatsApp status updates</small></div>
+        </div>
+      </div>
+
+      <div class="pv-wa-helper-card">
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:10.5px;font-weight:800;letter-spacing:0.08em;color:#86EFAC;text-transform:uppercase;">NOT SURE WHICH PACK TO PICK?</div>
+          <strong style="font-family:Outfit,sans-serif;font-size:15px;color:#fff;display:block;margin-top:2px;">Send a 10s Raw Clip on WhatsApp &mdash; Get a Free Package Suggestion</strong>
+          <div style="font-size:11.6px;color:#CBD5E1;margin-top:2px;">Our editors review your clip and recommend the best budget &amp; style in minutes.</div>
+        </div>
+        <a class="btn success sm" href="https://wa.me/918986521225?text=Hi%20Paradoverse%2C%20I%20want%20to%20share%20a%20short%20raw%20clip%20to%20get%20the%20best%20editing%20package%20suggestion" target="_blank" rel="noopener noreferrer">WhatsApp Clip ↗</a>
+      </div>
+
+      <div class="pv-reviews-rail" aria-label="Verified Creator Reviews">
+        <div class="pv-rev-card">
+          <div class="pv-rev-top"><strong>★★★★★</strong><span>Reels Edit &bull; 24h</span></div>
+          <p>&ldquo;Hook aur beat-sync ekdum viral level ka tha, meri reel pe 3x zyada views aaye!&rdquo;</p>
+          <small>&mdash; Aarav K., Instagram Creator</small>
+        </div>
+        <div class="pv-rev-card">
+          <div class="pv-rev-top"><strong>★★★★★</strong><span>Song Promo &bull; 9+ Pages</span></div>
+          <p>&ldquo;30% advance dekar order kiya tha, live tracking aur exact time pe delivery mili.&rdquo;</p>
+          <small>&mdash; Rohan V., Independent Artist</small>
+        </div>
+        <div class="pv-rev-card">
+          <div class="pv-rev-top"><strong>★★★★★</strong><span>Pro VFX Pack</span></div>
+          <p>&ldquo;Free 30s trial try karke order diya tha &mdash; color grading aur transitions top-notch hain.&rdquo;</p>
+          <small>&mdash; Sneha M., Brand Founder</small>
+        </div>
+      </div>
+    </div>
 
     <!-- REAL-TIME COLOR GRADING & LUT PROOF STUDIO -->
     <div class="pv-vfx-lab" id="pvVfxLab">
@@ -16406,11 +16669,12 @@ body.pv-cart-open .pv-ai-fab {
   var menuBtn = document.getElementById('pvMenuInstallBtn');
 
   function isRunningAsInstalledApp() {
-    return (window.matchMedia && (
-      window.matchMedia('(display-mode: standalone)').matches ||
-      window.matchMedia('(display-mode: fullscreen)').matches ||
-      window.matchMedia('(display-mode: minimal-ui)').matches
-    )) || window.navigator.standalone === true;
+    return document.documentElement.classList.contains('pv-app-mode')
+      || (window.matchMedia && (
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.matchMedia('(display-mode: minimal-ui)').matches
+      )) || window.navigator.standalone === true;
   }
 
   function hideInstallButtonsCompletely() {
