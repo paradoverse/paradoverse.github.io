@@ -1,31 +1,20 @@
-/* ParadoVerse Studio Service Worker v2.0 — Bulletproof Offline Fallback & Fast Cache */
-const CACHE_NAME = 'paradoverse-cache-v2.0';
-const OFFLINE_URL = './offline.html';
+const CACHE_NAME = "paradoverse-v5.1";
 const CORE_ASSETS = [
-  './',
-  './index.html',
-  './offline.html',
-  './manifest.json',
-  './favicon.ico',
-  './favicon.png',
-  './icon-192.png',
-  './icon-512.png'
+  "./",
+  "./index.html",
+  "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./favicon.ico"
 ];
 
-self.addEventListener('install', (event) => {
+self.addEventListener("install", (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.all(
-        CORE_ASSETS.map((url) =>
-          cache.add(new Request(url, { cache: 'reload' })).catch(() => null)
-        )
-      )
-    )
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
   );
-  self.skipWaiting();
 });
 
-self.addEventListener('activate', (event) => {
+self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
@@ -33,75 +22,29 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-self.addEventListener('message', (event) => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
     self.skipWaiting();
   }
 });
 
-function fetchWithTimeout(req, ms) {
-  return new Promise((resolve, reject) => {
-    const timer = setTimeout(() => reject(new Error('timeout')), ms);
-    fetch(req).then((res) => {
-      clearTimeout(timer);
-      resolve(res);
-    }, (err) => {
-      clearTimeout(timer);
-      reject(err);
-    });
-  });
-}
-
-self.addEventListener('fetch', (event) => {
+// Network-first for HTML so app updates apply immediately; cache-first for static icons
+self.addEventListener("fetch", (event) => {
   const req = event.request;
-  if (req.method !== 'GET') return;
-
-  const url = new URL(req.url);
-
-  // Never intercept Appwrite API or third-party dynamic endpoints
-  if (url.hostname.includes('appwrite.io') || url.origin !== self.location.origin) {
+  if (req.method !== "GET") return;
+  if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          return res;
+        })
+        .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
+    );
     return;
   }
-
-  // Navigation requests (Opening App / Website)
-  if (req.mode === 'navigate') {
-    event.respondWith((async () => {
-      // If user explicitly tapped "Open Cached App" from offline.html
-      if (url.searchParams.get('offline') === '1') {
-        const cachedApp = await caches.match('./index.html') || await caches.match('./');
-        if (cachedApp) return cachedApp;
-      }
-      try {
-        const networkRes = await fetchWithTimeout(req, 4500);
-        if (networkRes && networkRes.ok) {
-          const cache = await caches.open(CACHE_NAME);
-          cache.put('./index.html', networkRes.clone()).catch(() => {});
-        }
-        return networkRes;
-      } catch (_) {
-        // Data is OFF or server unreachable -> immediately serve flagship offline.html
-        const offlinePage = await caches.match(OFFLINE_URL);
-        if (offlinePage) return offlinePage;
-        const fallbackApp = await caches.match('./index.html') || await caches.match('./');
-        return fallbackApp || new Response('Offline — Please turn on mobile data or Wi-Fi.', {
-          status: 503,
-          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
-        });
-      }
-    })());
-    return;
-  }
-
-  // Static local assets: Cache-first with background refresh
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const netFetch = fetch(req).then((res) => {
-        if (res && res.ok) {
-          caches.open(CACHE_NAME).then((c) => c.put(req, res.clone())).catch(() => {});
-        }
-        return res;
-      }).catch(() => cached);
-      return cached || netFetch;
-    })
+    caches.match(req).then((cached) => cached || fetch(req))
   );
 });
